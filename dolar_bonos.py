@@ -12,6 +12,8 @@ from pathlib import Path
 import pandas as pd
 
 UMBRAL = 0.5   # % de movimiento del MEP para que cuente
+COSTO_MEP = 1.2   # % del circuito MEP: compra del AL30 en pesos y venta del AL30D, 0,6% cada punta (tarifa PPI de las carteras)
+UMBRAL_ARB = 40   # pesos netos por dólar: por debajo, el circuito MEP → billete → blue no paga (criterio de Domingo, 28/11/2026)
 
 
 def leer_bonos(mt):
@@ -120,6 +122,16 @@ def main():
         md.append(f"Ventana de arbitraje MEP–blue: {pc(dif)}. "
                   + ("Con una diferencia tan chica no conviene arbitrar (costos y riesgo del blue): una corrección del MEP, si llega, "
                      "no tiene por qué ser inmediata." if abs(dif) < 3 else "Con 3% o más la diferencia empieza a pagar el arbitraje entre los dos mercados: la corrección puede acelerarse."))
+    bc = serie(fuentes, "blue_compra")
+    if not bc.empty:
+        f_bc = bc.index[-1]; v_bc = bc.iloc[-1]
+        neto = v_bc - u.MEP * (1 + COSTO_MEP / 100)
+        md.append(f"\n**Arbitraje neto MEP → blue** (blue comprador del {pd.Timestamp(f_bc):%d/%m/%Y}: {n(v_bc)}; MEP con costos de "
+                  f"{str(COSTO_MEP).replace('.', ',')}%: {n(u.MEP * (1 + COSTO_MEP / 100))}): {n(neto)} pesos por dólar. "
+                  + (f"**ALERTA: supera los {UMBRAL_ARB} pesos, el arbitraje paga.**" if neto >= UMBRAL_ARB
+                     else f"Debajo de {UMBRAL_ARB} pesos: no paga el circuito (sin contar el riesgo de la punta informal)."))
+    else:
+        md.append("\nArbitraje neto MEP → blue: blue comprador s/d.")
     umbral_txt = str(UMBRAL).replace(".", ",")
     md.append("\n*Lecturas*: desfasaje = el bono en dólares cae más de 1% y bastante más que en pesos; demanda de dólares = el MEP sube con el "
               f"bono en dólares quieto o en alza; corrección = el MEP baja más de {umbral_txt}%. Fuentes: mercado_total (PPI) y fuentes/ del sistema "
