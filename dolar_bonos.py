@@ -13,7 +13,7 @@ import pandas as pd
 
 UMBRAL = 0.5   # % de movimiento del MEP para que cuente
 COSTO_MEP = 1.2   # % del circuito MEP: compra del AL30 en pesos y venta del AL30D, 0,6% cada punta (tarifa PPI de las carteras)
-UMBRAL_ARB = 40   # pesos netos por dólar: por debajo, el circuito MEP → billete → blue no paga (criterio de Domingo, 28/11/2026)
+UMBRAL_ARB = 20   # pesos netos por dólar (20.000 pesos por vuelta de US$ 1.000): por debajo no paga el circuito MEP → billete → blue (criterio de Domingo, 28/11/2026; antes 40)
 
 
 def leer_bonos(mt):
@@ -127,7 +127,8 @@ def main():
         f_bc = bc.index[-1]; v_bc = bc.iloc[-1]
         neto = v_bc - u.MEP * (1 + COSTO_MEP / 100)
         md.append(f"\n**Arbitraje neto MEP → blue** (blue comprador del {pd.Timestamp(f_bc):%d/%m/%Y}: {n(v_bc)}; MEP con costos de "
-                  f"{str(COSTO_MEP).replace('.', ',')}%: {n(u.MEP * (1 + COSTO_MEP / 100))}): {n(neto)} pesos por dólar. "
+                  f"{str(COSTO_MEP).replace('.', ',')}%: {n(u.MEP * (1 + COSTO_MEP / 100))}): {n(neto)} pesos por dólar, "
+                  f"{n(neto * 1000)} pesos por vuelta de US$ 1.000. "
                   + (f"**ALERTA: supera los {UMBRAL_ARB} pesos, el arbitraje paga.**" if neto >= UMBRAL_ARB
                      else f"Debajo de {UMBRAL_ARB} pesos: no paga el circuito (sin contar el riesgo de la punta informal)."))
     else:
