@@ -1,13 +1,13 @@
-# Carry del inversor de a pie — 28/11/2026
+# Carry del inversor de a pie — 30/11/2026
 
-Dólar mayorista de referencia: 1600.8752. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.10% de puntas medidas (45 lecturas) (= 2.50%).
+Dólar mayorista de referencia: 1600.8752. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.11% de puntas medidas (50 lecturas) (= 2.51%).
 
 ## Lecap, sin cobertura y cubierta con dólar futuro
 
 | Letra | Vence | Días | TEA Lecap | Suba máx. del dólar sin perder (sin cobertura) | Futuro usado | Devaluación implícita | Cubierta bruta | Costos | **Cubierta neta** | Días para cubrir costos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S26F7 | 2027-02-26 | 91 | 27.5% | 3.1% | DLR/FEB27 | 6.1% | 0.15% | 4.17% | **-4.03%** | 2589 |
-| S29E7 | 2027-01-29 | 63 | 24.6% | 0.78% | DLR/ENE27 | 4.16% | -0.29% | 4.17% | **-4.46%** | nunca |
+| S26F7 | 2027-02-26 | 91 | 27.5% | 3.1% | DLR/FEB27 | 6.1% | 0.15% | 4.18% | **-4.03%** | 2590 |
+| S29E7 | 2027-01-29 | 63 | 24.6% | 0.78% | DLR/ENE27 | 4.16% | -0.29% | 4.18% | **-4.46%** | nunca |
 
 - *Suba máxima del dólar sin perder:* cuánto puede subir el dólar en el período (hasta el vencimiento) para que la Lecap sin cobertura, ya descontados los costos, no rinda menos que haber quedado en dólares.
 - *Cubierta bruta / neta:* resultado en dólares, en el período, de comprar la Lecap y fijar el precio de vuelta con el futuro del vencimiento igual o inmediato posterior. La neta resta los costos.
@@ -16,9 +16,9 @@ Dólar mayorista de referencia: 1600.8752. Costo de ida y vuelta del cambio de d
 
 | Plazo | Rinde en pesos | Comisión PPI | Costo de cambio | **Neto en pesos de ida y vuelta** |
 |---|---|---|---|---|
-| 7 días | 0.42% | 0.05% | 2.50% | **-2.13%** |
-| 30 días | 1.79% | 0.20% | 2.50% | **-0.92%** |
-| 90 días | 5.36% | 0.60% | 2.50% | **2.26%** |
+| 7 días | 0.42% | 0.05% | 2.51% | **-2.13%** |
+| 30 días | 1.79% | 0.20% | 2.51% | **-0.92%** |
+| 90 días | 5.36% | 0.60% | 2.51% | **2.26%** |
 
 El neto es lo que deja, antes de que se mueva el dólar, pasar de dólares a pesos, prestar en caución y volver a dólares. Si el dólar sube más que ese neto, se pierde.
 
