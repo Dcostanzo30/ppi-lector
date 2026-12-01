@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-11-27 23:59
+# Diagnóstico cauciones — 2026-11-30 21:49
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -16,10 +16,10 @@ Muestra de registros crudos (para ajustar la lectura):
 - DOLAR8: {"ticker": "DOLAR8", "description": "DOLAR 8", "currency": "Dolares billete | MEP", "type": "CAUCIONES", "market": "BYMA", "isin": null, "cajaValoresCode": 0, "nominalInPrice": 1}
 - Subyacentes de los instrumentos encontrados: {'?': 18}
 - Con precio actual: 18; sin precio: 0 []
-- Filas de historia diaria: 1452
+- Filas de historia diaria: 1462
 Muestra de precios actuales crudos:
-- DOLAR1: {"date": "2026-11-26T17:00:00.17-03:00", "price": 0.7, "volume": 1196714247.92, "openingPrice": 1.1, "max": 1.19, "min": 0.1, "previousClose": 1.1, "marketChange": -0.4, "marketChangePercent": "-36.51%"}
-- DOLAR2: {"date": "2026-11-25T17:00:00.577-03:00", "price": 1.1, "volume": 804596.59, "openingPrice": 1, "max": 1.5, "min": 1, "previousClose": 1, "marketChange": 0.1, "marketChangePercent": "10.1%"}
-- DOLAR3: {"date": "2026-11-27T17:00:00.933-03:00", "price": 0.2, "volume": 1174637092, "openingPrice": 1.2, "max": 1.5, "min": 0.1, "previousClose": 0.9, "marketChange": -0.7, "marketChangePercent": "-77.77%"}
-- DOLAR4: {"date": "2026-11-27T17:00:00.933-03:00", "price": 0.3, "volume": 380172.61, "openingPrice": 1, "max": 1.7, "min": 0.85, "previousClose": 1.2, "marketChange": -0.9, "marketChangePercent": "-75%"}
-- DOLAR5: {"date": "2026-11-27T17:00:00.933-03:00", "price": 1.35, "volume": 1551909.55, "openingPrice": 1.4, "max": 2, "min": 0.3, "previousClose": 0.3, "marketChange": 1.05, "marketChangePercent": "350%"}
+- DOLAR1: {"date": "2026-11-30T17:00:00.569-03:00", "price": 0.5, "volume": 1180614475.64, "openingPrice": 1.39, "max": 1.5, "min": 0.1, "previousClose": 0.3, "marketChange": 0.2, "marketChangePercent": "66.66%"}
+- DOLAR2: {"date": "2026-11-30T17:00:00.58-03:00", "price": 0.8, "volume": 619589.74, "openingPrice": 1.35, "max": 1.6, "min": 0.6, "previousClose": 1.35, "marketChange": -0.55, "marketChangePercent": "-40.74%"}
+- DOLAR3: {"date": "2026-11-30T17:00:00.585-03:00", "price": 0.7, "volume": 257786.49, "openingPrice": 0.64, "max": 1.35, "min": 0.6, "previousClose": 1.39, "marketChange": -0.69, "marketChangePercent": "-49.64%"}
+- DOLAR4: {"date": "2026-11-30T17:00:00.585-03:00", "price": 0.8, "volume": 429206.64, "openingPrice": 1.89, "max": 1.89, "min": 0.8, "previousClose": 1, "marketChange": -0.2, "marketChangePercent": "-20%"}
+- DOLAR5: {"date": "2026-11-27T17:00:00.933-03:00", "price": 1.35, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.3, "marketChange": 1.05, "marketChangePercent": "0%"}
