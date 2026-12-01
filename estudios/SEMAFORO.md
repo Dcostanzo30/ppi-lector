@@ -1,11 +1,11 @@
 # Semáforo de riesgo político
 
-Al 30/11/2026: **sin alerta** — 1 de 4 condiciones encendidas (riesgo país 960, brecha CCL–MEP 5,58%).
+Al 30/11/2026: **sin alerta** — 0 de 4 condiciones encendidas (riesgo país 985, brecha CCL–MEP 5,03%).
 
 | Condición | Hoy |
 |---|---|
 | Riesgo país en máximo de 60 días | apagada |
-| Brecha CCL–MEP arriba del percentil 90 (250 días) | encendida |
+| Brecha CCL–MEP arriba del percentil 90 (250 días) | apagada |
 | Bonos largos caen ≥1 punto más que el corto (3 días) | apagada |
 | Bancos y reguladas ≥1,5 puntos peor que el resto (5 días) | apagada |
 | Volumen en líneas C muy por encima de lo normal | se mide desde el 4/11/2026 |
@@ -18,6 +18,8 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 |---|---|---|---|---|---|---|---|
 | 29/08/2019 | 1 | 2.272 | -1,8% | 0,7% | 18,6% | 27,9% | Generales 2019 |
 | 02/09/2019 | 1 | 2.532 | -15,4% | -10,6% | 13,5% | 20,1% | Generales 2019 |
+| 06/10/2020 | 3 | 1.373 | 4,2% | 0,8% | 6,4% | 7,7% | — |
+| 14/10/2020 | 2 | 1.404 | -3,7% | 3,3% | 7,2% | -0,5% | — |
 | 19/11/2021 | 3 | 1.750 | -0,4% | 0,5% | -3,3% | -0,4% | — |
 | 26/11/2021 | 1 | 1.872 | -8,2% | -7,1% | -1,0% | 7,5% | — |
 | 30/11/2021 | 1 | 1.914 | -11,0% | -6,2% | 1,2% | 3,1% | — |
@@ -34,11 +36,12 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 | 02/10/2023 | 1 | 2.600 | 0,0% | -23,6% | 8,1% | 69,8% | Generales 2023, Balotaje 2023 |
 | 04/10/2023 | 2 | 2.698 | -6,4% | -25,9% | 3,4% | 70,8% | Generales 2023, Balotaje 2023 |
 | 20/10/2023 | 1 | 2.412 | -9,8% | -18,3% | 0,0% | 54,6% | Generales 2023, Balotaje 2023 |
-| 31/03/2025 | 1 | 816 | -9,2% | -14,2% | -15,0% | -18,0% | — |
-| 03/04/2025 | 3 | 872 | -12,2% | -22,1% | -12,6% | -14,7% | — |
-| 25/08/2025 | 1 | 829 | 31,4% | -25,9% | -10,2% | 48,1% | Provincia de Buenos Aires 2025, Legislativas 2025 |
-| 08/09/2025 | 1 | 1.108 | -2,5% | -42,3% | 4,4% | 84,9% | Legislativas 2025 |
-| 29/09/2025 | 1 | 1.115 | -38,6% | -48,0% | 48,2% | 70,3% | Legislativas 2025 |
+| 31/03/2025 | 1 | 816 | -9,2% | -14,2% | -15,0% | -17,9% | — |
+| 03/04/2025 | 3 | 872 | -12,2% | -22,1% | -12,8% | -15,0% | — |
+| 25/08/2025 | 1 | 829 | 31,4% | -25,9% | -9,4% | 49,9% | Provincia de Buenos Aires 2025, Legislativas 2025 |
+| 08/09/2025 | 1 | 1.108 | -2,5% | -42,3% | 4,6% | 83,8% | Legislativas 2025 |
+| 15/09/2025 | 1 | 1.231 | -16,7% | -48,5% | 8,9% | 76,0% | Legislativas 2025 |
+| 29/09/2025 | 1 | 1.115 | -38,6% | -48,0% | 48,5% | 68,7% | Legislativas 2025 |
 | 06/02/2026 | 1 | 512 | 8,4% | -3,1% | -10,3% | -11,1% | — |
 | 02/03/2026 | 1 | 567 | 8,8% | -13,6% | 11,0% | 13,4% | — |
 | 16/03/2026 | 1 | 601 | -13,8% | -28,5% | 10,1% | 11,2% | — |
@@ -63,8 +66,8 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 
 | | Días | RP +20d (media) | Prob. RP +10% en 20d | Panel +20d (media) | Panel +60d (media) |
 |---|---|---|---|---|---|
-| En alerta | 54 | 0,1% | 19% | 2,9% | 15,9% |
-| Sin alerta | 1856 | 2,3% | 22% | 2,7% | 8,4% |
+| En alerta | 60 | -0,2% | 17% | 3,3% | 15,8% |
+| Sin alerta | 1850 | 2,3% | 22% | 2,7% | 8,4% |
 
 Para cada elección: ¿estaba encendido el semáforo en los 20 días hábiles previos?
 
