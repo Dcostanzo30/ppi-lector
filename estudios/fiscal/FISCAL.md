@@ -1,6 +1,6 @@
 # Fiscal: recaudación y gasto base caja
 
-Rehecho el 25/11/2026. Fuente: API de series de datos.gob.ar (Ministerio de Economía), mensual, millones de pesos. La recaudación sale con unos dos meses de atraso en esta API (ARCA la informa el primer día hábil del mes siguiente); el IMIG, con unos tres.
+Rehecho el 01/12/2026. Fuente: API de series de datos.gob.ar (Ministerio de Economía), mensual, millones de pesos. La recaudación sale con unos dos meses de atraso en esta API (ARCA la informa el primer día hábil del mes siguiente); el IMIG, con unos tres.
 
 ## Recaudación (ARCA), último mes: 10/2026
 
