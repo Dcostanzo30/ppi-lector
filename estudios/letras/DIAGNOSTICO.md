@@ -1,10 +1,10 @@
-# Diagnóstico Lecap — 2026-12-01 21:50
+# Diagnóstico Lecap — 2026-12-02 13:27
 
 Letras encontradas (S/T, pesos): 4 -> ['S16F7', 'S16L7', 'S26F7', 'S29E7']
 
 - S16F7: la calculadora no dio pago final o vencimiento
 - S16L7: la calculadora no dio pago final o vencimiento
-- S26F7: vence 2027-02-26, paga 108.368 por 100, 21 días de historia
-- S29E7: vence 2027-01-29, paga 111.414 por 100, 64 días de historia
+- S26F7: vence 2027-02-26, paga 108.368 por 100, 22 días de historia
+- S29E7: vence 2027-01-29, paga 111.414 por 100, 65 días de historia
 
-Filas de tasa: 85
+Filas de tasa: 87
