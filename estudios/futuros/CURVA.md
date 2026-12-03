@@ -2,17 +2,17 @@
 
 | Contrato | Vence | Días | Precio | Devaluación implícita | Anualizada |
 |---|---|---|---|---|---|
-| DLR/DIC26 | 2026-12-31 | 29 | 1640.5 | 1.99% | 28.2% |
-| DLR/ENE27 | 2027-01-30 | 59 | 1674 | 4.07% | 28.0% |
-| DLR/FEB27 | 2027-02-27 | 87 | 1706 | 6.06% | 28.0% |
-| DLR/MAR27 | 2027-04-01 | 120 | 1743 | 8.36% | 27.7% |
-| DLR/ABR27 | 2027-05-01 | 150 | 1783 | 10.85% | 28.5% |
-| DLR/MAY27 | 2027-06-01 | 181 | 1815 | 12.84% | 27.6% |
-| DLR/JUN27 | 2027-07-01 | 211 | 1855 | 15.33% | 28.0% |
-| DLR/JUL27 | 2027-07-31 | 241 | 1888.5 | 17.41% | 27.5% |
-| DLR/AGO27 | 2027-09-01 | 273 | 1930 | 19.99% | 27.6% |
-| DLR/SEP27 | 2027-10-01 | 303 | 1979 | 23.04% | 28.4% |
-| DLR/OCT27 | 2027-10-30 | 332 | 2060 | 28.07% | 31.3% |
-| DLR/NOV27 | 2027-12-01 | 364 | 2150 | 33.67% | 33.8% |
+| DLR/DIC26 | 2026-12-31 | 29 | 1640 | 1.28% | 17.4% |
+| DLR/ENE27 | 2027-01-30 | 59 | 1674 | 3.38% | 22.8% |
+| DLR/FEB27 | 2027-02-27 | 87 | 1707 | 5.42% | 24.8% |
+| DLR/MAR27 | 2027-04-01 | 120 | 1745 | 7.77% | 25.5% |
+| DLR/ABR27 | 2027-05-01 | 150 | 1782 | 10.05% | 26.2% |
+| DLR/MAY27 | 2027-06-01 | 181 | 1817 | 12.21% | 26.2% |
+| DLR/JUN27 | 2027-07-01 | 211 | 1853.5 | 14.47% | 26.3% |
+| DLR/JUL27 | 2027-07-31 | 241 | 1890 | 16.72% | 26.4% |
+| DLR/AGO27 | 2027-09-01 | 273 | 1933 | 19.38% | 26.7% |
+| DLR/SEP27 | 2027-10-01 | 303 | 1979 | 22.22% | 27.3% |
+| DLR/OCT27 | 2027-10-30 | 332 | 2055 | 26.91% | 30.0% |
+| DLR/NOV27 | 2027-12-01 | 364 | 2160 | 33.4% | 33.5% |
 
-Mayorista de referencia usado: 1608.4695 (2026-11-30). Devaluación implícita = precio del futuro / mayorista − 1. Vencimientos según la descripción del contrato en PPI (si falta, último día hábil del mes).
+Mayorista de referencia usado: 1619.2463 (2026-12-01). Devaluación implícita = precio del futuro / mayorista − 1. Vencimientos según la descripción del contrato en PPI (si falta, último día hábil del mes).

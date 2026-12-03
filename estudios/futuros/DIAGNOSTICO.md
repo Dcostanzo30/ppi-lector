@@ -1,4 +1,4 @@
-# Diagnóstico futuros — 2026-12-02 13:26
+# Diagnóstico futuros — 2026-12-02 21:50
 
 Ingreso a PPI correcto.
 
@@ -34,4 +34,4 @@ Ingreso a PPI correcto.
   - GD35/DIC26: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - GD35/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
 - Vencimientos tomados de PPI: 139 contratos
-- Filas de historia diaria (DLR simples): 1100
+- Filas de historia diaria (DLR simples): 1088
