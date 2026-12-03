@@ -1,6 +1,6 @@
 # Semáforo de riesgo político
 
-Al 02/12/2026: **sin alerta** — 2 de 4 condiciones encendidas (riesgo país 996, brecha CCL–MEP 5,41%).
+Al 02/12/2026: **sin alerta** — 2 de 4 condiciones encendidas (riesgo país 996, brecha CCL–MEP 5,45%).
 
 | Condición | Hoy |
 |---|---|
