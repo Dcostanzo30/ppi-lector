@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-12-02 21:50
+# Diagnóstico cauciones — 2026-12-03 17:46
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -16,10 +16,10 @@ Muestra de registros crudos (para ajustar la lectura):
 - DOLAR8: {"ticker": "DOLAR8", "description": "DOLAR 8", "currency": "Dolares billete | MEP", "type": "CAUCIONES", "market": "BYMA", "isin": null, "cajaValoresCode": 0, "nominalInPrice": 1}
 - Subyacentes de los instrumentos encontrados: {'?': 18}
 - Con precio actual: 18; sin precio: 0 []
-- Filas de historia diaria: 1482
+- Filas de historia diaria: 1490
 Muestra de precios actuales crudos:
-- DOLAR1: {"date": "2026-12-02T17:00:00.455-03:00", "price": 0.6, "volume": 1201126350.12, "openingPrice": 1, "max": 1.09, "min": 0.15, "previousClose": 0.9, "marketChange": -0.3, "marketChangePercent": "-33.44%"}
-- DOLAR2: {"date": "2026-12-02T17:00:00.455-03:00", "price": 0.55, "volume": 799735.98, "openingPrice": 1.2, "max": 1.2, "min": 0.5, "previousClose": 1, "marketChange": -0.45, "marketChangePercent": "-45%"}
+- DOLAR1: {"date": "2026-12-03T17:00:00.663-03:00", "price": 0.31, "volume": 1250036757.18, "openingPrice": 1, "max": 1, "min": 0.31, "previousClose": 0.55, "marketChange": -0.24, "marketChangePercent": "-43.63%"}
+- DOLAR2: {"date": "2026-12-02T17:00:00.457-03:00", "price": 0.55, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.45, "marketChangePercent": "0%"}
 - DOLAR3: {"date": "2026-12-01T17:00:00.493-03:00", "price": 1, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.8, "marketChange": 0.2, "marketChangePercent": "0%"}
 - DOLAR4: {"date": "2026-11-30T17:00:00.587-03:00", "price": 0.8, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.2, "marketChangePercent": "0%"}
 - DOLAR5: {"date": "2026-11-27T17:00:00.933-03:00", "price": 1.35, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.3, "marketChange": 1.05, "marketChangePercent": "0%"}
