@@ -1,0 +1,71 @@
+# Biblioratos del panel líder (19 especies), jornada por jornada. Pedido de Domingo el 04/12/2026.
+# Corre en ppi-lector (público: no gasta minutos) cuando termina "Procesar tiempo real" y guarda en ppi--datos, en la rama
+# microestructura-biblioratos (main de ppi--datos no se toca hasta que Domingo autorice unir la rama).
+# Solo arma jornadas con la cinta completa: días anteriores a hoy, o hoy después de las 18:30 si ya está la parte de la tarde.
+# Toma la cinta de main (sin guardarla en la rama) y, por especie, solo la jornada anterior (para la continuidad).
+name: Biblioratos del panel líder (desde ppi-lector, para ppi--datos)
+
+on:
+  workflow_run:
+    workflows: ["Procesar tiempo real (desde ppi-lector, para ppi--datos)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Jornada a armar (AAAA-MM-DD); vacío = todas las que falten"
+        default: ""
+
+concurrency:
+  group: datos-biblioratos
+  cancel-in-progress: false
+
+jobs:
+  biblioratos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: America/Argentina/Buenos_Aires
+      DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
+      RAMA: microestructura-biblioratos
+      M: estudios/microestructura
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q orjson
+      - name: Clonar ppi--datos (rama de biblioratos, sin la cinta ni los biblioratos viejos)
+        run: |
+          git clone -q --filter=blob:none --no-checkout -b "$RAMA" "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
+          cd datos
+          git fetch -q --filter=blob:none origin main
+          hoy=$(date +%F); hora=$(date +%H%M)
+          cinta=$(git ls-tree --name-only origin/main tiempo_real/ | sed 's#tiempo_real/##' | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | sort)
+          hechas=$(git ls-tree --name-only HEAD "$M/biblioratos/GGAL/" | sed 's#.*/##' | grep -E '^[0-9]{4}' | sort)
+          if [ -n "${{ github.event.inputs.fecha }}" ]; then pedidas="${{ github.event.inputs.fecha }}"; else pedidas=$(comm -23 <(echo "$cinta") <(echo "$hechas")); fi
+          fechas=""
+          for f in $pedidas; do
+            if [[ "$f" < "$hoy" ]]; then fechas="$fechas $f"
+            elif [[ "$f" == "$hoy" && "$hora" -ge 1830 ]] && git ls-tree --name-only origin/main "tiempo_real/$f/" | grep -q parte_1330; then fechas="$fechas $f"; fi
+          done
+          echo "FECHAS=$fechas" >> "$GITHUB_ENV"; echo "jornadas a armar:${fechas:- ninguna}"
+          [ -z "$fechas" ] && exit 0
+          git sparse-checkout init --no-cone
+          { echo "/$M/*.py"; echo "/$M/biblioratos/_jornadas.csv"; echo "/$M/biblioratos/*/continuidad.csv"
+            for f in $fechas; do prev=$(echo "$hechas $fechas" | tr ' ' '\n' | grep -E '^[0-9]' | sort -u | awk -v f="$f" '$0<f' | tail -1)
+              [ -n "$prev" ] && echo "/$M/biblioratos/*/$prev/"; echo "/tiempo_real/$f/"; done; } > .git/info/sparse-checkout
+          git checkout -q "$RAMA"
+          for f in $fechas; do git checkout -q origin/main -- "tiempo_real/$f"; git restore -q --staged "tiempo_real/$f"; done
+          echo "tiempo_real/" >> .git/info/exclude
+      - name: Armar biblioratos
+        if: env.FECHAS != ''
+        working-directory: datos/estudios/microestructura
+        run: python biblioratos_jornada.py $FECHAS
+      - name: Guardar en la rama
+        if: env.FECHAS != ''
+        working-directory: datos
+        run: |
+          git config user.name "bot-biblioratos"; git config user.email "bot@users.noreply.github.com"
+          git add --sparse "$M/biblioratos"
+          git diff --cached --quiet && { echo "Nada nuevo"; exit 0; }
+          git commit -q -m "Biblioratos del panel líder:$FECHAS (desde ppi-lector) [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin "$RAMA" && exit 0; git pull -q --rebase origin "$RAMA"; sleep 5; done; exit 1
+# FIN datos_biblioratos.yml
