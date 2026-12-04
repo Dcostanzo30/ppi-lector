@@ -22,16 +22,16 @@ Dólar mayorista de referencia: 1619.2463. Costo de ida y vuelta del cambio de d
 
 El neto es lo que deja, antes de que se mueva el dólar, pasar de dólares a pesos, prestar en caución y volver a dólares. Si el dólar sube más que ese neto, se pierde.
 
-## Alternativa que no pasa por pesos: soberanos largos en dólares (rueda 2026-12-02)
+## Alternativa que no pasa por pesos: soberanos largos en dólares (rueda 2026-12-03)
 
 Quien ya tiene dólares compra el bono en dólares (D) y no paga el cambio de moneda: solo 0,60% por comprar y 0,60% por vender. La TIR es la que rinde el bono si se mantiene hasta el vencimiento y se paga todo; el precio puede caer o subir mientras tanto.
 
 | Bono | TIR | Neto a 6 meses | Neto a 12 meses | Precio desde el 1.er dato | MEP implícito | MEP contra mayorista |
 |---|---|---|---|---|---|---|
-| AL30 | 17.7% | 7.6% | 16.5% | -11.2% (desde 2026-07-08) | 1659.96 | 2.5% |
-| AL35 | 15.6% | 6.6% | 14.4% | -23.3% (desde 2026-07-08) | 1673.18 | 3.3% |
-| AE38 | 16.4% | 7.0% | 15.2% | -21.1% (desde 2026-07-08) | 1655.41 | 2.2% |
-| AL41 | 14.8% | 6.2% | 13.6% | -23.6% (desde 2026-07-08) | 1656.16 | 2.3% |
+| AL30 | 17.0% | 7.3% | 15.8% | -10.3% (desde 2026-07-08) | 1657.1 | 2.3% |
+| AL35 | 15.2% | 6.4% | 14.0% | -21.9% (desde 2026-07-08) | 1650.24 | 1.9% |
+| AE38 | 16.4% | 7.0% | 15.2% | -21.1% (desde 2026-07-08) | 1652.15 | 2.0% |
+| AL41 | 14.8% | 6.2% | 13.6% | -23.5% (desde 2026-07-08) | 1664.11 | 2.8% |
 
 - *Neto:* TIR proporcional al plazo menos 1,2% de comisiones de compra y venta (sin la comisión de 0,70% sobre las rentas ni derechos de mercado).
 - *Precio desde el 1.er dato:* variación del precio del bono. Es el riesgo que no aparece en la TIR: cuando sube el riesgo país, el bono baja, aunque la TIR calculada suba.
