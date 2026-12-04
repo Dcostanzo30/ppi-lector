@@ -1,13 +1,13 @@
-# Carry del inversor de a pie — 03/12/2026
+# Carry del inversor de a pie — 04/12/2026
 
-Dólar mayorista de referencia: 1619.2463. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.10% de puntas medidas (70 lecturas) (= 2.50%).
+Dólar mayorista de referencia: 1617.5855. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.10% de puntas medidas (70 lecturas) (= 2.50%).
 
 ## Lecap, sin cobertura y cubierta con dólar futuro
 
 | Letra | Vence | Días | TEA Lecap | Suba máx. del dólar sin perder (sin cobertura) | Futuro usado | Devaluación implícita | Cubierta bruta | Costos | **Cubierta neta** | Días para cubrir costos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S26F7 | 2027-02-26 | 85 | 29.6% | 3.08% | DLR/FEB27 | 5.42% | 0.76% | 4.17% | **-3.41%** | 460 |
-| S29E7 | 2027-01-29 | 57 | 26.6% | 0.69% | DLR/ENE27 | 3.32% | 0.42% | 4.17% | **-3.75%** | 555 |
+| S26F7 | 2027-02-26 | 85 | 29.6% | 3.08% | DLR/FEB27 | 5.53% | 0.66% | 4.17% | **-3.51%** | 533 |
+| S29E7 | 2027-01-29 | 57 | 26.6% | 0.69% | DLR/ENE27 | 3.43% | 0.32% | 4.17% | **-3.85%** | 736 |
 
 - *Suba máxima del dólar sin perder:* cuánto puede subir el dólar en el período (hasta el vencimiento) para que la Lecap sin cobertura, ya descontados los costos, no rinda menos que haber quedado en dólares.
 - *Cubierta bruta / neta:* resultado en dólares, en el período, de comprar la Lecap y fijar el precio de vuelta con el futuro del vencimiento igual o inmediato posterior. La neta resta los costos.
@@ -28,10 +28,10 @@ Quien ya tiene dólares compra el bono en dólares (D) y no paga el cambio de mo
 
 | Bono | TIR | Neto a 6 meses | Neto a 12 meses | Precio desde el 1.er dato | MEP implícito | MEP contra mayorista |
 |---|---|---|---|---|---|---|
-| AL30 | 17.0% | 7.3% | 15.8% | -10.3% (desde 2026-07-08) | 1657.1 | 2.3% |
-| AL35 | 15.2% | 6.4% | 14.0% | -21.9% (desde 2026-07-08) | 1650.24 | 1.9% |
-| AE38 | 16.4% | 7.0% | 15.2% | -21.1% (desde 2026-07-08) | 1652.15 | 2.0% |
-| AL41 | 14.8% | 6.2% | 13.6% | -23.5% (desde 2026-07-08) | 1664.11 | 2.8% |
+| AL30 | 17.0% | 7.3% | 15.8% | -10.3% (desde 2026-07-08) | 1657.1 | 2.4% |
+| AL35 | 15.2% | 6.4% | 14.0% | -21.9% (desde 2026-07-08) | 1650.24 | 2.0% |
+| AE38 | 16.4% | 7.0% | 15.2% | -21.1% (desde 2026-07-08) | 1652.15 | 2.1% |
+| AL41 | 14.8% | 6.2% | 13.6% | -23.5% (desde 2026-07-08) | 1664.11 | 2.9% |
 
 - *Neto:* TIR proporcional al plazo menos 1,2% de comisiones de compra y venta (sin la comisión de 0,70% sobre las rentas ni derechos de mercado).
 - *Precio desde el 1.er dato:* variación del precio del bono. Es el riesgo que no aparece en la TIR: cuando sube el riesgo país, el bono baja, aunque la TIR calculada suba.
