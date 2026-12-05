@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-12-04 07:27
+# Diagnóstico cauciones — 2026-12-04 21:49
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -16,10 +16,10 @@ Muestra de registros crudos (para ajustar la lectura):
 - DOLAR8: {"ticker": "DOLAR8", "description": "DOLAR 8", "currency": "Dolares billete | MEP", "type": "CAUCIONES", "market": "BYMA", "isin": null, "cajaValoresCode": 0, "nominalInPrice": 1}
 - Subyacentes de los instrumentos encontrados: {'?': 18}
 - Con precio actual: 18; sin precio: 0 []
-- Filas de historia diaria: 1490
+- Filas de historia diaria: 1496
 Muestra de precios actuales crudos:
 - DOLAR1: {"date": "2026-12-03T17:00:00.663-03:00", "price": 0.31, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.55, "marketChange": -0.24, "marketChangePercent": "0%"}
 - DOLAR2: {"date": "2026-12-02T17:00:00.457-03:00", "price": 0.55, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.45, "marketChangePercent": "0%"}
 - DOLAR3: {"date": "2026-12-01T17:00:00.493-03:00", "price": 1, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.8, "marketChange": 0.2, "marketChangePercent": "0%"}
 - DOLAR4: {"date": "2026-11-30T17:00:00.587-03:00", "price": 0.8, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.2, "marketChangePercent": "0%"}
-- DOLAR5: {"date": "2026-11-27T17:00:00.933-03:00", "price": 1.35, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.3, "marketChange": 1.05, "marketChangePercent": "0%"}
+- DOLAR5: {"date": "2026-12-04T17:00:00.483-03:00", "price": 0.15, "volume": 1217668739.59, "openingPrice": 1, "max": 1, "min": 0.1, "previousClose": 0.41, "marketChange": -0.26, "marketChangePercent": "-63.41%"}
