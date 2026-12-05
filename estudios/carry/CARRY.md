@@ -1,13 +1,13 @@
 # Carry del inversor de a pie — 04/12/2026
 
-Dólar mayorista de referencia: 1617.5855. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.10% de puntas medidas (70 lecturas) (= 2.50%).
+Dólar mayorista de referencia: 1617.5855. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.09% de puntas medidas (76 lecturas) (= 2.49%).
 
 ## Lecap, sin cobertura y cubierta con dólar futuro
 
 | Letra | Vence | Días | TEA Lecap | Suba máx. del dólar sin perder (sin cobertura) | Futuro usado | Devaluación implícita | Cubierta bruta | Costos | **Cubierta neta** | Días para cubrir costos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S26F7 | 2027-02-26 | 85 | 29.6% | 3.08% | DLR/FEB27 | 5.53% | 0.66% | 4.17% | **-3.51%** | 533 |
-| S29E7 | 2027-01-29 | 57 | 26.6% | 0.69% | DLR/ENE27 | 3.43% | 0.32% | 4.17% | **-3.85%** | 736 |
+| S26F7 | 2027-02-26 | 85 | 29.6% | 3.09% | DLR/FEB27 | 5.53% | 0.66% | 4.16% | **-3.5%** | 532 |
+| S29E7 | 2027-01-29 | 57 | 26.6% | 0.69% | DLR/ENE27 | 3.43% | 0.32% | 4.16% | **-3.84%** | 735 |
 
 - *Suba máxima del dólar sin perder:* cuánto puede subir el dólar en el período (hasta el vencimiento) para que la Lecap sin cobertura, ya descontados los costos, no rinda menos que haber quedado en dólares.
 - *Cubierta bruta / neta:* resultado en dólares, en el período, de comprar la Lecap y fijar el precio de vuelta con el futuro del vencimiento igual o inmediato posterior. La neta resta los costos.
@@ -16,9 +16,9 @@ Dólar mayorista de referencia: 1617.5855. Costo de ida y vuelta del cambio de d
 
 | Plazo | Rinde en pesos | Comisión PPI | Costo de cambio | **Neto en pesos de ida y vuelta** |
 |---|---|---|---|---|
-| 7 días | 0.41% | 0.05% | 2.50% | **-2.13%** |
-| 30 días | 1.78% | 0.20% | 2.50% | **-0.92%** |
-| 90 días | 5.33% | 0.60% | 2.50% | **2.23%** |
+| 7 días | 0.41% | 0.05% | 2.49% | **-2.13%** |
+| 30 días | 1.78% | 0.20% | 2.49% | **-0.92%** |
+| 90 días | 5.33% | 0.60% | 2.49% | **2.24%** |
 
 El neto es lo que deja, antes de que se mueva el dólar, pasar de dólares a pesos, prestar en caución y volver a dólares. Si el dólar sube más que ese neto, se pierde.
 
