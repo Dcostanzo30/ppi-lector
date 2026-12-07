@@ -110,7 +110,7 @@ def recibir(crudo):
             return
         _vistas.add(clave)
         if proyeccion_vivo and tipo == "ACCIONES":
-            proyeccion_vivo.operacion(tk, fecha)
+            proyeccion_vivo.operacion(tk, fecha, num(m.get("VolumeCurrency")) or 0.0, nom)
         if p: _abrio.add(tk)
         try:
             ts = datetime.fromisoformat(fecha).replace(tzinfo=None)
@@ -180,11 +180,14 @@ def _enviar():
     ultimo_dolar = ultimo_pre = ultimo_res = ultimo_e1 = 0.0
     while True:
         time.sleep(1.5)
-        if proyeccion_vivo and time.time() - ultimo_e1 >= 60:
-            ultimo_e1 = time.time()
+        if proyeccion_vivo:
             try:
-                for f in proyeccion_vivo.filas():
+                for f in proyeccion_vivo.avisos():   # operaciones grandes: al instante
                     _cola.put(f)
+                if time.time() - ultimo_e1 >= proyeccion_vivo.PERIODO:
+                    ultimo_e1 = time.time()
+                    for f in proyeccion_vivo.filas():
+                        _cola.put(f)
             except Exception:
                 pass
         if time.time() - ultimo_dolar >= 30:

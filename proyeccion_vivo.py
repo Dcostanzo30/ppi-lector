@@ -3,25 +3,33 @@
 Durante la rueda cuenta, por especie del panel líder, dos cosas con la misma definición que el bibliorato:
   - movimientos del precio medio del libro: cambios del medio entre hojas válidas consecutivas (punto 8.3): hora del evento
     entre 10:30 y 17:00, 5 niveles por lado, libro no cruzado; una hoja inválida se saltea sin reiniciar el medio previo;
-  - operaciones: registros de operación con el mismo timestamp de evento cuentan una vez (como bloques.py y la cadencia). Cada minuto aplica la plantilla E1 armada la noche anterior en
+  - operaciones: registros de operación con el mismo timestamp de evento cuentan una vez (como bloques.py y la cadencia);
+  - monto negociado en pesos y cantidad negociada en acciones (suma de las operaciones de la rueda).
+Además marca las operaciones grandes: una operación (registros con el mismo timestamp de evento) cuyo importe supera el
+percentil 99 de las operaciones de la especie en las 20 ruedas previas (grandes_proxima.csv), y publica las franjas de 15'
+del día en las que las operaciones grandes suelen ser más frecuentes que el promedio. Cada minuto aplica la plantilla E1 armada la noche anterior en
 ppi--datos (estudios/microestructura/predictores/proyeccion_e1/plantilla_proxima.csv: los cocientes resto/visto de las 8
 ruedas previas en cada minuto, una plantilla por medida) y publica, por especie, una fila en la tabla ops de Supabase:
-"E1:TICKER" para los movimientos del medio y "E1O:TICKER" para las operaciones, con
-  nom = vistos · precio = resto proyectado (mediana) · mind / maxd = banda mínimo–máximo · acum = total proyectado.
+"E1:TICKER" movimientos del medio, "E1O:TICKER" operaciones, "E1M:TICKER" monto en pesos, "E1C:TICKER" cantidad, con
+  nom = vistos · precio = resto proyectado (mediana) · mind / maxd = banda mínimo–máximo · acum = total proyectado,
+cada 5 minutos. "BLQ:TICKER" en el momento de cada operación grande (nom = grandes en el día, precio = umbral, acum = importe
+de la operación) y, una vez al arrancar, "ZONA:HH:MM" por franja (precio = frecuencia de grandes / promedio del día).
 Si el lector se reinicia, retoma la cuenta desde la última fila publicada hoy. Nunca frena al lector: ante cualquier error,
 no proyecta y sigue.
 """
-import csv, io, os, time
+import csv, gzip, io, os, time
 from datetime import datetime
 import requests
 
 PANEL_E1 = ["ALUA", "BBAR", "BMA", "BYMA", "CEPU", "CRES", "ECOG", "EDN", "GGAL", "LOMA", "METR", "PAMP", "SUPV", "TGNO4",
             "TGSU2", "TRAN", "TXAR", "VALO", "YPFD"]
-RUTA = "estudios/microestructura/predictores/proyeccion_e1/plantilla_proxima.csv"
+DIR = "estudios/microestructura/predictores/proyeccion_e1"
+PERIODO = 300   # segundos entre publicaciones de la proyección
 _plant, _medio, _info = {}, {}, {"base": "s/d", "estado": "sin plantilla"}
-_cuenta = {"medio": {}, "ops": {}}
-_ts_ops = {}   # ticker -> timestamps de evento ya contados (una orden que barre varios niveles cuenta una vez)
-PREFIJO = {"medio": "E1:", "ops": "E1O:"}
+_cuenta = {"medio": {}, "ops": {}, "monto": {}, "cantidad": {}}
+_ts_ops = {}   # ticker -> {timestamp de evento: importe acumulado de esa operación}
+PREFIJO = {"medio": "E1:", "ops": "E1O:", "monto": "E1M:", "cantidad": "E1C:"}
+_umbral, _zonas, _grandes, _cola_blq = {}, [], {}, []
 
 
 def _seg(fecha):
@@ -32,15 +40,26 @@ def _seg(fecha):
         return None
 
 
+def _bajar(nombre, tok):
+    r = requests.get(f"https://api.github.com/repos/Dcostanzo30/ppi--datos/contents/{DIR}/{nombre}", timeout=60,
+                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github.raw"})
+    r.raise_for_status()
+    return gzip.decompress(r.content).decode() if nombre.endswith(".gz") else r.text
+
+
 def cargar_plantilla():
     tok = os.environ.get("DATOS_TOKEN", "")
     if not tok:
         _info["estado"] = "sin DATOS_TOKEN"; return
     try:
-        r = requests.get(f"https://api.github.com/repos/Dcostanzo30/ppi--datos/contents/{RUTA}", timeout=30,
-                         headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github.raw"})
-        r.raise_for_status()
-        for f in csv.DictReader(io.StringIO(r.text)):
+        for f in csv.DictReader(io.StringIO(_bajar("grandes_proxima.csv", tok))):
+            if f["valor"] in ("s/d", ""): continue
+            if f["tipo"] == "umbral": _umbral[f["clave"]] = float(f["valor"])
+            elif f["tipo"] == "franja": _zonas.append((f["clave"], float(f["valor"]), int(f["n_grandes"])))
+    except Exception as e:
+        print(f"proyección E1: sin operaciones grandes ({str(e)[:80]})", flush=True)
+    try:
+        for f in csv.DictReader(io.StringIO(_bajar("plantilla_proxima.csv.gz", tok))):
             if f["min"] in ("s/d", "") or f["med"] in ("s/d", ""): continue
             _plant[(f.get("medida", "medio"), f["especie"], f["minuto"])] = (float(f["min"]), float(f["med"]), float(f["max"]))
             _info["base"] = f"{f['base_desde']} a {f['base_hasta']}"
@@ -58,11 +77,17 @@ def retomar(url, cab):
         r = requests.get(f"{url}/rest/v1/ops", timeout=15, headers=cab,
                          params={"select": "tk,nom,ts", "fecha": f"eq.{hoy}", "tk": "like.E1*", "order": "ts.desc", "limit": "4000"})
         r.raise_for_status()
+        por_pref = {v: k for k, v in PREFIJO.items()}
         for f in r.json():
-            medida = "ops" if f["tk"].startswith("E1O:") else "medio"; tk = f["tk"].split(":", 1)[1]
-            if tk not in _cuenta[medida] and f.get("nom") is not None: _cuenta[medida][tk] = int(f["nom"])
-        n = len(_cuenta["medio"]) + len(_cuenta["ops"])
-        if n: print(f"proyección E1: retomo la cuenta ({len(_cuenta['medio'])} especies medio, {len(_cuenta['ops'])} operaciones)", flush=True)
+            pre, tk = f["tk"].split(":", 1); medida = por_pref.get(pre + ":")
+            if medida and tk not in _cuenta[medida] and f.get("nom") is not None: _cuenta[medida][tk] = float(f["nom"])
+        r = requests.get(f"{url}/rest/v1/ops", timeout=15, headers=cab,
+                         params={"select": "tk,nom,ts", "fecha": f"eq.{hoy}", "tk": "like.BLQ:*", "order": "ts.desc", "limit": "500"})
+        if r.ok:
+            for f in r.json():
+                tk = f["tk"][4:]
+                if tk not in _grandes and f.get("nom") is not None: _grandes[tk] = int(f["nom"])
+        if any(_cuenta.values()): print(f"proyección E1: retomo la cuenta ({', '.join(f'{k} {len(v)}' for k, v in _cuenta.items())})", flush=True)
     except Exception as e:
         print(f"proyección E1: no pude retomar la cuenta ({str(e)[:80]})", flush=True)
 
@@ -86,17 +111,40 @@ def libro(tk, m):
         pass
 
 
-def operacion(tk, fecha):
-    """Se llama con cada operación nueva de una acción. Cuenta una por timestamp de evento, dentro de la rueda."""
+def operacion(tk, fecha, importe=0.0, cantidad=0.0):
+    """Se llama con cada operación nueva (ya sin repetidas) de una acción. Cuenta una operación por timestamp de evento,
+    suma monto y cantidad, y avisa si la operación (todos los registros de ese timestamp) pasa el umbral de grande."""
     if not _plant or tk not in PANEL_E1: return
     try:
         s = _seg(fecha)
         if s is None or not (37800 <= s <= 61200): return
-        vistos = _ts_ops.setdefault(tk, set())
-        if fecha in vistos: return
-        vistos.add(fecha); _cuenta["ops"][tk] = _cuenta["ops"].get(tk, 0) + 1
+        vistos = _ts_ops.setdefault(tk, {})
+        if fecha not in vistos:
+            vistos[fecha] = 0.0; _cuenta["ops"][tk] = _cuenta["ops"].get(tk, 0) + 1
+        c = _cuenta
+        c["monto"][tk] = c["monto"].get(tk, 0.0) + (importe or 0.0); c["cantidad"][tk] = c["cantidad"].get(tk, 0.0) + (cantidad or 0.0)
+        antes = vistos[fecha]; vistos[fecha] = antes + (importe or 0.0)
+        u = _umbral.get(tk)
+        if u and antes < u <= vistos[fecha]:
+            _grandes[tk] = _grandes.get(tk, 0) + 1
+            ahora = datetime.now()
+            _cola_blq.append({"clave": f"BLQ:{tk}|{fecha}", "fecha": ahora.strftime("%Y-%m-%d"), "ts": ahora.isoformat(timespec="milliseconds"),
+                              "tk": f"BLQ:{tk}", "precio": round(u, 0), "nom": float(_grandes[tk]), "monto": round(vistos[fecha], 0),
+                              "acum": round(vistos[fecha], 0), "lado": "M", "var": None, "maxd": None, "mind": round(s, 3)})
     except Exception:
         pass
+
+
+def avisos():
+    """Operaciones grandes nuevas (se publican al instante) y, la primera vez, las franjas del día."""
+    out = _cola_blq[:]; del _cola_blq[:len(out)]
+    if _zonas and not _info.get("zonas_enviadas"):
+        _info["zonas_enviadas"] = True; hoy = datetime.now()
+        for hhmm, rel, n in _zonas:
+            out.append({"clave": f"ZONA:{hhmm}|{hoy:%Y-%m-%d}", "fecha": hoy.strftime("%Y-%m-%d"), "ts": hoy.isoformat(timespec="milliseconds"),
+                        "tk": f"ZONA:{hhmm}", "precio": rel, "nom": float(n), "monto": 0.0, "acum": None, "lado": "M", "var": None,
+                        "maxd": None, "mind": None})
+    return out
 
 
 def filas(ahora=None):
@@ -113,6 +161,6 @@ def filas(ahora=None):
             if not q or visto <= 0: continue
             mn, md, mx = (visto * x for x in q)
             out.append({"clave": f"{pre}{tk}|{ahora:%Y-%m-%dT%H:%M}", "fecha": ahora.strftime("%Y-%m-%d"),
-                        "ts": ahora.isoformat(timespec="milliseconds"), "tk": f"{pre}{tk}", "precio": round(md, 1), "nom": float(visto),
+                        "ts": ahora.isoformat(timespec="milliseconds"), "tk": f"{pre}{tk}", "precio": round(md, 1), "nom": round(float(visto), 1),
                         "monto": 0.0, "acum": round(visto + md, 1), "lado": "M", "var": None, "maxd": round(mx, 1), "mind": round(mn, 1)})
     return out
