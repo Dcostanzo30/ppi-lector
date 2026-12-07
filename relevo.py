@@ -109,6 +109,8 @@ def recibir(crudo):
         if clave in _vistas:
             return
         _vistas.add(clave)
+        if proyeccion_vivo and tipo == "ACCIONES":
+            proyeccion_vivo.operacion(tk, fecha)
         if p: _abrio.add(tk)
         try:
             ts = datetime.fromisoformat(fecha).replace(tzinfo=None)

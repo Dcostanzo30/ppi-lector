@@ -670,7 +670,7 @@ function pintarTitulos() {
 }
 
 // ---------- pantalla de PREAPERTURA (cada especie hasta su primera operación real; se abre sola antes de las 10:40) ----------
-let PRE = {}, CIERRE_ANT = {}, preAuto = false, E1 = {};
+let PRE = {}, CIERRE_ANT = {}, preAuto = false, E1 = {}, E1O = {};
 function datosPre(tk) {
   const pr = PRE[tk], e = S[tk], ca = CIERRE_ANT[tk];
   const abrio = e && e.ops.length ? e.ops[0] : null;
@@ -715,13 +715,16 @@ function pintarPre() {
 // ---------- proyección E1 de la jornada (movimientos del precio medio que le quedan a cada especie) ----------
 function pintarProy() {
   const box = $('proy'); if (box.hidden) return;
-  const filas = PANEL.filter(tk => E1[tk]).map(tk => ({ tk, ...E1[tk] })).sort((a, b) => (b.med / b.visto) - (a.med / a.visto));
-  const ult = filas.length ? Math.max(...filas.map(f => f.t)) : null;
+  const filas = PANEL.filter(tk => E1[tk] || E1O[tk]).map(tk => ({ tk, m: E1[tk], o: E1O[tk] }))
+    .sort((a, b) => ((b.m ? b.m.med / b.m.visto : 0) - (a.m ? a.m.med / a.m.visto : 0)));
+  const ts = filas.flatMap(f => [f.m?.t, f.o?.t]).filter(x => x != null), ult = ts.length ? Math.max(...ts) : null;
   let h = `<h2>Proyección de la jornada ${ult ? '· ' + hhmmss(ult) : ''}</h2>
-    <p class="nota">Movimientos del precio medio que le quedan a cada especie hasta las 17:00. E1: lo visto hasta ahora × los cocientes de las 8 ruedas previas en este minuto. Banda mínimo–máximo: cubre cerca del 78% en la historia; en la primera hora tiende a quedarse corta. Ordenadas por lo que falta en relación con lo visto.</p>`;
+    <p class="nota">Lo que le queda a cada especie hasta las 17:00, en dos medidas: movimientos del precio medio del libro (cada vez que cambia el medio entre la mejor compra y la mejor venta) y operaciones (una orden que barre varios niveles cuenta una). E1: lo visto hasta ahora × los cocientes de las 8 ruedas previas en este minuto. La banda mínimo–máximo cubre cerca del 78% en la historia; en la primera hora tiende a quedarse corta. Ordenadas por movimientos que faltan en relación con los vistos.</p>`;
   if (!filas.length) { box.innerHTML = h + '<p class="nota">Todavía no hay proyección: empieza a las 10:31 con la primera hoja válida de cada especie.</p>'; return; }
-  h += `<div class="tabla"><table><thead><tr><th>Especie</th><th>Vistos</th><th>Restan (mediana)</th><th>Banda</th><th>Total proyectado</th><th>Falta / visto</th></tr></thead><tbody>`;
-  for (const f of filas) h += `<tr><td>${f.tk}</td><td>${ar(f.visto)}</td><td><b>${ar(f.med)}</b></td><td>${ar(f.min)} – ${ar(f.max)}</td><td>${ar(f.total)}</td><td>${ar(f.med / f.visto, 2)}</td></tr>`;
+  const cel = d => d ? `<td>${ar(d.visto)}</td><td><b>${ar(d.med)}</b></td><td>${ar(d.min)} – ${ar(d.max)}</td><td>${ar(d.total)}</td>` : '<td>—</td><td>—</td><td>—</td><td>—</td>';
+  h += `<div class="tabla"><table><thead><tr><th rowspan="2">Especie</th><th colspan="4">Movimientos del precio medio</th><th colspan="4">Operaciones</th></tr>
+    <tr><th>Vistos</th><th>Restan</th><th>Banda</th><th>Total</th><th>Vistas</th><th>Restan</th><th>Banda</th><th>Total</th></tr></thead><tbody>`;
+  for (const f of filas) h += `<tr><td>${f.tk}</td>${cel(f.m)}${cel(f.o)}</tr>`;
   box.innerHTML = h + '</tbody></table></div>';
 }
 $('btnProy').onclick = () => { const b = $('proy'); b.hidden = !b.hidden; $('btnProy').classList.toggle('on', !b.hidden); pintar(); };
@@ -861,7 +864,7 @@ async function vivo(url, key) {
   if (!window.supabase) { $('cfgEstado').textContent = 'No cargó la librería de Supabase; revisá la conexión.'; return; }
   if (demoTimer) clearInterval(demoTimer);
   $('velocidad').hidden = true;
-  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {};
+  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {};
   $('modo').innerHTML = '<b>CONECTANDO…</b>';
   armar();
   try {
@@ -913,9 +916,9 @@ async function vivo(url, key) {
 }
 function cargarFila(r) {
   if (vistas.has(r.clave)) return; vistas.add(r.clave);
-  if (r.tk && r.tk.startsWith('E1:')) {       // proyección E1 de la jornada (ver proyeccion_vivo.py)
-    const tk = r.tk.slice(3), t = segDe(r.ts);
-    if (!E1[tk] || E1[tk].t <= t) E1[tk] = { t, visto: r.nom, med: r.precio, min: r.mind, max: r.maxd, total: r.acum };
+  if (r.tk && (r.tk.startsWith('E1:') || r.tk.startsWith('E1O:'))) {   // proyección E1 de la jornada (ver proyeccion_vivo.py)
+    const ops = r.tk.startsWith('E1O:'), D = ops ? E1O : E1, tk = r.tk.slice(ops ? 4 : 3), t = segDe(r.ts);
+    if (!D[tk] || D[tk].t <= t) D[tk] = { t, visto: r.nom, med: r.precio, min: r.mind, max: r.maxd, total: r.acum };
     return;
   }
   if (r.tk && r.tk.startsWith('PRE:')) {      // libro de preapertura (ver relevo.py)
