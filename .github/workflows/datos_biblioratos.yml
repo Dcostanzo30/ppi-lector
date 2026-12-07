@@ -2,6 +2,7 @@
 # Corre en ppi-lector (público: no gasta minutos) cuando termina "Procesar tiempo real" y guarda en main de ppi--datos
 # (la rama microestructura-biblioratos se unió a main el 05/12/2026, autorizado por Domingo).
 # Solo arma jornadas con la cinta completa: días anteriores a hoy, o hoy después de las 18:30 si ya está la parte de la tarde.
+# Después arma la proyección E1 diaria de las 19 especies con su contraste al cierre (pedido de Domingo, 07/12/2026).
 # Toma la cinta de main (sin guardarla en la rama) y, por especie, solo la jornada anterior (para la continuidad).
 name: Biblioratos del panel líder (desde ppi-lector, para ppi--datos)
 
@@ -31,7 +32,7 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q orjson
+      - run: pip install -q orjson numpy
       - name: Clonar ppi--datos (sin la cinta ni los biblioratos viejos)
         run: |
           git clone -q --filter=blob:none --no-checkout -b "$RAMA" "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
@@ -49,7 +50,7 @@ jobs:
           echo "FECHAS=$fechas" >> "$GITHUB_ENV"; echo "jornadas a armar:${fechas:- ninguna}"
           [ -z "$fechas" ] && exit 0
           git sparse-checkout init --no-cone
-          { echo "/$M/*.py"; echo "/$M/biblioratos/_jornadas.csv"; echo "/$M/biblioratos/*/continuidad.csv"
+          { echo "/$M/*.py"; echo "/$M/predictores/proyeccion_e1.py"; echo "/$M/predictores/proyeccion_e1/"; echo "/$M/biblioratos/_jornadas.csv"; echo "/$M/biblioratos/*/continuidad.csv"
             for f in $fechas; do prev=$(echo "$hechas $fechas" | tr ' ' '\n' | grep -E '^[0-9]' | sort -u | awk -v f="$f" '$0<f' | tail -1)
               [ -n "$prev" ] && echo "/$M/biblioratos/*/$prev/"; echo "/tiempo_real/$f/"; done; } > .git/info/sparse-checkout
           git checkout -q "$RAMA"
@@ -59,13 +60,18 @@ jobs:
         if: env.FECHAS != ''
         working-directory: datos/estudios/microestructura
         run: python biblioratos_jornada.py $FECHAS
+      - name: Proyección E1 y contraste
+        if: env.FECHAS != ''
+        working-directory: datos/estudios/microestructura
+        run: |
+          python predictores/proyeccion_e1.py $FECHAS || echo "::warning::proyección E1 falló; los biblioratos se guardan igual"
       - name: Guardar en ppi--datos
         if: env.FECHAS != ''
         working-directory: datos
         run: |
           git config user.name "bot-biblioratos"; git config user.email "bot@users.noreply.github.com"
-          git add --sparse "$M/biblioratos"
+          git add --sparse "$M/biblioratos" "$M/predictores/proyeccion_e1"
           git diff --cached --quiet && { echo "Nada nuevo"; exit 0; }
-          git commit -q -m "Biblioratos del panel líder:$FECHAS (desde ppi-lector) [skip ci]"
+          git commit -q -m "Biblioratos y proyección E1 del panel líder:$FECHAS (desde ppi-lector) [skip ci]"
           for i in 1 2 3 4 5; do git push -q origin "$RAMA" && exit 0; git pull -q --rebase origin "$RAMA"; sleep 5; done; exit 1
 # FIN datos_biblioratos.yml
