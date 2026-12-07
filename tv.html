@@ -131,6 +131,7 @@ canvas{display:block;width:100%}
     </select>
     <button id="btnPre" type="button">Preapertura</button>
     <button id="btnCierre" type="button">Cierre</button>
+    <button id="btnProy" type="button">Proyección</button>
     <button id="btnTodas" type="button">Ver las 22</button>
     <button id="btnCarteras" type="button">Carteras</button>
     <a class="boton" href="piso_techo.html" target="_blank" rel="noopener">Piso y techo</a>
@@ -159,6 +160,7 @@ canvas{display:block;width:100%}
 <section id="carteras" class="todas cierre" hidden></section>
 <section id="pre" class="todas cierre" hidden></section>
 <section id="cierre" class="todas cierre" hidden></section>
+<section id="proy" class="todas cierre" hidden></section>
 
 <main id="cuerpo" class="cuerpo">
   <div id="grilla" class="grilla"><div class="vacia">Cargando la cinta…</div></div>
@@ -668,7 +670,7 @@ function pintarTitulos() {
 }
 
 // ---------- pantalla de PREAPERTURA (cada especie hasta su primera operación real; se abre sola antes de las 10:40) ----------
-let PRE = {}, CIERRE_ANT = {}, preAuto = false;
+let PRE = {}, CIERRE_ANT = {}, preAuto = false, E1 = {}, E1O = {}, E1M = {}, E1C = {}, BLQ = {}, ZONA = {};
 function datosPre(tk) {
   const pr = PRE[tk], e = S[tk], ca = CIERRE_ANT[tk];
   const abrio = e && e.ops.length ? e.ops[0] : null;
@@ -710,6 +712,37 @@ function pintarPre() {
     Apertura teórica: el precio que más cantidad ejecutaría con los 5 niveles visibles cuando el libro está cruzado (compra ≥ venta); "sin cruce" = todavía no hay precio de equilibrio.
     Si una especie no aparece, PPI no mandó su libro de preapertura.</p>`;
 }
+// ---------- proyección E1 de la jornada (movimientos del precio medio que le quedan a cada especie) ----------
+function pintarProy() {
+  const box = $('proy'); if (box.hidden) return;
+  const filas = PANEL.filter(tk => E1[tk] || E1O[tk] || E1M[tk] || E1C[tk]).map(tk => ({ tk, m: E1[tk], o: E1O[tk], p: E1M[tk], c: E1C[tk], g: BLQ[tk] }))
+    .sort((a, b) => ((b.m ? b.m.med / b.m.visto : 0) - (a.m ? a.m.med / a.m.visto : 0)));
+  const ts = filas.flatMap(f => [f.m?.t, f.o?.t, f.p?.t, f.c?.t]).filter(x => x != null), ult = ts.length ? Math.max(...ts) : null;
+  // franjas de 15' donde suelen ocurrir las operaciones grandes (20 ruedas previas, panel)
+  const fr = Object.keys(ZONA).sort(), aqui = ahora ? Math.floor((ahora / 60 - 630) / 15) : -1;
+  const nivel = rel => rel >= 1.25 ? 'alta' : rel <= 0.75 ? 'baja' : 'media';
+  let zona = '';
+  if (fr.length) {
+    const act = fr[aqui], prox = fr.slice(Math.max(aqui + 1, 0)).find(k => ZONA[k].rel >= 1.25);
+    zona = `<p style="margin:4px 0;font-family:var(--f-dat);font-size:14px">${act ? `Franja ${act}: operaciones grandes <b>×${ar(ZONA[act].rel, 1)}</b> del promedio (zona ${nivel(ZONA[act].rel)})` : 'Fuera de la rueda'}${prox ? ` · próxima zona alta: <b>${prox}</b>` : ''}</p>
+      <div style="display:flex;gap:2px;margin:6px 0 10px">${fr.map((k, i) => { const z = ZONA[k], n = nivel(z.rel);
+        return `<span title="${k} · ×${ar(z.rel, 2)}" style="flex:1;height:14px;border-radius:2px;background:${n === 'alta' ? 'var(--warn)' : n === 'baja' ? 'color-mix(in srgb,var(--muted) 35%,transparent)' : 'color-mix(in srgb,var(--warn) 35%,transparent)'};${i === aqui ? 'outline:2px solid var(--accent);outline-offset:1px' : ''}"></span>`; }).join('')}</div>
+      <p class="nota">Franjas de 15' de 10:30 a 17:00. Color fuerte: las operaciones grandes son al menos 1,25 veces más frecuentes que el promedio del día; tenue: menos de 0,75. Marco: la franja actual.</p>`;
+  }
+  let h = `<h2>Proyección de la jornada ${ult ? '· ' + hhmmss(ult) : ''}</h2>${zona}
+    <p class="nota">Lo que le queda a cada especie hasta las 17:00 en cuatro medidas: movimientos del precio medio del libro (cada cambio del medio entre la mejor compra y la mejor venta), operaciones (una orden que barre varios niveles cuenta una), monto en pesos y cantidad de acciones. E1: lo visto hasta ahora × los cocientes de las 8 ruedas previas en este minuto; se actualiza cada 5 minutos. La banda mínimo–máximo cubre cerca del 78% en la historia; en la primera hora tiende a quedarse corta. En monto y cantidad el centro es poco preciso (una operación grande mueve el total): leer la banda. Grandes: operaciones con importe sobre el percentil 99 de la especie en las 20 ruedas previas; resaltadas si la última fue hace menos de 5 minutos.</p>`;
+  if (!filas.length) { box.innerHTML = h + '<p class="nota">Todavía no hay proyección: empieza a las 10:31 con la primera hoja válida de cada especie.</p>'; return; }
+  const M = v => v == null ? '—' : ar(v / 1e6, v >= 1e8 ? 0 : 1);
+  const cel = (d, f = ar) => d ? `<td>${f(d.visto)}</td><td><b>${f(d.med)}</b></td><td>${f(d.min)} – ${f(d.max)}</td>` : '<td>—</td><td>—</td><td>—</td>';
+  h += `<div class="tabla"><table><thead><tr><th rowspan="2">Especie</th><th colspan="3">Movimientos del precio medio</th><th colspan="3">Operaciones</th><th colspan="3">Monto ($ millones)</th><th colspan="3">Cantidad (acciones)</th><th colspan="2">Grandes</th></tr>
+    <tr><th>Vistos</th><th>Restan</th><th>Banda</th><th>Vistas</th><th>Restan</th><th>Banda</th><th>Visto</th><th>Resta</th><th>Banda</th><th>Vista</th><th>Resta</th><th>Banda</th><th>Hoy</th><th>Última</th></tr></thead><tbody>`;
+  for (const f of filas) {
+    const g = f.g, reciente = g && ahora && ahora - g.t < 300;
+    h += `<tr><td>${f.tk}</td>${cel(f.m)}${cel(f.o)}${cel(f.p, M)}${cel(f.c)}<td>${g ? ar(g.n) : '0'}</td><td${reciente ? ' style="color:var(--warn);font-weight:600"' : ''}>${g ? hhmmss(g.t) + ' · $' + M(g.imp) + ' M' : '—'}</td></tr>`;
+  }
+  box.innerHTML = h + '</tbody></table></div>';
+}
+$('btnProy').onclick = () => { const b = $('proy'); b.hidden = !b.hidden; $('btnProy').classList.toggle('on', !b.hidden); pintar(); };
 $('btnPre').onclick = () => { const b = $('pre'); b.hidden = !b.hidden; $('btnPre').classList.toggle('on', !b.hidden); pintar(); };
 async function cargarCierresAnteriores(hoy) {
   try {
@@ -807,7 +840,7 @@ function pintar() {
     if (!cierreAuto && ahora >= 17 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
     pintarCierre(pn);
     if (!preAuto && modo === 'vivo' && ahora && ahora < 10 * 3600 + 40 * 60) { preAuto = true; $('pre').hidden = false; $('btnPre').classList.add('on'); }
-    pintarPre(); pintarCarteras(); pintarTitulos();
+    pintarPre(); pintarCarteras(); pintarTitulos(); pintarProy();
   });
 }
 window.addEventListener('resize', pintar);
@@ -846,7 +879,7 @@ async function vivo(url, key) {
   if (!window.supabase) { $('cfgEstado').textContent = 'No cargó la librería de Supabase; revisá la conexión.'; return; }
   if (demoTimer) clearInterval(demoTimer);
   $('velocidad').hidden = true;
-  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {};
+  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {}; E1M = {}; E1C = {}; BLQ = {}; ZONA = {};
   $('modo').innerHTML = '<b>CONECTANDO…</b>';
   armar();
   try {
@@ -898,6 +931,19 @@ async function vivo(url, key) {
 }
 function cargarFila(r) {
   if (vistas.has(r.clave)) return; vistas.add(r.clave);
+  const pre = r.tk && r.tk.includes(':') ? r.tk.slice(0, r.tk.indexOf(':') + 1) : '';
+  const PROY = { 'E1:': E1, 'E1O:': E1O, 'E1M:': E1M, 'E1C:': E1C };
+  if (PROY[pre]) {                              // proyección E1 de la jornada (ver proyeccion_vivo.py)
+    const D = PROY[pre], tk = r.tk.slice(pre.length), t = segDe(r.ts);
+    if (!D[tk] || D[tk].t <= t) D[tk] = { t, visto: r.nom, med: r.precio, min: r.mind, max: r.maxd, total: r.acum };
+    return;
+  }
+  if (pre === 'BLQ:') {                         // operación grande (importe sobre el percentil 99 de la especie)
+    const tk = r.tk.slice(4), t = r.mind ?? segDe(r.ts);
+    if (!BLQ[tk] || BLQ[tk].n <= r.nom) BLQ[tk] = { n: r.nom, t, imp: r.acum, umbral: r.precio };
+    return;
+  }
+  if (pre === 'ZONA:') { ZONA[r.tk.slice(5)] = { rel: r.precio, n: r.nom }; return; }
   if (r.tk && r.tk.startsWith('PRE:')) {      // libro de preapertura (ver relevo.py)
     const tk = r.tk.slice(4), t = segDe(r.ts);
     if (!PRE[tk] || PRE[tk].t <= t) PRE[tk] = { t, p: r.precio, ejec: r.nom, pc: r.acum, pv: r.var, a1: r.maxd, b1: r.mind, cruz: r.lado === 'X' };

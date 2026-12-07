@@ -4,6 +4,10 @@ import json, os, queue, threading, time
 from datetime import datetime
 import requests
 from pantalla import parsear, num, mejor
+try:
+    import proyeccion_vivo   # proyección E1 en vivo para la mesa (07/12/2026); si falla, el relevo sigue igual
+except Exception:
+    proyeccion_vivo = None
 
 URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
 CLAVE = os.environ.get("SUPABASE_SECRET", "").strip()
@@ -89,6 +93,8 @@ def recibir(crudo):
         else:
             return
         if m.get("Trade") not in (True, "true", "True"):
+            if proyeccion_vivo and tipo == "ACCIONES":
+                proyeccion_vivo.libro(tk, m)
             bc, bv = mejor(m.get("Bids")), mejor(m.get("Offers"))
             _puntas[tk] = (bc, bv)
             _libro[tk] = {"bids": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Bids") or [])[:5] if isinstance(n, dict)],
@@ -103,6 +109,8 @@ def recibir(crudo):
         if clave in _vistas:
             return
         _vistas.add(clave)
+        if proyeccion_vivo and tipo == "ACCIONES":
+            proyeccion_vivo.operacion(tk, fecha, num(m.get("VolumeCurrency")) or 0.0, nom)
         if p: _abrio.add(tk)
         try:
             ts = datetime.fromisoformat(fecha).replace(tzinfo=None)
@@ -169,9 +177,19 @@ def _preapertura():
 
 def _enviar():
     s = requests.Session()
-    ultimo_dolar = ultimo_pre = ultimo_res = 0.0
+    ultimo_dolar = ultimo_pre = ultimo_res = ultimo_e1 = 0.0
     while True:
         time.sleep(1.5)
+        if proyeccion_vivo:
+            try:
+                for f in proyeccion_vivo.avisos():   # operaciones grandes: al instante
+                    _cola.put(f)
+                if time.time() - ultimo_e1 >= proyeccion_vivo.PERIODO:
+                    ultimo_e1 = time.time()
+                    for f in proyeccion_vivo.filas():
+                        _cola.put(f)
+            except Exception:
+                pass
         if time.time() - ultimo_dolar >= 30:
             ultimo_dolar = time.time()
             try:
@@ -219,6 +237,11 @@ def _enviar():
 
 
 if ACTIVO:
+    if proyeccion_vivo:
+        try:
+            proyeccion_vivo.cargar_plantilla(); proyeccion_vivo.retomar(URL, _cab())
+        except Exception as e:
+            print(f"relevo: proyección E1 apagada ({str(e)[:80]})", flush=True)
     threading.Thread(target=_enviar, daemon=True).start()
     print("relevo: activo (Supabase)", flush=True)
 else:
