@@ -131,6 +131,7 @@ canvas{display:block;width:100%}
     </select>
     <button id="btnPre" type="button">Preapertura</button>
     <button id="btnCierre" type="button">Cierre</button>
+    <button id="btnProy" type="button">Proyección</button>
     <button id="btnTodas" type="button">Ver las 22</button>
     <button id="btnCarteras" type="button">Carteras</button>
     <a class="boton" href="piso_techo.html" target="_blank" rel="noopener">Piso y techo</a>
@@ -159,6 +160,7 @@ canvas{display:block;width:100%}
 <section id="carteras" class="todas cierre" hidden></section>
 <section id="pre" class="todas cierre" hidden></section>
 <section id="cierre" class="todas cierre" hidden></section>
+<section id="proy" class="todas cierre" hidden></section>
 
 <main id="cuerpo" class="cuerpo">
   <div id="grilla" class="grilla"><div class="vacia">Cargando la cinta…</div></div>
@@ -668,7 +670,7 @@ function pintarTitulos() {
 }
 
 // ---------- pantalla de PREAPERTURA (cada especie hasta su primera operación real; se abre sola antes de las 10:40) ----------
-let PRE = {}, CIERRE_ANT = {}, preAuto = false;
+let PRE = {}, CIERRE_ANT = {}, preAuto = false, E1 = {};
 function datosPre(tk) {
   const pr = PRE[tk], e = S[tk], ca = CIERRE_ANT[tk];
   const abrio = e && e.ops.length ? e.ops[0] : null;
@@ -710,6 +712,19 @@ function pintarPre() {
     Apertura teórica: el precio que más cantidad ejecutaría con los 5 niveles visibles cuando el libro está cruzado (compra ≥ venta); "sin cruce" = todavía no hay precio de equilibrio.
     Si una especie no aparece, PPI no mandó su libro de preapertura.</p>`;
 }
+// ---------- proyección E1 de la jornada (movimientos del precio medio que le quedan a cada especie) ----------
+function pintarProy() {
+  const box = $('proy'); if (box.hidden) return;
+  const filas = PANEL.filter(tk => E1[tk]).map(tk => ({ tk, ...E1[tk] })).sort((a, b) => (b.med / b.visto) - (a.med / a.visto));
+  const ult = filas.length ? Math.max(...filas.map(f => f.t)) : null;
+  let h = `<h2>Proyección de la jornada ${ult ? '· ' + hhmmss(ult) : ''}</h2>
+    <p class="nota">Movimientos del precio medio que le quedan a cada especie hasta las 17:00. E1: lo visto hasta ahora × los cocientes de las 8 ruedas previas en este minuto. Banda mínimo–máximo: cubre cerca del 78% en la historia; en la primera hora tiende a quedarse corta. Ordenadas por lo que falta en relación con lo visto.</p>`;
+  if (!filas.length) { box.innerHTML = h + '<p class="nota">Todavía no hay proyección: empieza a las 10:31 con la primera hoja válida de cada especie.</p>'; return; }
+  h += `<div class="tabla"><table><thead><tr><th>Especie</th><th>Vistos</th><th>Restan (mediana)</th><th>Banda</th><th>Total proyectado</th><th>Falta / visto</th></tr></thead><tbody>`;
+  for (const f of filas) h += `<tr><td>${f.tk}</td><td>${ar(f.visto)}</td><td><b>${ar(f.med)}</b></td><td>${ar(f.min)} – ${ar(f.max)}</td><td>${ar(f.total)}</td><td>${ar(f.med / f.visto, 2)}</td></tr>`;
+  box.innerHTML = h + '</tbody></table></div>';
+}
+$('btnProy').onclick = () => { const b = $('proy'); b.hidden = !b.hidden; $('btnProy').classList.toggle('on', !b.hidden); pintar(); };
 $('btnPre').onclick = () => { const b = $('pre'); b.hidden = !b.hidden; $('btnPre').classList.toggle('on', !b.hidden); pintar(); };
 async function cargarCierresAnteriores(hoy) {
   try {
@@ -807,7 +822,7 @@ function pintar() {
     if (!cierreAuto && ahora >= 17 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
     pintarCierre(pn);
     if (!preAuto && modo === 'vivo' && ahora && ahora < 10 * 3600 + 40 * 60) { preAuto = true; $('pre').hidden = false; $('btnPre').classList.add('on'); }
-    pintarPre(); pintarCarteras(); pintarTitulos();
+    pintarPre(); pintarCarteras(); pintarTitulos(); pintarProy();
   });
 }
 window.addEventListener('resize', pintar);
@@ -846,7 +861,7 @@ async function vivo(url, key) {
   if (!window.supabase) { $('cfgEstado').textContent = 'No cargó la librería de Supabase; revisá la conexión.'; return; }
   if (demoTimer) clearInterval(demoTimer);
   $('velocidad').hidden = true;
-  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {};
+  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {};
   $('modo').innerHTML = '<b>CONECTANDO…</b>';
   armar();
   try {
@@ -898,6 +913,11 @@ async function vivo(url, key) {
 }
 function cargarFila(r) {
   if (vistas.has(r.clave)) return; vistas.add(r.clave);
+  if (r.tk && r.tk.startsWith('E1:')) {       // proyección E1 de la jornada (ver proyeccion_vivo.py)
+    const tk = r.tk.slice(3), t = segDe(r.ts);
+    if (!E1[tk] || E1[tk].t <= t) E1[tk] = { t, visto: r.nom, med: r.precio, min: r.mind, max: r.maxd, total: r.acum };
+    return;
+  }
   if (r.tk && r.tk.startsWith('PRE:')) {      // libro de preapertura (ver relevo.py)
     const tk = r.tk.slice(4), t = segDe(r.ts);
     if (!PRE[tk] || PRE[tk].t <= t) PRE[tk] = { t, p: r.precio, ejec: r.nom, pc: r.acum, pv: r.var, a1: r.maxd, b1: r.mind, cruz: r.lado === 'X' };
