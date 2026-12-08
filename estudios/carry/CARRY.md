@@ -1,4 +1,4 @@
-# Carry del inversor de a pie — 04/12/2026
+# Carry del inversor de a pie — 08/12/2026
 
 Dólar mayorista de referencia: 1619.0835. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.09% de puntas medidas (76 lecturas) (= 2.49%).
 
@@ -6,8 +6,8 @@ Dólar mayorista de referencia: 1619.0835. Costo de ida y vuelta del cambio de d
 
 | Letra | Vence | Días | TEA Lecap | Suba máx. del dólar sin perder (sin cobertura) | Futuro usado | Devaluación implícita | Cubierta bruta | Costos | **Cubierta neta** | Días para cubrir costos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S26F7 | 2027-02-26 | 84 | 26.6% | 2.45% | DLR/FEB27 | 5.65% | -0.07% | 4.16% | **-4.23%** | nunca |
-| S29E7 | 2027-01-29 | 56 | 24.0% | 0.3% | DLR/ENE27 | 3.48% | -0.13% | 4.16% | **-4.29%** | nunca |
+| S26F7 | 2027-02-26 | 81 | 27.7% | 2.45% | DLR/FEB27 | 5.65% | -0.07% | 4.16% | **-4.23%** | nunca |
+| S29E7 | 2027-01-29 | 53 | 24.9% | 0.23% | DLR/ENE27 | 3.48% | -0.2% | 4.16% | **-4.36%** | nunca |
 
 - *Suba máxima del dólar sin perder:* cuánto puede subir el dólar en el período (hasta el vencimiento) para que la Lecap sin cobertura, ya descontados los costos, no rinda menos que haber quedado en dólares.
 - *Cubierta bruta / neta:* resultado en dólares, en el período, de comprar la Lecap y fijar el precio de vuelta con el futuro del vencimiento igual o inmediato posterior. La neta resta los costos.
