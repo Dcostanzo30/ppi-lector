@@ -1,4 +1,4 @@
-# Diagnóstico MEP — 2026-12-08 23:13
+# Diagnóstico MEP — 2026-12-09 01:12
 
 - GD30 INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
 - GD30D INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
@@ -11,6 +11,6 @@
 - AL30C INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
 - AL30 A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
 - AL30D A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
-- AL30C A-24HS: compradora None vendedora None  (Exception {'error': 'Internal Error'})
+- AL30C A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
 
 Filas de puntas: 12; de MEP/CCL: 0
