@@ -1,4 +1,4 @@
-# Carry del inversor de a pie — 08/12/2026
+# Carry del inversor de a pie — 09/12/2026
 
 Dólar mayorista de referencia: 1619.0835. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.09% de puntas medidas (76 lecturas) (= 2.49%).
 
@@ -22,16 +22,16 @@ Dólar mayorista de referencia: 1619.0835. Costo de ida y vuelta del cambio de d
 
 El neto es lo que deja, antes de que se mueva el dólar, pasar de dólares a pesos, prestar en caución y volver a dólares. Si el dólar sube más que ese neto, se pierde.
 
-## Alternativa que no pasa por pesos: soberanos largos en dólares (rueda 2026-12-04)
+## Alternativa que no pasa por pesos: soberanos largos en dólares (rueda 2026-12-07)
 
 Quien ya tiene dólares compra el bono en dólares (D) y no paga el cambio de moneda: solo 0,60% por comprar y 0,60% por vender. La TIR es la que rinde el bono si se mantiene hasta el vencimiento y se paga todo; el precio puede caer o subir mientras tanto.
 
 | Bono | TIR | Neto a 6 meses | Neto a 12 meses | Precio desde el 1.er dato | MEP implícito | MEP contra mayorista |
 |---|---|---|---|---|---|---|
-| AL30 | 16.1% | 6.9% | 14.9% | -9.1% (desde 2026-07-08) | 1660.57 | 2.6% |
-| AL35 | 14.7% | 6.1% | 13.5% | -20.0% (desde 2026-07-08) | 1654.42 | 2.2% |
-| AE38 | 15.7% | 6.6% | 14.5% | -19.1% (desde 2026-07-08) | 1657.93 | 2.4% |
-| AL41 | 14.0% | 5.8% | 12.8% | -20.7% (desde 2026-07-08) | 1626.11 | 0.4% |
+| AL30 | 16.1% | 6.9% | 14.9% | -9.1% (desde 2026-07-08) | 1657.04 | 2.3% |
+| AL35 | 14.8% | 6.2% | 13.7% | -20.6% (desde 2026-07-08) | 1660.89 | 2.6% |
+| AE38 | 15.7% | 6.7% | 14.5% | -19.2% (desde 2026-07-08) | 1656.18 | 2.3% |
+| AL41 | 14.4% | 6.0% | 13.2% | -22.1% (desde 2026-07-08) | 1660.48 | 2.6% |
 
 - *Neto:* TIR proporcional al plazo menos 1,2% de comisiones de compra y venta (sin la comisión de 0,70% sobre las rentas ni derechos de mercado).
 - *Precio desde el 1.er dato:* variación del precio del bono. Es el riesgo que no aparece en la TIR: cuando sube el riesgo país, el bono baja, aunque la TIR calculada suba.
