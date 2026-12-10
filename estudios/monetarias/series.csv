@@ -1,4 +1,5 @@
 id,descripcion,fecha,valor
+1,Reservas internacionales,2026-12-03,49167.0
 1,Reservas internacionales,2026-12-02,48805.0
 1,Reservas internacionales,2026-12-01,49371.0
 1,Reservas internacionales,2026-11-30,47434.0
@@ -499,6 +500,7 @@ id,descripcion,fecha,valor
 1,Reservas internacionales,2024-11-05,30432.0
 1,Reservas internacionales,2024-11-04,30182.0
 1,Reservas internacionales,2024-11-01,29603.0
+4,Tipo de cambio minorista (promedio vendedor),2026-12-09,1647.32
 4,Tipo de cambio minorista (promedio vendedor),2026-12-04,1643.94
 4,Tipo de cambio minorista (promedio vendedor),2026-12-03,1641.17
 4,Tipo de cambio minorista (promedio vendedor),2026-12-02,1643.53
@@ -1001,6 +1003,7 @@ id,descripcion,fecha,valor
 4,Tipo de cambio minorista (promedio vendedor),2024-11-05,1023.7
 4,Tipo de cambio minorista (promedio vendedor),2024-11-04,1022.93
 4,Tipo de cambio minorista (promedio vendedor),2024-11-01,1022.75
+5,Tipo de cambio mayorista de referencia,2026-12-09,1624.4364
 5,Tipo de cambio mayorista de referencia,2026-12-04,1619.0835
 5,Tipo de cambio mayorista de referencia,2026-12-03,1618.8328
 5,Tipo de cambio mayorista de referencia,2026-12-02,1617.5855
@@ -1503,6 +1506,7 @@ id,descripcion,fecha,valor
 5,Tipo de cambio mayorista de referencia,2024-11-05,994.75
 5,Tipo de cambio mayorista de referencia,2024-11-04,993.3333
 5,Tipo de cambio mayorista de referencia,2024-11-01,992.75
+7,Tasa de interés BADLAR de bancos privados,2026-12-04,22.0625
 7,Tasa de interés BADLAR de bancos privados,2026-12-03,23.5625
 7,Tasa de interés BADLAR de bancos privados,2026-12-02,22.4375
 7,Tasa de interés BADLAR de bancos privados,2026-12-01,23.3125
@@ -2004,6 +2008,7 @@ id,descripcion,fecha,valor
 7,Tasa de interés BADLAR de bancos privados,2024-11-05,36.3125
 7,Tasa de interés BADLAR de bancos privados,2024-11-04,36.6875
 7,Tasa de interés BADLAR de bancos privados,2024-11-01,37.5
+15,Base monetaria,2026-12-03,49377237.0
 15,Base monetaria,2026-12-02,48644383.0
 15,Base monetaria,2026-12-01,49008467.0
 15,Base monetaria,2026-11-30,49208724.0
@@ -2504,6 +2509,7 @@ id,descripcion,fecha,valor
 15,Base monetaria,2024-11-05,26160894.0
 15,Base monetaria,2024-11-04,26060126.0
 15,Base monetaria,2024-11-01,25347133.0
+16,Circulación monetaria ,2026-12-03,30632002.0
 16,Circulación monetaria ,2026-12-02,30470407.0
 16,Circulación monetaria ,2026-12-01,30339185.0
 16,Circulación monetaria ,2026-11-30,30259106.0
@@ -3004,13 +3010,14 @@ id,descripcion,fecha,valor
 16,Circulación monetaria ,2024-11-05,15689751.0
 16,Circulación monetaria ,2024-11-04,15644455.0
 16,Circulación monetaria ,2024-11-01,15588184.0
-17,Billetes y monedas en poder del público,2026-12-02,27727748.0
-17,Billetes y monedas en poder del público,2026-12-01,27656340.0
+17,Billetes y monedas en poder del público,2026-12-03,27736056.0
+17,Billetes y monedas en poder del público,2026-12-02,27727728.0
+17,Billetes y monedas en poder del público,2026-12-01,27656189.0
 17,Billetes y monedas en poder del público,2026-11-30,27694253.0
-17,Billetes y monedas en poder del público,2026-11-27,27532574.0
+17,Billetes y monedas en poder del público,2026-11-27,27526002.0
 17,Billetes y monedas en poder del público,2026-11-26,27437738.0
 17,Billetes y monedas en poder del público,2026-11-25,27393421.0
-17,Billetes y monedas en poder del público,2026-11-24,27404962.0
+17,Billetes y monedas en poder del público,2026-11-24,27404494.0
 17,Billetes y monedas en poder del público,2026-11-20,27357966.0
 17,Billetes y monedas en poder del público,2026-11-19,27323997.0
 17,Billetes y monedas en poder del público,2026-11-18,27292681.0
@@ -3504,13 +3511,14 @@ id,descripcion,fecha,valor
 17,Billetes y monedas en poder del público,2024-11-05,13890521.0
 17,Billetes y monedas en poder del público,2024-11-04,13875047.0
 17,Billetes y monedas en poder del público,2024-11-01,13791079.0
-21,Depósitos en efectivo en las entidades financieras ,2026-12-02,264514622.0
-21,Depósitos en efectivo en las entidades financieras ,2026-12-01,265121113.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-03,264439983.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-02,264628974.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-01,265150473.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-30,265775837.0
-21,Depósitos en efectivo en las entidades financieras ,2026-11-27,265379840.0
-21,Depósitos en efectivo en las entidades financieras ,2026-11-26,264709515.0
+21,Depósitos en efectivo en las entidades financieras ,2026-11-27,265366882.0
+21,Depósitos en efectivo en las entidades financieras ,2026-11-26,264710760.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-25,262712207.0
-21,Depósitos en efectivo en las entidades financieras ,2026-11-24,260080168.0
+21,Depósitos en efectivo en las entidades financieras ,2026-11-24,260077449.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-20,258817172.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-19,257934576.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-18,256548538.0
@@ -4004,13 +4012,14 @@ id,descripcion,fecha,valor
 21,Depósitos en efectivo en las entidades financieras ,2024-11-05,131040924.0
 21,Depósitos en efectivo en las entidades financieras ,2024-11-04,130769362.0
 21,Depósitos en efectivo en las entidades financieras ,2024-11-01,132036035.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-02,37420985.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-01,38267004.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-03,37734670.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-02,37447355.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-01,38278456.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-30,40298478.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-27,40254812.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-26,41752945.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-27,40195117.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-26,41754190.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-25,41490887.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-24,40368500.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-24,40366549.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-20,38157453.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-19,38664110.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-18,37969382.0
@@ -4504,13 +4513,14 @@ id,descripcion,fecha,valor
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2024-11-05,21870949.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2024-11-04,22204535.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2024-11-01,21846465.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-02,88764066.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-01,88509145.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-03,88406343.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-02,88750606.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-01,88528129.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-30,88545228.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-27,85881562.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-27,85931188.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-26,83612699.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-25,83218727.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-24,81609638.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-24,81610863.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-20,81276084.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-19,80443530.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-18,80838483.0
@@ -5004,13 +5014,14 @@ id,descripcion,fecha,valor
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2024-11-05,53037834.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2024-11-04,52337066.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2024-11-01,54148657.0
-24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-02,120648534.0
-24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-01,120926474.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-03,121117246.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-02,120703505.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-01,120926984.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-30,119988777.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-27,122567127.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-26,122968542.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-25,121393713.0
-24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-24,121655783.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-24,121652256.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-20,123030551.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-19,122488984.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-18,121592595.0
@@ -5504,6 +5515,11 @@ id,descripcion,fecha,valor
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2024-11-05,48897842.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2024-11-04,48968208.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2024-11-01,48899290.0
+25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-07,24.6
+25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-06,24.8
+25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-05,25.1
+25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-04,25.5
+25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-03,25.8
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-02,25.9
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-01,26.1
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-11-30,26.3
@@ -6266,6 +6282,7 @@ id,descripcion,fecha,valor
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2024-11-03,122.8
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2024-11-02,123.1
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2024-11-01,123.5
+46,Total de factores de explicación de la base monetaria,2026-12-02,-364084.0
 46,Total de factores de explicación de la base monetaria,2026-12-01,-200257.0
 46,Total de factores de explicación de la base monetaria,2026-11-30,1476729.0
 46,Total de factores de explicación de la base monetaria,2026-11-27,1181896.0
@@ -6765,6 +6782,7 @@ id,descripcion,fecha,valor
 46,Total de factores de explicación de la base monetaria,2024-11-05,100768.0
 46,Total de factores de explicación de la base monetaria,2024-11-04,712993.0
 46,Total de factores de explicación de la base monetaria,2024-11-01,2631833.0
+47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-12-02,61580.0
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-12-01,0.0
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-11-30,180401.2538
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-11-27,97964.0
@@ -7264,6 +7282,7 @@ id,descripcion,fecha,valor
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2024-11-05,29561.61
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2024-11-04,51513.925
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2024-11-01,18321.25
+48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-12-02,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-12-01,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-11-30,-288157.536
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-11-27,0.0
@@ -7763,6 +7782,7 @@ id,descripcion,fecha,valor
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2024-11-05,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2024-11-04,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2024-11-01,0.0
+49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-12-02,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-12-01,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-11-30,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-11-27,0.0
@@ -8262,6 +8282,7 @@ id,descripcion,fecha,valor
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2024-11-05,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2024-11-04,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2024-11-01,0.0
+50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-12-02,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-12-01,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-11-30,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-11-27,0.0
@@ -8761,6 +8782,7 @@ id,descripcion,fecha,valor
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2024-11-05,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2024-11-04,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2024-11-01,0.0
+51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-12-02,-511.9505
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-12-01,91685.115
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-11-30,-876681.4871
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-11-27,-592.3004
@@ -9260,6 +9282,7 @@ id,descripcion,fecha,valor
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2024-11-05,-214.7212
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2024-11-04,-121.8922
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2024-11-01,46.0273
+52,Efecto monetario de las operaciones de pases ,2026-12-02,0.0
 52,Efecto monetario de las operaciones de pases ,2026-12-01,0.0
 52,Efecto monetario de las operaciones de pases ,2026-11-30,0.0
 52,Efecto monetario de las operaciones de pases ,2026-11-27,0.0
@@ -9759,6 +9782,7 @@ id,descripcion,fecha,valor
 52,Efecto monetario de las operaciones de pases ,2024-11-05,90.3
 52,Efecto monetario de las operaciones de pases ,2024-11-04,-27205.8272
 52,Efecto monetario de las operaciones de pases ,2024-11-01,-10449.508
+53,Efecto monetario de las LELIQ y NOTALQ ,2026-12-02,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2026-12-01,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2026-11-30,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2026-11-27,0.0
@@ -10258,6 +10282,7 @@ id,descripcion,fecha,valor
 53,Efecto monetario de las LELIQ y NOTALQ ,2024-11-05,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2024-11-04,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2024-11-01,0.0
+54,Efecto monetario de los redescuentos y adelantos ,2026-12-02,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2026-12-01,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2026-11-30,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2026-11-27,0.0
@@ -10757,6 +10782,7 @@ id,descripcion,fecha,valor
 54,Efecto monetario de los redescuentos y adelantos ,2024-11-05,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2024-11-04,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2024-11-01,0.0
+55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-12-02,0.0
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-12-01,0.0
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-11-30,0.0
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-11-27,0.0
@@ -11256,6 +11282,7 @@ id,descripcion,fecha,valor
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2024-11-05,-16.0844
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2024-11-04,-118.8491
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2024-11-01,-50.9157
+56,Efecto monetario de las LEBAC y NOBAC ,2026-12-02,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2026-12-01,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2026-11-30,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2026-11-27,0.0
@@ -11755,6 +11782,7 @@ id,descripcion,fecha,valor
 56,Efecto monetario de las LEBAC y NOBAC ,2024-11-05,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2024-11-04,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2024-11-01,0.0
+57,Efecto monetario del rescate de cuasimonedas ,2026-12-02,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2026-12-01,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2026-11-30,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2026-11-27,0.0
@@ -12254,6 +12282,7 @@ id,descripcion,fecha,valor
 57,Efecto monetario del rescate de cuasimonedas ,2024-11-05,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2024-11-04,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2024-11-01,0.0
+58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-12-02,0.0
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-12-01,0.0
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-11-30,0.0
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-11-27,0.0
@@ -12753,6 +12782,7 @@ id,descripcion,fecha,valor
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2024-11-05,59719.764
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2024-11-04,689372.7135
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2024-11-01,2543457.782
+59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-12-02,-425152.0495
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-12-01,-291942.115
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-11-30,2461166.7693
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-11-27,1084524.3004
@@ -13252,6 +13282,7 @@ id,descripcion,fecha,valor
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2024-11-05,11627.1316
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2024-11-04,-447.0699
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2024-11-01,80508.3643
+64,Base monetaria,2026-12-02,-364084.0
 64,Base monetaria,2026-12-01,-200257.0
 64,Base monetaria,2026-11-30,1476729.0
 64,Base monetaria,2026-11-27,1181896.0
@@ -13751,6 +13782,7 @@ id,descripcion,fecha,valor
 64,Base monetaria,2024-11-05,100768.0
 64,Base monetaria,2024-11-04,712993.0
 64,Base monetaria,2024-11-01,2631833.0
+66,Base monetaria más cuasimonedas ,2026-12-02,-364084.0
 66,Base monetaria más cuasimonedas ,2026-12-01,-200257.0
 66,Base monetaria más cuasimonedas ,2026-11-30,1476729.0
 66,Base monetaria más cuasimonedas ,2026-11-27,1181896.0
@@ -14250,6 +14282,7 @@ id,descripcion,fecha,valor
 66,Base monetaria más cuasimonedas ,2024-11-05,100768.0
 66,Base monetaria más cuasimonedas ,2024-11-04,712993.0
 66,Base monetaria más cuasimonedas ,2024-11-01,2631833.0
+71,Base monetaria,2026-12-02,48644383.0
 71,Base monetaria,2026-12-01,49008467.0
 71,Base monetaria,2026-11-30,49208724.0
 71,Base monetaria,2026-11-27,47731995.0
@@ -14749,6 +14782,7 @@ id,descripcion,fecha,valor
 71,Base monetaria,2024-11-05,26160894.0
 71,Base monetaria,2024-11-04,26060126.0
 71,Base monetaria,2024-11-01,25347133.0
+73,Base monetaria más cuasimonedas,2026-12-02,48644383.0
 73,Base monetaria más cuasimonedas,2026-12-01,49008467.0
 73,Base monetaria más cuasimonedas,2026-11-30,49208724.0
 73,Base monetaria más cuasimonedas,2026-11-27,47731995.0
@@ -15248,6 +15282,7 @@ id,descripcion,fecha,valor
 73,Base monetaria más cuasimonedas,2024-11-05,26160894.0
 73,Base monetaria más cuasimonedas,2024-11-04,26060126.0
 73,Base monetaria más cuasimonedas,2024-11-01,25347133.0
+74,Reservas internacionales (excluidas asignaciones deg 2009),2026-12-02,48805.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2026-12-01,49371.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2026-11-30,47434.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2026-11-27,48706.0
@@ -15747,6 +15782,7 @@ id,descripcion,fecha,valor
 74,Reservas internacionales (excluidas asignaciones deg 2009),2024-11-05,30432.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2024-11-04,30182.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2024-11-01,29603.0
+77,Reservas internacionales ,2026-12-02,-565.1729
 77,Reservas internacionales ,2026-12-01,1936.8316
 77,Reservas internacionales ,2026-11-30,-1272.3923
 77,Reservas internacionales ,2026-11-27,-27.3449
@@ -16246,6 +16282,7 @@ id,descripcion,fecha,valor
 77,Reservas internacionales ,2024-11-05,250.1321
 77,Reservas internacionales ,2024-11-04,578.7669
 77,Reservas internacionales ,2024-11-01,984.809
+78,Variación de reservas internacionales por compra de divisas ,2026-12-02,38.0
 78,Variación de reservas internacionales por compra de divisas ,2026-12-01,0.0
 78,Variación de reservas internacionales por compra de divisas ,2026-11-30,112.1574
 78,Variación de reservas internacionales por compra de divisas ,2026-11-27,61.5
@@ -16745,6 +16782,7 @@ id,descripcion,fecha,valor
 78,Variación de reservas internacionales por compra de divisas ,2024-11-05,29.77
 78,Variación de reservas internacionales por compra de divisas ,2024-11-04,51.9086
 78,Variación de reservas internacionales por compra de divisas ,2024-11-01,18.5
+79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-12-02,0.0
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-12-01,-70.0175
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-11-30,0.0
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-11-27,0.0
@@ -17244,6 +17282,7 @@ id,descripcion,fecha,valor
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2024-11-05,-38.3229
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2024-11-04,-9.1619
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2024-11-01,49.7852
+80,Variación de reservas internacionales por otras operaciones del sector público ,2026-12-02,0.0
 80,Variación de reservas internacionales por otras operaciones del sector público ,2026-12-01,54.5761
 80,Variación de reservas internacionales por otras operaciones del sector público ,2026-11-30,9.3762
 80,Variación de reservas internacionales por otras operaciones del sector público ,2026-11-27,-22.4397
@@ -17743,6 +17782,7 @@ id,descripcion,fecha,valor
 80,Variación de reservas internacionales por otras operaciones del sector público ,2024-11-05,-1.9067
 80,Variación de reservas internacionales por otras operaciones del sector público ,2024-11-04,-7.9429
 80,Variación de reservas internacionales por otras operaciones del sector público ,2024-11-01,0.0
+81,Variación de reservas internacionales por efectivo mínimo ,2026-12-02,-566.5618
 81,Variación de reservas internacionales por efectivo mínimo ,2026-12-01,2013.1139
 81,Variación de reservas internacionales por efectivo mínimo ,2026-11-30,-2218.5567
 81,Variación de reservas internacionales por efectivo mínimo ,2026-11-27,102.6775
@@ -18242,6 +18282,7 @@ id,descripcion,fecha,valor
 81,Variación de reservas internacionales por efectivo mínimo ,2024-11-05,253.5911
 81,Variación de reservas internacionales por efectivo mínimo ,2024-11-04,468.3382
 81,Variación de reservas internacionales por efectivo mínimo ,2024-11-01,963.9193
+82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-12-02,-36.611
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-12-01,-60.8409
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-11-30,824.6308
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-11-27,-169.0828
@@ -18741,12 +18782,13 @@ id,descripcion,fecha,valor
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2024-11-05,7.0007
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2024-11-04,75.6249
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2024-11-01,-47.3955
-109,M2 ,2026-12-01,101141420.0
+109,M2 ,2026-12-02,100476167.0
+109,M2 ,2026-12-01,101155443.0
 109,M2 ,2026-11-30,103332504.0
-109,M2 ,2026-11-27,100826829.0
-109,M2 ,2026-11-26,99897274.0
+109,M2 ,2026-11-27,100810020.0
+109,M2 ,2026-11-26,99898519.0
 109,M2 ,2026-11-25,98977434.0
-109,M2 ,2026-11-24,97222057.0
+109,M2 ,2026-11-24,97220851.0
 109,M2 ,2026-11-20,95588059.0
 109,M2 ,2026-11-19,96016966.0
 109,M2 ,2026-11-18,95799731.0
@@ -19240,6 +19282,7 @@ id,descripcion,fecha,valor
 109,M2 ,2024-11-05,57563434.0
 109,M2 ,2024-11-04,56971839.0
 109,M2 ,2024-11-01,58191951.0
+150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-04,25.98
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-03,24.24
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-02,24.73
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-01,23.68
@@ -19741,6 +19784,7 @@ id,descripcion,fecha,valor
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2024-11-05,36.292
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2024-11-04,36.812
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2024-11-01,37.183
+151,Operaciones de pases entre terceros a 1 día,2026-12-04,1434981.0
 151,Operaciones de pases entre terceros a 1 día,2026-12-03,1292944.0
 151,Operaciones de pases entre terceros a 1 día,2026-12-02,1611251.0
 151,Operaciones de pases entre terceros a 1 día,2026-12-01,1718985.0
@@ -20242,6 +20286,7 @@ id,descripcion,fecha,valor
 151,Operaciones de pases entre terceros a 1 día,2024-11-05,141662.15
 151,Operaciones de pases entre terceros a 1 día,2024-11-04,130980.3304
 151,Operaciones de pases entre terceros a 1 día,2024-11-01,87584.158
+152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-04,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-03,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-02,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-01,0.0
@@ -20743,6 +20788,7 @@ id,descripcion,fecha,valor
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2024-11-05,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2024-11-04,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2024-11-01,0.0
+153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-04,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-03,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-02,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-01,0.0
@@ -21244,6 +21290,7 @@ id,descripcion,fecha,valor
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2024-11-05,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2024-11-04,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2024-11-01,0.0
+154,Pases activos para el BCRA,2026-12-04,0.0
 154,Pases activos para el BCRA,2026-12-03,0.0
 154,Pases activos para el BCRA,2026-12-02,0.0
 154,Pases activos para el BCRA,2026-12-01,0.0
@@ -22235,12 +22282,13 @@ id,descripcion,fecha,valor
 196,"LEFI en cartera de entidades financieras, en valor técnico",2024-11-05,9437552.6912
 196,"LEFI en cartera de entidades financieras, en valor técnico",2024-11-04,9488174.194
 196,"LEFI en cartera de entidades financieras, en valor técnico",2024-11-01,10148325.1358
-197,M2 transaccional del sector privado,2026-12-01,71136948.183
-197,M2 transaccional del sector privado,2026-11-30,72238773.718
-197,M2 transaccional del sector privado,2026-11-27,68811229.755
-197,M2 transaccional del sector privado,2026-11-26,66913697.039
-197,M2 transaccional del sector privado,2026-11-25,66324617.729
-197,M2 transaccional del sector privado,2026-11-24,65736640.765
+197,M2 transaccional del sector privado,2026-12-02,70933286.485
+197,M2 transaccional del sector privado,2026-12-01,71149750.183
+197,M2 transaccional del sector privado,2026-11-30,72240598.449
+197,M2 transaccional del sector privado,2026-11-27,68754018.618
+197,M2 transaccional del sector privado,2026-11-26,66923487.407
+197,M2 transaccional del sector privado,2026-11-25,66313669.396
+197,M2 transaccional del sector privado,2026-11-24,65735434.765
 197,M2 transaccional del sector privado,2026-11-20,65011675.04
 197,M2 transaccional del sector privado,2026-11-19,65256741.1
 197,M2 transaccional del sector privado,2026-11-18,65229323.529
