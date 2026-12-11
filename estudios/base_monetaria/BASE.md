@@ -1,16 +1,16 @@
 # Base monetaria: expansión y contracción
 
-Rehecho el 05/12/2026. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
+Rehecho el 11/12/2026. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
 
-**Base monetaria al 02/12/2026: $ 48,64 billones.**
+**Base monetaria al 04/12/2026: $ 51,93 billones.**
 
 | Período | Variación | % |
 |---|---|---|
-| Desde fin de mes (30/11/2026) | -0,56 | -1,1% |
-| Últimos 30 días (desde 02/11/2026) | 1,40 | 3,0% |
-| Desde el primer dato (01/11/2024) | 23,30 | 91,9% |
+| Desde fin de mes (30/11/2026) | 2,73 | 5,5% |
+| Últimos 30 días (desde 04/11/2026) | 5,09 | 10,9% |
+| Desde el primer dato (01/11/2024) | 26,59 | 104,9% |
 
-## Factores por mes (último dato de factores: 01/12/2026)
+## Factores por mes (último dato de factores: 03/12/2026)
 
 Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 
@@ -41,14 +41,12 @@ Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 | 09/2026 | 0,72 | -0,27 | 0,00 | -0,99 | -0,54 |
 | 10/2026 | 2,12 | -1,04 | 0,00 | -0,67 | 0,41 |
 | 11/2026 | -0,18 | 4,45 | 0,00 | -2,38 | 1,89 |
-| 12/2026 | 0,00 | 0,09 | 0,00 | -0,29 | -0,20 |
+| 12/2026 | 0,16 | 0,11 | 0,00 | -0,10 | 0,17 |
 
 ## Últimos 10 días con factores
 
 | Fecha | Compra de divisas | Tesoro | Pases y letras del BCRA | Otros | Total |
 |---|---|---|---|---|---|
-| 17/11/2026 | 0,11 | -0,00 | 0,00 | -1,42 | -1,31 |
-| 18/11/2026 | 0,02 | 0,00 | 0,00 | 0,11 | 0,13 |
 | 19/11/2026 | 0,00 | 0,01 | 0,00 | -0,21 | -0,20 |
 | 20/11/2026 | 0,00 | 1,00 | 0,00 | -1,02 | -0,02 |
 | 24/11/2026 | 0,00 | 0,07 | 0,00 | 0,30 | 0,37 |
@@ -57,6 +55,8 @@ Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 | 27/11/2026 | 0,10 | -0,00 | 0,00 | 1,08 | 1,18 |
 | 30/11/2026 | -0,11 | -0,88 | 0,00 | 2,46 | 1,48 |
 | 01/12/2026 | 0,00 | 0,09 | 0,00 | -0,29 | -0,20 |
+| 02/12/2026 | 0,06 | -0,00 | 0,00 | -0,43 | -0,36 |
+| 03/12/2026 | 0,10 | 0,02 | 0,00 | 0,61 | 0,73 |
 
 ## Licitaciones del Tesoro y la base el día de la liquidación
 
