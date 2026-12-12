@@ -1,20 +1,20 @@
 # Reservas del BCRA: brutas y netas (método FMI, estimación propia)
 
-Último balance semanal: **2026-11-30** (el BCRA lo publica con una semana de demora). En miles de millones de US$.
+Último balance semanal: **2026-12-07** (el BCRA lo publica con una semana de demora). En miles de millones de US$.
 
 | | Último | Hace 4 balances | Fin de 2025 |
 |---|---|---|---|
-| Reservas brutas (BCRA) | 47,4 | 48,6 | 41,1 |
-| − Encajes en dólares | 15,1 | 14,9 | 15,0 |
-| − Swaps y otros pasivos (incluye China) | 24,4 | 24,0 | 24,6 |
+| Reservas brutas (BCRA) | 49,3 | 49,6 | 41,1 |
+| − Encajes en dólares | 16,8 | 16,7 | 15,0 |
+| − Swaps y otros pasivos (incluye China) | 24,2 | 24,0 | 24,6 |
 | − Crédito neto del FMI desde 2025 | 14,2 | 14,2 | 14,0 |
-| **= Netas método FMI** | -5,5 | -3,8 | -11,8 |
-| Netas FMI a tipos del programa (oro a US$4.326) | -4,2 | -3,0 | -11,8 |
-| − BOPREAL | 4,9 | 5,0 | 13,1 |
-| − Depósitos del Gobierno | 3,1 | 6,7 | 4,8 |
-| **= Netas ácidas** | -13,6 | -15,5 | -29,7 |
+| **= Netas método FMI** | -5,1 | -4,6 | -11,8 |
+| Netas FMI a tipos del programa (oro a US$4.326) | -4,0 | -4,1 | -11,8 |
+| − BOPREAL | 4,9 | 4,9 | 13,1 |
+| − Depósitos del Gobierno | 3,1 | 4,6 | 4,8 |
+| **= Netas ácidas** | -13,1 | -14,1 | -29,7 |
 
-Fechas: hace 4 balances = 2026-10-31; fin de 2025 = 2025-12-31.
+Fechas: hace 4 balances = 2026-11-07; fin de 2025 = 2025-12-31.
 
 ## Control contra los datos oficiales del FMI
 
@@ -31,6 +31,7 @@ Ajuste de calibración: 0,76 (otros pasivos del FMI que el balance no muestra po
 
 | Fecha | Brutas | Netas FMI | Netas FMI (tipos programa) | Netas ácidas |
 |---|---|---|---|---|
+| 2026-12-07 | 49,3 | -5,1 | -4,0 | -13,1 |
 | 2026-11-30 | 47,4 | -5,5 | -4,2 | -13,6 |
 | 2026-11-23 | 49,4 | -5,6 | -4,0 | -13,0 |
 | 2026-11-15 | 49,6 | -5,0 | -4,1 | -13,3 |
@@ -42,22 +43,21 @@ Ajuste de calibración: 0,76 (otros pasivos del FMI que el balance no muestra po
 | 2026-09-30 | 46,1 | -4,5 | -4,2 | -15,9 |
 | 2026-09-23 | 48,9 | -4,2 | -4,2 | -16,7 |
 | 2026-09-15 | 50,0 | -4,1 | -4,0 | -16,8 |
-| 2026-09-07 | 50,7 | -3,7 | -3,8 | -16,6 |
 
 ## Proyección a fin de año contra la meta del FMI
 
-Meta de reservas netas de fin de diciembre (tipos del programa): **-4,1**. Último balance: 2026-11-30 con -4,16.
+Meta de reservas netas de fin de diciembre (tipos del programa): **-4,1**. Último balance: 2026-12-07 con -4,03.
 
 | Paso | Miles de millones de US$ |
 |---|---|
-| Netas del último balance (2026-11-30) | -4,16 |
-| + Compras del BCRA ya publicadas después del balance (hasta 2026-12-03) | 0,10 |
+| Netas del último balance (2026-12-07) | -4,03 |
+| + Compras del BCRA ya publicadas después del balance (hasta 2026-12-04) | 0,00 |
 | + Pagos comprometidos que bajan las netas () | 0,00 |
-| + Resto (lo que se fue por otros lados): -0,219 por semana × 4,0 semanas | -0,87 |
-| **= Netas a fin de año si el BCRA no compra más** | **-4,93** |
-| Netas a fin de año al ritmo de compras de las últimas 8 semanas (0,220 por semana) | -4,06 |
+| + Resto (lo que se fue por otros lados): -0,232 por semana × 3,9 semanas | -0,90 |
+| **= Netas a fin de año si el BCRA no compra más** | **-4,92** |
+| Netas a fin de año al ritmo de compras de las últimas 8 semanas (0,208 por semana) | -4,12 |
 
-**Para llegar a la meta, el BCRA tiene que comprar unos US$ 208 millones por semana** de acá a fin de año (viene comprando US$ 220 millones por semana). Al ritmo actual llega.
+**Para llegar a la meta, el BCRA tiene que comprar unos US$ 214 millones por semana** de acá a fin de año (viene comprando US$ 208 millones por semana). Al ritmo actual NO llega.
 
 El "resto" junta todo lo que no son compras: pagos a otros organismos, BOPREAL, encajes, valuación del oro. Se estima con las últimas 8 semanas y cambia cada jueves. Los desembolsos y devoluciones de capital al FMI no mueven las netas (cambian igual reservas y crédito del FMI); los intereses sí.
 

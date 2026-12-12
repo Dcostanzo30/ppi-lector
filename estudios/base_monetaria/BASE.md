@@ -1,16 +1,16 @@
 # Base monetaria: expansión y contracción
 
-Rehecho el 11/12/2026. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
+Rehecho el 12/12/2026. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
 
-**Base monetaria al 04/12/2026: $ 51,93 billones.**
+**Base monetaria al 09/12/2026: $ 50,03 billones.**
 
 | Período | Variación | % |
 |---|---|---|
-| Desde fin de mes (30/11/2026) | 2,73 | 5,5% |
-| Últimos 30 días (desde 04/11/2026) | 5,09 | 10,9% |
-| Desde el primer dato (01/11/2024) | 26,59 | 104,9% |
+| Desde fin de mes (30/11/2026) | 0,82 | 1,7% |
+| Últimos 30 días (desde 05/11/2026) | 0,37 | 0,7% |
+| Desde el primer dato (01/11/2024) | 24,68 | 97,4% |
 
-## Factores por mes (último dato de factores: 03/12/2026)
+## Factores por mes (último dato de factores: 04/12/2026)
 
 Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 
@@ -41,13 +41,12 @@ Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 | 09/2026 | 0,72 | -0,27 | 0,00 | -0,99 | -0,54 |
 | 10/2026 | 2,12 | -1,04 | 0,00 | -0,67 | 0,41 |
 | 11/2026 | -0,18 | 4,45 | 0,00 | -2,38 | 1,89 |
-| 12/2026 | 0,16 | 0,11 | 0,00 | -0,10 | 0,17 |
+| 12/2026 | 0,21 | 0,11 | 0,00 | 2,41 | 2,73 |
 
 ## Últimos 10 días con factores
 
 | Fecha | Compra de divisas | Tesoro | Pases y letras del BCRA | Otros | Total |
 |---|---|---|---|---|---|
-| 19/11/2026 | 0,00 | 0,01 | 0,00 | -0,21 | -0,20 |
 | 20/11/2026 | 0,00 | 1,00 | 0,00 | -1,02 | -0,02 |
 | 24/11/2026 | 0,00 | 0,07 | 0,00 | 0,30 | 0,37 |
 | 25/11/2026 | 0,00 | -0,00 | 0,00 | -1,62 | -1,62 |
@@ -57,6 +56,7 @@ Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 | 01/12/2026 | 0,00 | 0,09 | 0,00 | -0,29 | -0,20 |
 | 02/12/2026 | 0,06 | -0,00 | 0,00 | -0,43 | -0,36 |
 | 03/12/2026 | 0,10 | 0,02 | 0,00 | 0,61 | 0,73 |
+| 04/12/2026 | 0,05 | -0,00 | 0,00 | 2,51 | 2,56 |
 
 ## Licitaciones del Tesoro y la base el día de la liquidación
 
@@ -92,9 +92,3 @@ VNO en circulación según el último comunicado oficial de cada instrumento. El
 | 15/12/2028 | TZXD8 | BONCER | $ 1,80 billones | — | comunicado del 26/06/2026 |
 | 14/12/2029 | TXMD9 | DUAL_CER_TAMAR | $ 6,83 billones | — | comunicado del 26/06/2026 |
 | 28/06/2030 | TXMJ0 | DUAL_CER_TAMAR | $ 3,86 billones | — | comunicado del 10/06/2026 |
-
-## Próximas licitaciones (cronograma oficial)
-
-| Llamado | Licitación | Liquidación |
-|---|---|---|
-| 09/12/2026 | 11/12/2026 | 15/12/2026 |
