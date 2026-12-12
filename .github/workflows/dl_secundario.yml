@@ -1,0 +1,49 @@
+name: Dólar linked en el secundario para ppi--datos
+
+# dl_secundario.py: volumen rueda por rueda de los títulos dólar linked (historia BYMA desde 2023 en Hugging Face, la
+# primera vez; después las capturas diarias de mercado_total/). Escribe ppi--datos/fuentes/dl_secundario.csv.
+# Sirve para estimar las ventas del BCRA en el secundario (cobertura.py). Acordado con Domingo el 12/12/2026.
+# Horario: 22:05 de Buenos Aires de lunes a viernes, antes de Cobertura (22:20).
+on:
+  schedule:
+    - cron: "5 1 * * 2-6"
+  push:
+    paths:
+      - "dl_secundario.py"
+      - ".github/workflows/dl_secundario.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: dl-secundario
+  cancel-in-progress: false
+
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Argentina/Buenos_Aires
+      DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dl_secundario.py
+            mercado_total
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas huggingface_hub
+      - name: Calcular y guardar en ppi--datos
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
+          cd datos && git sparse-checkout set fuentes --no-cone 2>/dev/null || git sparse-checkout set fuentes; cd ..
+          python dl_secundario.py datos/fuentes | tee -a "$GITHUB_STEP_SUMMARY"
+          cd datos
+          git config user.name "bot-dl"; git config user.email "bot@users.noreply.github.com"
+          git add fuentes/dl_secundario.csv
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -q -m "Dólar linked secundario $(date '+%F %H:%M') [skip ci]"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q; sleep 5; done; exit 1
+# FIN dl_secundario.yml
