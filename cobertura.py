@@ -289,7 +289,7 @@ def resumen(fuentes, ia, ev, bcra):
     b = bcra.dropna(subset=["neta"]).set_index("fecha").neta.sort_index() if not bcra.empty else pd.Series(dtype=float)
     def ultimo_bcra(f):
         previos = b[b.index <= f]
-        return (None, None) if previos.empty else (max(-previos.iloc[-1], 0.0), previos.index[-1])
+        return (None, None) if previos.empty else (max(-previos.iloc[-1], 0.0) + 0.0, previos.index[-1])
     pares = [ultimo_bcra(f) for f in tot.index]
     tot["futuros_estado"] = [p[0] for p in pares]
     tot["fecha_dato_bcra"] = [p[1] for p in pares]
