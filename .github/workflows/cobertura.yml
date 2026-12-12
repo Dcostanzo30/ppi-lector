@@ -42,7 +42,7 @@ jobs:
           python cobertura.py datos/fuentes | tee -a "$GITHUB_STEP_SUMMARY"
           cd datos
           git config user.name "bot-cobertura"; git config user.email "bot@users.noreply.github.com"
-          git add fuentes/bcra_posicion_futuros.csv fuentes/bcra_planilla_liquidez fuentes/a3_interes_abierto.csv fuentes/cobertura_cambiaria.csv fuentes/COBERTURA.md fuentes/finanzas/circulacion.csv fuentes/finanzas/circulacion_control.csv
+          git add fuentes/bcra_cartera_dl.csv fuentes/bcra_cartera_dl_entradas.csv fuentes/bcra_posicion_futuros.csv fuentes/bcra_planilla_liquidez fuentes/a3_interes_abierto.csv fuentes/cobertura_cambiaria.csv fuentes/COBERTURA.md fuentes/finanzas/circulacion.csv fuentes/finanzas/circulacion_control.csv
           git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
           git commit -q -m "Cobertura cambiaria $(date '+%F %H:%M') [skip ci]"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q; sleep 5; done; exit 1

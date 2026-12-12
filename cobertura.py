@@ -277,9 +277,104 @@ def stock_linked(ev, fechas):
     return out
 
 
+# ---------------------------------------------------------------- 2b. cartera de dólar linked del BCRA (estimada)
+
+# Ancla oficial: Estados Contables del BCRA, Anexo III "Cuadro comparativo de Títulos Públicos" (anual; el BCRA no
+# publica el detalle por especie con otra frecuencia). VNO en millones de US$. Agregar una línea por año al publicarse.
+ANCLAS_BCRA = [
+    ("2025-12-31", "D16E6", 2171.297), ("2025-12-31", "D30A6", 1343.750), ("2025-12-31", "D30E6", 799.887),
+    ("2025-12-31", "TZV26", 1456.984),
+]
+ANCLA_FUENTE = "BCRA, Estados Contables al 31/12/2025, Anexo III (publicados el 14/05/2026)"
+MES_NUM = {m: i + 1 for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                                           "septiembre", "octubre", "noviembre", "diciembre"])}
+
+
+def conversiones_bcra(finanzas):
+    """Ampliaciones de dólar linked para conversiones con el BCRA (resoluciones conjuntas): fecha, ticker, tope."""
+    import gzip, html as h
+    ops = pd.read_csv(finanzas / "operaciones.csv").set_index("doc")
+    filas = []
+    for f in sorted((finanzas / "comunicados").glob("20*/norma*.html.gz")):
+        doc = f.name.split(".")[0]
+        t = gzip.open(f, "rt", errors="ignore").read()
+        t = h.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)))
+        if not re.search(r"conversi[óo]n con el Banco Central", t, re.I):
+            continue
+        for m in re.finditer(r"Dispónese la (?:ampliación de la )?(?:emisión de la |emisión del |)“?(Letra|Bono) del Tesoro "
+                             r"Nacional vinculad[oa] al d[óo]lar estadounidense cero cup[óo]n con vencimiento (\d+) de (\w+) "
+                             r"de (\d{4})(.{0,900}?)VNO USD ([\d.]+)", t, re.I):
+            d, mes, a = int(m.group(2)), MES_NUM.get(m.group(3).lower()), int(m.group(4))
+            if not mes:
+                continue
+            tk = f"D{d:02d}{LETRA_MES[mes - 1]}{a % 10}" if m.group(1).lower() == "letra" else f"TZV{a % 100}"
+            fecha = ops.loc[doc, "fecha"] if doc in ops.index else None
+            if fecha:
+                filas.append(dict(fecha=fecha, doc=doc, ticker=tk, vencimiento=date(a, mes, d).isoformat(),
+                                  tope=int(m.group(6).replace(".", "")) / 1e6))
+    return pd.DataFrame(filas).drop_duplicates(["doc", "ticker"])
+
+
+def cartera_bcra(fuentes):
+    """Cartera de dólar linked del BCRA por título, día por día, desde el último ancla oficial.
+    Entradas: conversiones con el BCRA (monto = salto de la circulación si se ve, si no el tope de la resolución).
+    Salidas: ventas estimadas = volumen en BYMA por encima de la mediana de las 20 ruedas previas, con tope en la
+    tenencia; y vencimientos. Todo "a confirmar" hasta el próximo balance anual."""
+    fin = fuentes / "finanzas"
+    ruta_vol = fuentes / "dl_secundario.csv"
+    if not ruta_vol.exists():
+        return pd.DataFrame(), pd.DataFrame()
+    vol = pd.read_csv(ruta_vol)
+    vol = vol[vol.ticker.str.match(r"^(D\d{2}[A-Z]\d|TZV\d\d|TZVD\d|TMVE\d)$")]
+    v = vol.groupby(["fecha", "ticker"]).vn_usd_m.sum().unstack().fillna(0)
+    v.index = pd.to_datetime(v.index)
+    exceso = (v - v.rolling(20, min_periods=8).median().shift(1)).clip(lower=0).fillna(0)
+    ancla_f = max(a[0] for a in ANCLAS_BCRA)
+    tenencia = {tk: m for f, tk, m in ANCLAS_BCRA if f == ancla_f}
+    venc = {}
+    for tk in tenencia:                                   # vencimiento de los títulos del ancla
+        venc[tk] = pd.Timestamp(VENC_CONOCIDOS.get(tk) or vencimiento_ticker(tk))
+    conv = conversiones_bcra(fin)
+    conv = conv[conv.fecha > ancla_f]
+    ctrl = pd.read_csv(fin / "circulacion_control.csv") if (fin / "circulacion_control.csv").exists() else pd.DataFrame()
+    entradas = []
+    for _, c in conv.iterrows():
+        salto = ctrl[(ctrl.ticker == c.ticker) & (ctrl.diferencia > 1) & (ctrl.fecha >= c.fecha)
+                     & (pd.to_datetime(ctrl.fecha) <= pd.Timestamp(c.fecha) + pd.Timedelta(days=180))] if not ctrl.empty else ctrl
+        monto, origen = (min(float(salto.diferencia.iloc[0]), c.tope), "salto de circulación") if len(salto) else (c.tope, "tope de la resolución")
+        entradas.append(dict(fecha=pd.Timestamp(c.fecha), ticker=c.ticker, monto=monto, origen=origen, doc=c.doc))
+        venc[c.ticker] = pd.Timestamp(c.vencimiento)
+    E = pd.DataFrame(entradas)
+    diario, pend = [], list(E.itertuples()) if len(E) else []
+    for f in v.index[v.index > pd.Timestamp(ancla_f)]:
+        for e in [e for e in pend if e.fecha <= f]:
+            tenencia[e.ticker] = tenencia.get(e.ticker, 0.0) + e.monto
+            pend.remove(e)
+        for tk in list(tenencia):
+            if f > venc[tk]:
+                tenencia[tk] = 0.0
+                continue
+            venta = min(tenencia[tk], exceso.at[f, tk]) if tk in exceso.columns else 0.0
+            tenencia[tk] -= venta
+            diario.append(dict(fecha=f.date().isoformat(), ticker=tk, venta_estimada=round(venta, 1), tenencia=round(tenencia[tk], 1)))
+    D = pd.DataFrame(diario)
+    D.to_csv(fuentes / "bcra_cartera_dl.csv", index=False)
+    if len(E):
+        E.assign(fecha=E.fecha.dt.date).to_csv(fuentes / "bcra_cartera_dl_entradas.csv", index=False)
+    return D, E
+
+
+VENC_CONOCIDOS = {"TZV26": "2026-06-30"}
+
+
+def vencimiento_ticker(tk):
+    m = re.fullmatch(r"D(\d{2})([A-Z])(\d)", tk)
+    return date(2020 + int(m.group(3)), LETRA_MES.index(m.group(2)) + 1, int(m.group(1))).isoformat() if m else "2099-12-31"
+
+
 # ---------------------------------------------------------------- 3. resumen
 
-def resumen(fuentes, ia, ev, bcra):
+def resumen(fuentes, ia, ev, bcra, cartera=None):
     """Tres bloques: cobertura del mercado (privados entre sí), cobertura del Estado y total."""
     if ia.empty:
         return
@@ -298,6 +393,12 @@ def resumen(fuentes, ia, ev, bcra):
     st = stock_linked(ev, [f for f in tot.index if f >= inicio_registro])
     tot["linked_estado"] = [st[f]["linked"] if f in st else None for f in tot.index]
     tot["dual_estado"] = [st[f]["dual"] if f in st else None for f in tot.index]
+    # cartera del BCRA (estimada): no es cobertura para el mercado; se descuenta de los dólar linked en circulación
+    tot["linked_cartera_bcra"] = None
+    if cartera is not None and len(cartera):
+        h = cartera.groupby("fecha").tenencia.sum()
+        tot["linked_cartera_bcra"] = [h[h.index <= f].iloc[-1] if (h.index <= f).any() else None for f in tot.index]
+        tot["linked_estado"] = tot.linked_estado - tot.linked_cartera_bcra.fillna(0).where(tot.linked_estado.notna())
     tot["linked_a_confirmar"] = [st[f]["linked_a_confirmar"] if f in st else None for f in tot.index]
     tot["cobertura_mercado"] = tot.futuros_mercado
     tot["cobertura_estado"] = tot[["futuros_estado", "linked_estado", "dual_estado"]].sum(axis=1, min_count=3)
@@ -313,7 +414,8 @@ def resumen(fuentes, ia, ev, bcra):
     filas = [("**Cobertura del mercado** (futuros entre privados)", "cobertura_mercado"),
              ("**Cobertura del Estado**", "cobertura_estado"),
              ("· Futuros vendidos por el BCRA", "futuros_estado"),
-             ("· Dólar linked del Tesoro", "linked_estado"),
+             ("· Dólar linked del Tesoro en manos privadas", "linked_estado"),
+             ("  (cartera del BCRA estimada, descontada)", "linked_cartera_bcra"),
              ("· Duales TAMAR/dólar linked", "dual_estado"),
              ("**Cobertura total**", "cobertura_total"),
              ("Interés abierto total de futuros", "futuros_total")]
@@ -328,8 +430,13 @@ def resumen(fuentes, ia, ev, bcra):
            "Moneda Extranjera (sección IV.b, mensual). Se usa el último dato publicado: "
            + ", ".join(f"{dd(f)} → dato al {dd(tot.loc[f, 'fecha_dato_bcra'])}" for f in cols if isinstance(tot.loc[f, "fecha_dato_bcra"], str)) + ".",
            "- Estado, títulos: valor nominal en circulación (US$) de los dólar linked y duales TAMAR/dólar linked del Tesoro, "
-           "reconstruido desde el registro de finanzas (desde " + dd(inicio_registro) + "). Todavía no descuenta lo que tiene "
-           "el BCRA en cartera: es un techo.",
+           "reconstruido desde el registro de finanzas (desde " + dd(inicio_registro) + "), menos la cartera estimada del BCRA.",
+           "- Cartera del BCRA (a confirmar): parte del " + ANCLA_FUENTE + "; suma las conversiones con el BCRA (resoluciones "
+           "conjuntas: monto real cuando se ve el salto de la circulación, si no el tope) y resta las ventas estimadas en BYMA "
+           "(volumen por encima de la mediana de 20 ruedas) y los vencimientos. Se recalibra con cada balance anual. "
+           "Detalle en bcra_cartera_dl.csv y bcra_cartera_dl_entradas.csv.",
+           "- No se descuentan otras tenencias públicas: FGS-ANSES (dólar linked ≈ 0,8% de su cartera según la prensa, sin "
+           "detalle por especie) ni Banco Nación (su Anexo A al 30/06/26 no muestra dólar linked entre las especies abiertas).",
            "- Total = mercado + Estado. Contrato de futuros = US$ 1.000."]
     if tot.loc[u, "linked_a_confirmar"]:
         md += ["- Hay títulos con circulación a confirmar (sin dato oficial después de la última operación)."]
@@ -363,7 +470,12 @@ def main():
         print(f"No se pudo leer la planilla del BCRA: {e}")
         ruta = fuentes / "bcra_posicion_futuros.csv"
         bcra = pd.read_csv(ruta) if ruta.exists() else pd.DataFrame()
-    resumen(fuentes, ia, ev, bcra)
+    try:
+        cartera, _ = cartera_bcra(fuentes)
+    except Exception as e:
+        print(f"No se pudo estimar la cartera del BCRA: {type(e).__name__} {e}")
+        cartera = None
+    resumen(fuentes, ia, ev, bcra, cartera)
 
 
 if __name__ == "__main__":
