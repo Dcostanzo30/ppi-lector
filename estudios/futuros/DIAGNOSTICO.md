@@ -1,4 +1,4 @@
-# Diagnóstico futuros — 2026-12-11 07:38
+# Diagnóstico futuros — 2026-12-11 21:50
 
 Ingreso a PPI correcto.
 
@@ -12,7 +12,7 @@ Ingreso a PPI correcto.
 
 **Futuros encontrados: 147**
 
-- Con precio actual: 112; sin precio: 35 ['AL30/DIC26/FEB27', 'AL30/FEB27', 'AL30D/DIC26/FEB27', 'AL30D/FEB27', 'AL35/DIC26', 'AL35/DIC26/FEB27', 'AL35/FEB27', 'BTC/ENE27', 'DLR/ENE27A', 'DLR/FEB27A', 'DLR/MAR27A', 'DLR/SPOT', 'GD30/DIC26', 'GD30/DIC26/FEB27', 'GD30/FEB27']
+- Con precio actual: 114; sin precio: 33 ['AL30/DIC26/FEB27', 'AL30/FEB27', 'AL30D/DIC26/FEB27', 'AL30D/FEB27', 'AL35/DIC26', 'AL35/DIC26/FEB27', 'AL35/FEB27', 'BTC/ENE27', 'DLR/ENE27A', 'DLR/FEB27A', 'DLR/MAR27A', 'DLR/SPOT', 'GD30/DIC26', 'GD30/DIC26/FEB27', 'GD30/FEB27']
   - AL30/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL30/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL30D/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
@@ -32,6 +32,6 @@ Ingreso a PPI correcto.
   - GD35/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - GD35/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - GGAL/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
-  - MAI.ROS/DIC26/ENE27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
+  - MAI.ROS/DIC26M: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
 - Vencimientos tomados de PPI: 143 contratos
 - Filas de historia diaria (DLR simples): 1148
