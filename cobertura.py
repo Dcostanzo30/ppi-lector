@@ -378,6 +378,26 @@ def cartera_bcra(fuentes):
                          & ctrl.ticker.str.match(r"^(D\d{2}[A-Z]\d|TZV\d\d|TZVD\d|TMVE\d)$")].iterrows():
             entradas.append(dict(fecha=pd.Timestamp(k.fecha), ticker=k.ticker, monto=float(k.diferencia),
                                  origen="canje del BCRA (caída de circulación)", doc=k.doc))
+    # canjes abiertos del Tesoro (conversiones ofrecidas a todos los tenedores). Criterio propio: el BCRA "siempre va
+    # rolleando sus posiciones vía canjes", así que lo que todavía tenga del título de origen el día del canje pasa a
+    # los títulos de destino, en proporción a lo adjudicado en cada uno (con tope en lo rescatado del origen).
+    canjes_abiertos = []
+    try:
+        ins = pd.read_csv(fin / "instrumentos.csv")
+        ops = pd.read_csv(fin / "operaciones.csv").set_index("doc")
+        pct = porcentajes_conversion(fin)
+        conv_rows = ins[(ins.tipo_doc == "resultado_conversion") & ins.vno_rescatado.notna() & ins.ticker.notna()]
+        for doc, g in conv_rows.groupby("doc"):
+            org = origen_conversion(ops.titulo.get(doc, "")) or (pct.get(doc) or (None, None))[1]
+            if not org or g.fecha.iloc[0] <= ancla_f:
+                continue
+            canjes_abiertos.append(dict(fecha=pd.Timestamp(g.fecha.iloc[0]), origen=org, doc=doc,
+                                        rescatado=float(g.vno_rescatado.sum()),
+                                        destinos={r.ticker: float(r.vno_rescatado) for r in g.itertuples()},
+                                        vencs={r.ticker: r.vencimiento for r in g.itertuples()}))
+    except Exception as e:
+        print(f"Canjes abiertos: {type(e).__name__} {e}")
+    rolleos = []
     E = pd.DataFrame(entradas)
     diario, pend = [], list(E.itertuples()) if len(E) else []
     for f in v.index[v.index > pd.Timestamp(ancla_f)]:
@@ -387,6 +407,18 @@ def cartera_bcra(fuentes):
             elif e.ticker in tenencia:
                 tenencia[e.ticker] = max(tenencia[e.ticker] + e.monto, 0.0)
             pend.remove(e)
+        for c in [c for c in canjes_abiertos if c["fecha"] <= f]:
+            tiene = tenencia.get(c["origen"], 0.0)
+            if tiene > 0:
+                pasa = min(tiene, c["rescatado"])
+                tenencia[c["origen"]] = tiene - pasa
+                for tk, r in c["destinos"].items():
+                    parte = pasa * r / c["rescatado"]
+                    tenencia[tk] = tenencia.get(tk, 0.0) + parte
+                    venc.setdefault(tk, pd.Timestamp(c["vencs"][tk]))
+                    rolleos.append(dict(fecha=c["fecha"].date(), ticker=tk, monto=round(parte, 1),
+                                        origen=f"canje abierto desde {c['origen']} (criterio: el BCRA rollea)", doc=c["doc"]))
+            canjes_abiertos.remove(c)
         for tk in list(tenencia):
             if f > venc[tk]:
                 tenencia[tk] = 0.0
@@ -396,6 +428,8 @@ def cartera_bcra(fuentes):
             diario.append(dict(fecha=f.date().isoformat(), ticker=tk, venta_estimada=round(venta, 1), tenencia=round(tenencia[tk], 1)))
     D = pd.DataFrame(diario)
     D.to_csv(fuentes / "bcra_cartera_dl.csv", index=False)
+    if rolleos:
+        E = pd.concat([E, pd.DataFrame(rolleos).assign(fecha=lambda x: pd.to_datetime(x.fecha))], ignore_index=True)
     if len(E):
         E.assign(fecha=E.fecha.dt.date).to_csv(fuentes / "bcra_cartera_dl_entradas.csv", index=False)
     return D, E
@@ -470,7 +504,10 @@ def resumen(fuentes, ia, ev, bcra, cartera=None):
            "reconstruido desde el registro de finanzas (desde " + dd(inicio_registro) + "), menos la cartera estimada del BCRA.",
            "- Cartera del BCRA (a confirmar): parte del " + ANCLA_FUENTE + "; suma las conversiones con el BCRA (resoluciones "
            "conjuntas: monto real cuando se ve el salto de la circulación, si no el tope) y resta las ventas estimadas en BYMA "
-           "(volumen por encima de la mediana de 20 ruedas) y los vencimientos. Se recalibra con cada balance anual. "
+           "(volumen por encima de la mediana de 20 ruedas) y los vencimientos. Criterio propio para lo que no se publica: en "
+           "cada canje abierto del Tesoro, lo que el BCRA todavía tenga del título de origen pasa a los de destino (el BCRA "
+           "rollea sus posiciones vía canjes); los canjes bilaterales con el BCRA se ven como caídas de la circulación "
+           "oficial. Se recalibra con cada balance anual. "
            "Detalle en bcra_cartera_dl.csv y bcra_cartera_dl_entradas.csv.",
            "- No se descuentan otras tenencias públicas: FGS-ANSES (dólar linked ≈ 0,8% de su cartera según la prensa, sin "
            "detalle por especie) ni Banco Nación (su Anexo A al 30/06/26 no muestra dólar linked entre las especies abiertas).",
