@@ -658,8 +658,10 @@ def main():
             fin = max(t0 + total * hasta_fraccion, time.time() + 3 * 60 if origen == "norma" else 0)
             recorrer(origen, sentido, cursor, indice, fin, a.hasta)
             guardar_indice(indice); CURSOR.write_text(json.dumps(cursor, indent=1))
-        # normas de emisión originaria de instrumentos anteriores a la ventana (búsqueda dirigida)
-        buscar_originarias(indice, cursor, time.time() + 6 * 60)
+        # normas de emisión originaria de instrumentos anteriores a la ventana (búsqueda dirigida); en el relleno hacia
+        # atrás no hace falta (el recorrido de normas las alcanza) y el tiempo se va de los 90 minutos del trabajo
+        if not a.solo_atras:
+            buscar_originarias(indice, cursor, time.time() + 6 * 60)
         guardar_indice(indice); CURSOR.write_text(json.dumps(cursor, indent=1))
     procesar(indice)
 
