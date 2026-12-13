@@ -48,24 +48,23 @@ def filas_rf(lista, fecha, fuente):
 def probar(fuentes):
     hoy = date.today()
     d0, d1 = (hoy - timedelta(days=30)).isoformat(), hoy.isoformat()
+    un = "2026-12-11"
     pruebas = [
-        ("datos/RF", None),
-        ("resumen/RF", None),
-        ("rentafija/titulosfecha", {"oTitulo": json.dumps({"fechaDesde": d0, "fechaHasta": d1})}),
-        ("renta-fija/titulosfecha", {"oTitulo": json.dumps({"fechaDesde": d0, "fechaHasta": d1})}),
-        ("titulo/titulosfecha", {"oTitulo": json.dumps({"fechaDesde": d0, "fechaHasta": d1, "tipo": "RF"})}),
-        ("rentafija/valorescierre/volumentasas", {"oTitulo": json.dumps({"codTitulo": "D15E7", "plazo": "000", "segmento": "BT", "moneda": "$", "fechaDesde": d0, "fechaHasta": d1})}),
-        ("rentafija/valorescierre/volumenprecios", {"oTitulo": json.dumps({"codTitulo": "D15E7", "plazo": "000", "segmento": "BT", "moneda": "$", "fechaDesde": d0, "fechaHasta": d1})}),
-        ("titulo/historico", {"oTitulo": json.dumps({"codTitulo": "D15E7", "fechaDesde": d0, "fechaHasta": d1})}),
-        ("titulo/historicorentafija", {"oTitulo": json.dumps({"fechaDesde": d0, "fechaHasta": d1})}),
-        ("rentafija/historico", {"oTitulo": json.dumps({"codTitulo": "D15E7", "fechaDesde": d0, "fechaHasta": d1})}),
-        ("titulo/valorescierre", {"oTitulo": json.dumps({"codTitulo": "D15E7", "tipoEmision": "TPN", "plazo": "000", "segmento": "BT", "moneda": "$", "fechaDesde": d0, "fechaHasta": d1})}),
-        ("mapa", {"oTitulo": json.dumps({"segmento": "BT", "plazo": "000", "moneda": "$"})}),
+        ("titulo/historicorentafija", {"oTitulo": json.dumps({"fechaDesde": un, "fechaHasta": un})}),
+        ("titulo/historicorentafija", {"oTitulo": json.dumps({"fechaDesde": un, "fechaHasta": un, "pagina": 1, "cantidad": 500})}),
+        ("titulo/historicorentafija", {"oTitulo": json.dumps({"fechaDesde": un, "fechaHasta": un}), "page": 1, "pageSize": 500}),
+        ("titulo/historicorentafija/detalle", {"oTitulo": json.dumps({"fecha": un})}),
+        ("titulo/historicorentafijadetalle", {"oTitulo": json.dumps({"fecha": un})}),
+        ("titulo/historicorentafija", {"oTitulo": json.dumps({"fechaDesde": un, "fechaHasta": un, "codTitulo": "D15E7"})}),
+        ("rentafija/titulosfecha", {"oTitulo": json.dumps({"fechaDesde": un, "fechaHasta": un})}),
+        ("titulo/rentafija/titulosfecha", {"oTitulo": json.dumps({"fechaDesde": un, "fechaHasta": un})}),
+        ("rentafija/historico/detalle", {"oTitulo": json.dumps({"fecha": un})}),
+        ("titulo/historicorentafija/" + un, None),
     ]
     md = [f"# Prueba API A3/MAE para dólar linked — {hoy:%d/%m/%Y}", ""]
     for ruta, p in pruebas:
         st, tx = get(ruta, p)
-        md += [f"- GET {ruta} {p or ''} -> {st} :: {tx[:600].replace(chr(10), ' ')}"]
+        md += [f"- GET {ruta} {p or ''} -> {st} :: {tx[:2500].replace(chr(10), ' ')}"]
         print(ruta, st, len(tx), flush=True)
     (fuentes / "MAE_DL_PROBE.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
