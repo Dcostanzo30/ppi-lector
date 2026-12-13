@@ -1,6 +1,6 @@
 name: Dólar linked en A3/MAE para ppi--datos
 
-# mae_dl.py: foto diaria de las operaciones de dólar linked en A3 Mercados (ex MAE), API abierta, para sumarlas al
+# mae_dl.py: operaciones diarias de dólar linked por título en A3 Mercados (ex MAE), API abierta, para sumarlas al
 # volumen de BYMA en la estimación de ventas del BCRA. Escribe ppi--datos/fuentes/dl_secundario_mae.csv.
 # Acordado con Domingo el 13/12/2026. Horario: 17:40 de Buenos Aires de lunes a viernes (A3 cierra a las 17).
 on:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   mae:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     env:
       TZ: America/Argentina/Buenos_Aires
       DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
@@ -36,10 +36,10 @@ jobs:
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
           cd datos && git sparse-checkout set fuentes --no-cone 2>/dev/null || git sparse-checkout set fuentes; cd ..
-          if [ "${{ github.event_name }}" = "push" ]; then python mae_dl.py datos/fuentes --probar; else python mae_dl.py datos/fuentes; fi
+          python mae_dl.py datos/fuentes
           cd datos
           git config user.name "bot-mae-dl"; git config user.email "bot@users.noreply.github.com"
-          for f in fuentes/dl_secundario_mae.csv fuentes/MAE_DL_PROBE.md; do [ -f "$f" ] && git add "$f"; done; true
+          for f in fuentes/dl_secundario_mae.csv fuentes/dl_secundario_mae_sin_datos.txt fuentes/MAE_DL_PROBE.md; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
           git commit -q -m "Dólar linked A3/MAE $(date '+%F %H:%M') [skip ci]"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q; sleep 5; done; exit 1

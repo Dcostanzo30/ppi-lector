@@ -2,10 +2,10 @@
 ventas del BCRA (cobertura.py). Acordado con Domingo el 13/12/2026. Solo consulta la API abierta de marketdata.mae.com.ar.
 
 Uso:  python mae_dl.py RUTA_FUENTES [--probar]
-  - Foto diaria: /mercado/datos/RF (todas las operaciones de renta fija del día), filtrada a dólar linked.
-  - Historia: si la API la da por título (se prueba con --probar y se deja constancia en fuentes/MAE_DL_PROBE.md).
-Salida: fuentes/dl_secundario_mae.csv (fecha, ticker, plazo, segmento, moneda, precio, cantidad, monto_pesos, vn_usd_m, fuente)
-  En A3/MAE la cantidad ya es VN en US$ (precio por 1 VN); vn_usd_m = cantidad / 1e6.
+  - Detalle diario por título: /mercado/titulo/historicorentafija/detalle?oTitulo={"fecha": ...}, filtrado a dólar
+    linked. La primera vez trae desde DESDE (02/06/2025); después solo lo nuevo (y repite la última semana).
+Salida: fuentes/dl_secundario_mae.csv (fecha, ticker, plazo, segmento, moneda, precio, vn, monto_pesos, vn_usd_m, fuente)
+  En el detalle histórico de A3, "monto" es el valor nominal (US$) y "volumen" el monto en pesos; vn_usd_m = VN / 1e6.
 """
 import json, re, sys, time
 from datetime import date, timedelta
@@ -69,33 +69,57 @@ def probar(fuentes):
     (fuentes / "MAE_DL_PROBE.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
+DESDE = date(2025, 6, 2)
+
+
+def detalle(fecha):
+    st, tx = get("titulo/historicorentafija/detalle", {"oTitulo": json.dumps({"fecha": fecha})})
+    if st != 200:
+        return None
+    j = json.loads(tx)
+    return j.get("data") if isinstance(j, dict) else j
+
+
 def main():
     fuentes = Path(sys.argv[1] if len(sys.argv) > 1 else "fuentes")
     if "--probar" in sys.argv:
         probar(fuentes)
     ruta = fuentes / "dl_secundario_mae.csv"
-    previo = pd.read_csv(ruta) if ruta.exists() else pd.DataFrame()
-    st, tx = get("datos/RF")
+    previo = pd.read_csv(ruta) if ruta.exists() else pd.DataFrame(columns=["fecha"])
+    tenidas = set(previo.fecha.astype(str))
+    # días a pedir: hábiles desde DESDE que no están (los últimos 5 se piden de nuevo por si A3 completa)
+    hoy, d, dias = date.today(), DESDE, []
+    while d <= hoy:
+        if d.weekday() < 5 and (d.isoformat() not in tenidas or (hoy - d).days <= 7):
+            dias.append(d.isoformat())
+        d += timedelta(days=1)
+    vacios = set((fuentes / "dl_secundario_mae_sin_datos.txt").read_text().split()) if (fuentes / "dl_secundario_mae_sin_datos.txt").exists() else set()
     nuevas = []
-    if st == 200:
-        try:
-            d = date.today()
-            while d.weekday() >= 5:                   # fin de semana: la API muestra la última rueda
-                d -= timedelta(days=1)
-            nuevas = filas_rf(json.loads(tx), d.isoformat(), "MAE datos/RF")
-        except Exception as e:
-            print("datos/RF ilegible:", e)
-    print(f"datos/RF: {st}, {len(nuevas)} filas de dólar linked")
-    df = pd.concat([previo, pd.DataFrame(nuevas)], ignore_index=True)
+    for f in dias:
+        if f in vacios and (hoy - date.fromisoformat(f)).days > 7:
+            continue
+        data = detalle(f)
+        if not data:
+            vacios.add(f)
+            continue
+        for x in data:
+            tk = str(x.get("ticker", "")).split("/")[0].strip()
+            if not PATRON.match(tk):
+                continue
+            # en el detalle histórico de A3: "monto" = valor nominal y "volumen" = monto en pesos (al revés que en resumen)
+            nuevas.append(dict(fecha=f, ticker=tk, plazo=x.get("codigoPlazo") or x.get("plazo"), segmento=x.get("codigoSegmento"),
+                               moneda=x.get("moneda"), precio=x.get("precioCierre") or x.get("ultimo"),
+                               vn=x.get("monto"), monto_pesos=x.get("volumen"), fuente="A3/MAE historicorentafija"))
+        time.sleep(0.3)
+    print(f"Días pedidos: {len(dias)}; filas de dólar linked nuevas: {len(nuevas)}")
+    (fuentes / "dl_secundario_mae_sin_datos.txt").write_text("\n".join(sorted(vacios)) + "\n")
+    df = pd.concat([previo, pd.DataFrame(nuevas)], ignore_index=True) if nuevas else previo
     if df.empty:
         return
-    for c in ("precio", "monto_pesos"):
-        df[c] = pd.to_numeric(df[c], errors="coerce")
-    # en A3/MAE la cantidad es valor nominal en US$ y el precio es por 1 VN (no por 100 como en BYMA)
-    df["vn_usd_m"] = (pd.to_numeric(df.cantidad, errors="coerce") / 1e6).round(3)
+    df["vn_usd_m"] = (pd.to_numeric(df.vn, errors="coerce") / 1e6).round(3)
     df = df.drop_duplicates(["fecha", "ticker", "plazo", "segmento", "moneda"], keep="last").sort_values(["fecha", "ticker"])
     df.to_csv(ruta, index=False)
-    print(df[df.fecha == df.fecha.max()].to_string())
+    print(df.groupby("fecha").vn_usd_m.sum().tail(10).to_string())
 
 
 if __name__ == "__main__":
