@@ -72,12 +72,39 @@ def probar(fuentes):
 DESDE = date(2025, 6, 2)
 
 
+MODO = {}
+
+
 def detalle(fecha):
-    st, tx = get("titulo/historicorentafija/detalle", {"oTitulo": json.dumps({"fecha": fecha})})
-    if st != 200:
-        return None
-    j = json.loads(tx)
-    return j.get("data") if isinstance(j, dict) else j
+    """Detalle del día por título. La API pagina (skip/take, 10 por defecto): se prueba cómo pedir todo y se pagina."""
+    variantes = [
+        lambda sk: {"oTitulo": json.dumps({"fecha": fecha, "skip": sk, "take": 500})},
+        lambda sk: {"oTitulo": json.dumps({"fecha": fecha}), "skip": sk, "take": 500},
+        lambda sk: {"oTitulo": json.dumps({"fecha": fecha, "Skip": sk, "Take": 500})},
+        lambda sk: {"oTitulo": json.dumps({"fecha": fecha, "pagina": sk // 500 + 1, "cantidad": 500})},
+    ]
+    orden = [MODO["v"]] if "v" in MODO else range(len(variantes))
+    for i in orden:
+        filas, sk, total = [], 0, None
+        while True:
+            st, tx = get("titulo/historicorentafija/detalle", variantes[i](sk))
+            if st != 200:
+                break
+            j = json.loads(tx)
+            data = j.get("data") if isinstance(j, dict) else j
+            total = j.get("total") if isinstance(j, dict) else None
+            if not data:
+                break
+            filas += data
+            if total is None or len(filas) >= total or len(data) < 11:
+                break
+            sk += len(data)
+        if filas and ("v" in MODO or len(filas) > 10 or (total is not None and len(filas) >= total)):
+            if "v" not in MODO:
+                MODO["v"] = i
+                print(f"Variante de paginación elegida: {i} ({len(filas)} filas de {total} el {fecha})", flush=True)
+            return filas
+    return None
 
 
 def main():
