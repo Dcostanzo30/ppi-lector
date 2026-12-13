@@ -339,6 +339,20 @@ def conversiones_bcra(finanzas):
             if fecha:
                 filas.append(dict(fecha=fecha, doc=doc, ticker=tk, vencimiento=date(a, mes, d).isoformat(),
                                   tope=int(m.group(6).replace(".", "")) / 1e6))
+    # tabla común con tesoro_vencimientos.py (ppi--datos, armada a mano desde cada resolución): suma las conversiones
+    # que no están entre los comunicados guardados (p. ej. RC 67/2026 del 25/11/26: D15E7 y D29E7). Si el mismo título
+    # ya figura por comunicado dentro de los 15 días, manda el comunicado.
+    tabla = finanzas / "conversiones_bcra.csv"
+    if tabla.exists():
+        for r in pd.read_csv(tabla).itertuples():
+            if r.moneda != "USD" or not re.fullmatch(r"D\d{2}[A-Z]\d|TZV\d\d", str(r.destino)):
+                continue
+            ya = [x for x in filas if x["ticker"] == r.destino
+                  and abs((pd.Timestamp(x["fecha"]) - pd.Timestamp(r.liquidacion)).days) <= 15]
+            if not ya:
+                filas.append(dict(fecha=r.liquidacion, doc=r.norma, ticker=r.destino,
+                                  vencimiento=VENC_CONOCIDOS.get(r.destino) or vencimiento_ticker(r.destino),
+                                  tope=float(r.tope_vno_mill)))
     return pd.DataFrame(filas).drop_duplicates(["doc", "ticker"])
 
 
