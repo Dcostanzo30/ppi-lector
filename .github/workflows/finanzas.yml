@@ -21,6 +21,10 @@ on:
       hasta:
         description: "Retroceder hasta (AAAA-MM-DD)"
         default: "2024-01-01"
+      solo_atras:
+        description: "Solo rellenar la historia hacia atrás, con 25 conexiones"
+        type: boolean
+        default: false
 
 concurrency:
   group: finanzas
@@ -34,6 +38,7 @@ jobs:
       TZ: America/Argentina/Buenos_Aires
       DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
       HASTA: ${{ github.event.inputs.hasta || '2024-01-01' }}
+      EXTRA: ${{ github.event.inputs.solo_atras == 'true' && '--solo-atras --hilos 25' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +60,7 @@ jobs:
             for i in 1 2 3 4 5; do git push -q && return 0; git pull --rebase -q; sleep 5; done; return 1
           }
           for tramo in 1 2 3 4 5; do
-            python ../finanzas_tesoro.py --minutos 10 --hasta "$HASTA" | tee ../salida.txt
+            python ../finanzas_tesoro.py --minutos 10 --hasta "$HASTA" $EXTRA | tee ../salida.txt
             guardar
             grep -Eq "nodo_atras: .*listo" ../salida.txt && grep -Eq "norma_atras: .*listo" ../salida.txt && break
           done

@@ -639,7 +639,10 @@ def main():
     ap.add_argument("--solo-procesar", action="store_true")
     ap.add_argument("--minutos", type=float, default=PRESUPUESTO_SEG / 60)
     ap.add_argument("--hasta", default=HASTA, help="fecha (AAAA-MM-DD) hasta la que se retrocede")
+    ap.add_argument("--solo-atras", action="store_true", help="todo el tiempo a la historia (relleno hacia atrás)")
+    ap.add_argument("--hilos", type=int, default=0, help="conexiones en paralelo (0: las de siempre)")
     a = ap.parse_args()
+    if a.hilos: globals()["HILOS"] = a.hilos
     BASE.mkdir(parents=True, exist_ok=True)
     indice = leer_indice()
     if not a.solo_procesar:
@@ -649,6 +652,8 @@ def main():
         t0 = time.time(); total = a.minutos * 60
         # lo nuevo primero; después se retrocede con el tiempo que quede (las normas, con un mínimo de 3 minutos)
         plan = [("nodo", "frente", 0.35), ("nodo", "atras", 0.80), ("norma", "frente", 0.90), ("norma", "atras", 1.0)]
+        if a.solo_atras:   # relleno de la historia (Domingo, 13/12/2026: emisiones originales desde 01/01/2024)
+            plan = [("nodo", "atras", 0.75), ("norma", "atras", 1.0)]
         for origen, sentido, hasta_fraccion in plan:
             fin = max(t0 + total * hasta_fraccion, time.time() + 3 * 60 if origen == "norma" else 0)
             recorrer(origen, sentido, cursor, indice, fin, a.hasta)
