@@ -238,6 +238,19 @@ def eventos(finanzas):
     for e in ev:
         if e["tipo"] == "entrada" and pd.isna(e["oficial"]) and f"{e['doc']}|{e['ticker']}" in nuevos:
             e["oficial"] = e["vno"]
+    # emisiones al BCRA en conversiones posteriores al último dato oficial del título: todavía no se ven en la
+    # circulación oficial; entran por el tope (a confirmar) para que la circulación y la cartera del BCRA sean coherentes.
+    # Cuando llega un dato oficial posterior, éste manda (y el salto queda en circulacion_control).
+    try:
+        conv = conversiones_bcra(finanzas)
+        for c in conv.itertuples():
+            fc = pd.Timestamp(c.fecha)
+            del_tk = [e for e in ev if e["ticker"] == c.ticker and e["tipo"] in ("entrada", "ancla")]
+            if del_tk and not any(pd.notna(e["oficial"]) and e["fecha"] > fc for e in del_tk):
+                ev.append(dict(fecha=fc, ticker=c.ticker, clase=None, moneda=None, vencimiento=pd.Timestamp(c.vencimiento),
+                               tipo="entrada", vno=float(c.tope), oficial=float("nan"), doc=c.doc))
+    except Exception as ex:
+        print(f"Emisiones al BCRA: {type(ex).__name__} {ex}")
     ev = pd.DataFrame(ev)
     datos = ev[ev.tipo == "entrada"].groupby("ticker").agg(clase=("clase", lambda s: s.mode().iloc[-1]),
                                                          moneda=("moneda", "first"), vencimiento=("vencimiento", "max"))
