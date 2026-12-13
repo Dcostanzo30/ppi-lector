@@ -14,7 +14,8 @@ Qué hace:
      fuentes/finanzas/instrumentos.csv y operaciones.csv. Cuando el comunicado informa la circulación, ese dato
      (oficial) manda. Entre un dato oficial y el siguiente suma lo adjudicado (licitación, segunda vuelta, conversión
      de entrada) y resta lo rescatado cuando el título fue el origen de una conversión. Eso queda "a confirmar".
-     Al vencimiento la circulación pasa a cero.
+     Al vencimiento la circulación pasa a cero. Datos oficiales extra: el % del VNO en circulación del título de
+     origen que informa cada comunicado de conversión, y lo adjudicado a un título nuevo en su primera operación.
      -> fuentes/finanzas/circulacion.csv            (foto de hoy, todos los títulos vigentes)
      -> fuentes/finanzas/circulacion_control.csv    (diferencia entre la reconstrucción y cada dato oficial nuevo:
                                                      operaciones que el registro no capta)
@@ -188,6 +189,19 @@ def origen_conversion(titulo):
     return m.group(1) if m else None
 
 
+def porcentajes_conversion(finanzas):
+    """doc -> (% del VNO en circulación del título de origen que se rescató, ticker de origen), leído del comunicado."""
+    import gzip, html as h
+    out = {}
+    for f in (finanzas / "comunicados").glob("20*/nodo*.html.gz"):
+        t = gzip.open(f, "rt", errors="ignore").read()
+        t = h.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)))
+        m = re.search(r"representa el ([\d.,]+)\s*% del VNO en circulaci[óo]n de(?:l| la)? (?:[A-ZÁÉÍÓÚ]+ )*?([A-Z]{1,4}\d[A-Z0-9]{1,4})\b", t)
+        if m:
+            out[f.name.split(".")[0]] = (float(m.group(1).replace(".", "").replace(",", ".")), m.group(2))
+    return out
+
+
 def eventos(finanzas):
     ins = pd.read_csv(finanzas / "instrumentos.csv", parse_dates=["fecha", "vencimiento"])
     ops = pd.read_csv(finanzas / "operaciones.csv")
@@ -205,11 +219,25 @@ def eventos(finanzas):
     # salidas: el título de origen de cada conversión pierde lo rescatado (suma de los tramos del comunicado)
     titulos = ops.set_index("doc").titulo.to_dict()
     resc = ins[ins.vno_rescatado.notna()].groupby("doc").agg(vno=("vno_rescatado", "sum"), fecha=("fecha", "first"))
+    pct = porcentajes_conversion(finanzas)
     for doc, r in resc.iterrows():
         org = origen_conversion(titulos.get(doc, ""))
+        if doc in pct and pct[doc][1]:
+            org = org or pct[doc][1]
         if org:
+            # el comunicado de la conversión dice qué % del VNO en circulación del título de origen se rescató:
+            # eso da la circulación oficial del origen el día de la conversión (antes del rescate)
+            if doc in pct and pct[doc][0] and r.vno > 0:
+                ev.append(dict(fecha=r.fecha, ticker=org, clase=None, moneda=None, vencimiento=pd.NaT, tipo="ancla",
+                               vno=0.0, oficial=round(r.vno / pct[doc][0] * 100, 1), doc=doc))
             ev.append(dict(fecha=r.fecha, ticker=org, clase=None, moneda=None, vencimiento=pd.NaT,
                            tipo="salida", vno=r.vno, oficial=float("nan"), doc=doc))
+    # título nuevo: lo adjudicado en su primera operación es toda su circulación (dato oficial)
+    nuevos = set(ins[ins.descripcion.astype(str).str.contains(r"[-–]\s*nuev[ao]\b", case=False, regex=True)].doc + "|" +
+                 ins[ins.descripcion.astype(str).str.contains(r"[-–]\s*nuev[ao]\b", case=False, regex=True)].ticker)
+    for e in ev:
+        if e["tipo"] == "entrada" and pd.isna(e["oficial"]) and f"{e['doc']}|{e['ticker']}" in nuevos:
+            e["oficial"] = e["vno"]
     ev = pd.DataFrame(ev)
     datos = ev[ev.tipo == "entrada"].groupby("ticker").agg(clase=("clase", lambda s: s.mode().iloc[-1]),
                                                          moneda=("moneda", "first"), vencimiento=("vencimiento", "max"))
@@ -221,7 +249,7 @@ def eventos(finanzas):
             datos.loc[tk, "clase"] = "dolar_linked"
     ev = ev.drop(columns=["clase", "moneda", "vencimiento"]).join(datos, on="ticker")
     ev = ev[ev.clase.notna()]                          # salidas de títulos que no están en el registro
-    orden = {"entrada": 0, "salida": 1}
+    orden = {"ancla": -1, "entrada": 0, "salida": 1}
     return ev.assign(o=ev.tipo.map(orden)).sort_values(["fecha", "o"]).drop(columns="o")
 
 
@@ -231,9 +259,8 @@ def reproducir(ev, hasta):
     for _, e in ev[ev.fecha <= hasta].iterrows():
         s = estado.setdefault(e.ticker, dict(vno=0.0, origen="a_confirmar", fecha_dato=None, ultimo_oficial=None,
                                              fecha_oficial=None, clase=e.clase, moneda=e.moneda, vencimiento=e.vencimiento))
-        if e.tipo == "salida":
+        if e.tipo == "salida":                       # lo rescatado es un dato oficial: no cambia el origen
             s["vno"] -= float(e.vno or 0)
-            s["origen"] = "a_confirmar"
         elif pd.notna(e.oficial):
             estimado = s["vno"] + float(e.vno or 0)
             if s["fecha_oficial"] is not None or s["vno"]:
@@ -344,11 +371,21 @@ def cartera_bcra(fuentes):
         monto, origen = (min(float(salto.diferencia.iloc[0]), c.tope), "salto de circulación") if len(salto) else (c.tope, "tope de la resolución")
         entradas.append(dict(fecha=pd.Timestamp(c.fecha), ticker=c.ticker, monto=monto, origen=origen, doc=c.doc))
         venc[c.ticker] = pd.Timestamp(c.vencimiento)
+    # canjes del BCRA: la circulación oficial de un título que el BCRA tiene cae sin rescate registrado
+    # (el BCRA lo entregó en una conversión por otro dólar linked; p. ej. D30A6 -1.200 el 21/04/26)
+    if not ctrl.empty:
+        for _, k in ctrl[(ctrl.diferencia < -1) & (ctrl.fecha > ancla_f)
+                         & ctrl.ticker.str.match(r"^(D\d{2}[A-Z]\d|TZV\d\d|TZVD\d|TMVE\d)$")].iterrows():
+            entradas.append(dict(fecha=pd.Timestamp(k.fecha), ticker=k.ticker, monto=float(k.diferencia),
+                                 origen="canje del BCRA (caída de circulación)", doc=k.doc))
     E = pd.DataFrame(entradas)
     diario, pend = [], list(E.itertuples()) if len(E) else []
     for f in v.index[v.index > pd.Timestamp(ancla_f)]:
         for e in [e for e in pend if e.fecha <= f]:
-            tenencia[e.ticker] = tenencia.get(e.ticker, 0.0) + e.monto
+            if e.monto >= 0:
+                tenencia[e.ticker] = tenencia.get(e.ticker, 0.0) + e.monto
+            elif e.ticker in tenencia:
+                tenencia[e.ticker] = max(tenencia[e.ticker] + e.monto, 0.0)
             pend.remove(e)
         for tk in list(tenencia):
             if f > venc[tk]:
