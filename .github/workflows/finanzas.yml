@@ -26,6 +26,9 @@ on:
         description: "Solo rellenar la historia hacia atrás, con 25 conexiones"
         type: boolean
         default: false
+      rango:
+        description: "Repasar un hueco ya recorrido (p. ej. norma:432153-432700); vacío = recorrido normal"
+        default: ""
 
 concurrency:
   group: finanzas
@@ -40,6 +43,7 @@ jobs:
       DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
       HASTA: ${{ github.event.inputs.hasta || '2024-01-01' }}
       EXTRA: ${{ (github.event.inputs.solo_atras == 'true' || github.event.schedule == '17 * * * *') && '--solo-atras --hilos 25' || '' }}
+      RANGO: ${{ github.event.inputs.rango || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +64,7 @@ jobs:
             git commit -q -m "Finanzas $(date '+%F %H:%M') [skip ci]"
             for i in 1 2 3 4 5; do git push -q && return 0; git pull --rebase -q; sleep 5; done; return 1
           }
+          if [ -n "$RANGO" ]; then python ../finanzas_tesoro.py --rango "$RANGO" --hilos 10 | tee ../salida.txt; guardar; exit 0; fi
           for tramo in 1 2 3 4 5; do
             python ../finanzas_tesoro.py --minutos 10 --hasta "$HASTA" $EXTRA | tee ../salida.txt
             guardar

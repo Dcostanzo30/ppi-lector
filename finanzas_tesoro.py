@@ -641,10 +641,19 @@ def main():
     ap.add_argument("--hasta", default=HASTA, help="fecha (AAAA-MM-DD) hasta la que se retrocede")
     ap.add_argument("--solo-atras", action="store_true", help="todo el tiempo a la historia (relleno hacia atrás)")
     ap.add_argument("--hilos", type=int, default=0, help="conexiones en paralelo (0: las de siempre)")
+    ap.add_argument("--rango", default="", help="repasar un rango ya recorrido, p. ej. norma:432153-432700 (huecos)")
     a = ap.parse_args()
     if a.hilos: globals()["HILOS"] = a.hilos
     BASE.mkdir(parents=True, exist_ok=True)
     indice = leer_indice()
+    if a.rango:   # repaso de un hueco (13/12/2026: RC 66 y 67/2026 no entraron en el recorrido de noviembre)
+        origen, r = a.rango.split(":"); d, h = (int(x) for x in r.split("-"))
+        vistos = {(x["origen"], x["numero"]) for x in indice}
+        with ThreadPoolExecutor(HILOS) as ex:
+            for k, res in zip(range(d, h + 1), ex.map(lambda k: revisar(origen, k), range(d, h + 1))):
+                if res and (origen, str(k)) not in vistos:
+                    indice.append(res); print(f"  + {origen} {k} {res['fecha']} [{res['tipo']}] {res['titulo'][:90]}", flush=True)
+        guardar_indice(indice); procesar(indice); return
     if not a.solo_procesar:
         cursor = json.loads(CURSOR.read_text()) if CURSOR.exists() else {}
         for k in [k for k in cursor if k in ("nodo", "norma", "nodo_al_dia", "norma_al_dia")]:
