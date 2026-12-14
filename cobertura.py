@@ -369,11 +369,18 @@ def conversiones_bcra(finanzas):
     return pd.DataFrame(filas).drop_duplicates(["doc", "ticker"])
 
 
+# Parte del exceso de volumen que se atribuye a ventas del BCRA (Domingo, 14/12/2026). Único caso contrastado: D30E6,
+# RC 61/2025 del 09/12/2025 (tope USD 1.500 M); el balance al 31/12/2025 da 799,9, o sea ≈700 vendidos contra ≈806 de
+# exceso de volumen en BYMA del 12/12 al 30/12 → 0,87. Recalibrar con el balance al 31/12/2026.
+FACTOR_VENTA = 0.87
+
+
 def cartera_bcra(fuentes):
     """Cartera de dólar linked del BCRA por título, día por día, desde el último ancla oficial.
     Entradas: conversiones con el BCRA (monto = salto de la circulación si se ve, si no el tope de la resolución).
-    Salidas: ventas estimadas = volumen en BYMA por encima de la mediana de las 20 ruedas previas, con tope en la
-    tenencia; y vencimientos. Todo "a confirmar" hasta el próximo balance anual."""
+    Salidas: ventas estimadas = FACTOR_VENTA × volumen en BYMA por encima de la mediana de las 20 ruedas previas, con
+    tope en la tenencia; y vencimientos. También guarda la tenencia sin ventas de cada título (cota: el BCRA no vendió
+    nada de ese título; lo que le llegó rolleado desde otros entra con la estimación central). Todo "a confirmar" hasta el próximo balance anual."""
     fin = fuentes / "finanzas"
     ruta_vol = fuentes / "dl_secundario.csv"
     if not ruta_vol.exists():
@@ -385,6 +392,7 @@ def cartera_bcra(fuentes):
     exceso = (v - v.rolling(20, min_periods=8).median().shift(1)).clip(lower=0).fillna(0)
     ancla_f = max(a[0] for a in ANCLAS_BCRA)
     tenencia = {tk: m for f, tk, m in ANCLAS_BCRA if f == ancla_f}
+    vendido = {}                                          # ventas estimadas acumuladas por título (cota sin ventas)
     venc = {}
     for tk in tenencia:                                   # vencimiento de los títulos del ancla
         venc[tk] = pd.Timestamp(VENC_CONOCIDOS.get(tk) or vencimiento_ticker(tk))
@@ -448,11 +456,13 @@ def cartera_bcra(fuentes):
             canjes_abiertos.remove(c)
         for tk in list(tenencia):
             if f > venc[tk]:
-                tenencia[tk] = 0.0
+                tenencia[tk] = vendido[tk] = 0.0
                 continue
-            venta = min(tenencia[tk], exceso.at[f, tk]) if tk in exceso.columns else 0.0
+            venta = min(tenencia[tk], FACTOR_VENTA * exceso.at[f, tk]) if tk in exceso.columns else 0.0
             tenencia[tk] -= venta
-            diario.append(dict(fecha=f.date().isoformat(), ticker=tk, venta_estimada=round(venta, 1), tenencia=round(tenencia[tk], 1)))
+            vendido[tk] = vendido.get(tk, 0.0) + venta
+            diario.append(dict(fecha=f.date().isoformat(), ticker=tk, venta_estimada=round(venta, 1), tenencia=round(tenencia[tk], 1),
+                               tenencia_sin_ventas=round(tenencia[tk] + vendido.get(tk, 0.0), 1)))
     D = pd.DataFrame(diario)
     D.to_csv(fuentes / "bcra_cartera_dl.csv", index=False)
     if rolleos:
