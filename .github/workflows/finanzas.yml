@@ -12,7 +12,6 @@ on:
     - cron: "50 21 * * 1-5"
     - cron: "50 0 * * 2-6"
     - cron: "20 6 * * *"
-    - cron: "17 * * * *"     # relleno de la historia hasta 01/01/2024 (13/12/2026): solo hacia atrás, cada hora; sacar al terminar
   push:
     paths:
       - "finanzas_tesoro.py"
@@ -42,7 +41,7 @@ jobs:
       TZ: America/Argentina/Buenos_Aires
       DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
       HASTA: ${{ github.event.inputs.hasta || '2024-01-01' }}
-      EXTRA: ${{ (github.event.inputs.solo_atras == 'true' || github.event.schedule == '17 * * * *') && '--solo-atras --hilos 25' || '' }}
+      EXTRA: ${{ github.event.inputs.solo_atras == 'true' && '--solo-atras --hilos 25' || '' }}
       RANGO: ${{ github.event.inputs.rango || '' }}
     steps:
       - uses: actions/checkout@v4
