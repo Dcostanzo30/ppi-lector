@@ -1,4 +1,5 @@
 id,descripcion,fecha,valor
+1,Reservas internacionales,2026-12-10,49601.0
 1,Reservas internacionales,2026-12-09,49321.0
 1,Reservas internacionales,2026-12-04,49259.0
 1,Reservas internacionales,2026-12-03,49167.0
@@ -502,6 +503,7 @@ id,descripcion,fecha,valor
 1,Reservas internacionales,2024-11-05,30432.0
 1,Reservas internacionales,2024-11-04,30182.0
 1,Reservas internacionales,2024-11-01,29603.0
+4,Tipo de cambio minorista (promedio vendedor),2026-12-14,1654.51
 4,Tipo de cambio minorista (promedio vendedor),2026-12-11,1654.49
 4,Tipo de cambio minorista (promedio vendedor),2026-12-10,1653.75
 4,Tipo de cambio minorista (promedio vendedor),2026-12-09,1647.32
@@ -1007,6 +1009,7 @@ id,descripcion,fecha,valor
 4,Tipo de cambio minorista (promedio vendedor),2024-11-05,1023.7
 4,Tipo de cambio minorista (promedio vendedor),2024-11-04,1022.93
 4,Tipo de cambio minorista (promedio vendedor),2024-11-01,1022.75
+5,Tipo de cambio mayorista de referencia,2026-12-14,1629.4082
 5,Tipo de cambio mayorista de referencia,2026-12-11,1629.1393
 5,Tipo de cambio mayorista de referencia,2026-12-10,1628.0915
 5,Tipo de cambio mayorista de referencia,2026-12-09,1624.4364
@@ -1512,6 +1515,7 @@ id,descripcion,fecha,valor
 5,Tipo de cambio mayorista de referencia,2024-11-05,994.75
 5,Tipo de cambio mayorista de referencia,2024-11-04,993.3333
 5,Tipo de cambio mayorista de referencia,2024-11-01,992.75
+7,Tasa de interés BADLAR de bancos privados,2026-12-11,22.875
 7,Tasa de interés BADLAR de bancos privados,2026-12-10,23.5
 7,Tasa de interés BADLAR de bancos privados,2026-12-09,22.375
 7,Tasa de interés BADLAR de bancos privados,2026-12-04,22.0625
@@ -2016,6 +2020,7 @@ id,descripcion,fecha,valor
 7,Tasa de interés BADLAR de bancos privados,2024-11-05,36.3125
 7,Tasa de interés BADLAR de bancos privados,2024-11-04,36.6875
 7,Tasa de interés BADLAR de bancos privados,2024-11-01,37.5
+15,Base monetaria,2026-12-10,50380164.0
 15,Base monetaria,2026-12-09,50030927.0
 15,Base monetaria,2026-12-04,51934779.0
 15,Base monetaria,2026-12-03,49377237.0
@@ -2519,6 +2524,7 @@ id,descripcion,fecha,valor
 15,Base monetaria,2024-11-05,26160894.0
 15,Base monetaria,2024-11-04,26060126.0
 15,Base monetaria,2024-11-01,25347133.0
+16,Circulación monetaria ,2026-12-10,31045547.0
 16,Circulación monetaria ,2026-12-09,31004407.0
 16,Circulación monetaria ,2026-12-04,30832029.0
 16,Circulación monetaria ,2026-12-03,30632002.0
@@ -3022,10 +3028,11 @@ id,descripcion,fecha,valor
 16,Circulación monetaria ,2024-11-05,15689751.0
 16,Circulación monetaria ,2024-11-04,15644455.0
 16,Circulación monetaria ,2024-11-01,15588184.0
-17,Billetes y monedas en poder del público,2026-12-09,27988462.0
-17,Billetes y monedas en poder del público,2026-12-04,27842627.0
+17,Billetes y monedas en poder del público,2026-12-10,28036690.0
+17,Billetes y monedas en poder del público,2026-12-09,27986830.0
+17,Billetes y monedas en poder del público,2026-12-04,27847127.0
 17,Billetes y monedas en poder del público,2026-12-03,27736117.0
-17,Billetes y monedas en poder del público,2026-12-02,27718812.0
+17,Billetes y monedas en poder del público,2026-12-02,27712933.0
 17,Billetes y monedas en poder del público,2026-12-01,27652701.0
 17,Billetes y monedas en poder del público,2026-11-30,27686113.0
 17,Billetes y monedas en poder del público,2026-11-27,27526002.0
@@ -3525,13 +3532,15 @@ id,descripcion,fecha,valor
 17,Billetes y monedas en poder del público,2024-11-05,13890521.0
 17,Billetes y monedas en poder del público,2024-11-04,13875047.0
 17,Billetes y monedas en poder del público,2024-11-01,13791079.0
-21,Depósitos en efectivo en las entidades financieras ,2026-12-04,264726544.0
-21,Depósitos en efectivo en las entidades financieras ,2026-12-03,264319695.0
-21,Depósitos en efectivo en las entidades financieras ,2026-12-02,264374146.0
-21,Depósitos en efectivo en las entidades financieras ,2026-12-01,265182447.0
-21,Depósitos en efectivo en las entidades financieras ,2026-11-30,265818677.0
-21,Depósitos en efectivo en las entidades financieras ,2026-11-27,265364861.0
-21,Depósitos en efectivo en las entidades financieras ,2026-11-26,264710760.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-10,262854143.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-09,260566978.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-04,264705572.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-03,264340663.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-02,264366897.0
+21,Depósitos en efectivo en las entidades financieras ,2026-12-01,265166817.0
+21,Depósitos en efectivo en las entidades financieras ,2026-11-30,265818699.0
+21,Depósitos en efectivo en las entidades financieras ,2026-11-27,265405449.0
+21,Depósitos en efectivo en las entidades financieras ,2026-11-26,264710122.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-25,262709149.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-24,260077449.0
 21,Depósitos en efectivo en las entidades financieras ,2026-11-20,258817172.0
@@ -4027,13 +4036,15 @@ id,descripcion,fecha,valor
 21,Depósitos en efectivo en las entidades financieras ,2024-11-05,131040924.0
 21,Depósitos en efectivo en las entidades financieras ,2024-11-04,130769362.0
 21,Depósitos en efectivo en las entidades financieras ,2024-11-01,132036035.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-04,35826984.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-03,37708755.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-02,37437558.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-01,38266081.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-30,40295789.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-27,40184433.0
-22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-26,41754190.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-10,38877788.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-09,36198996.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-04,35847176.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-03,37726669.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-02,37432610.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-12-01,38184232.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-30,40295815.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-27,40161282.0
+22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-26,41745894.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-25,41489861.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-24,40366549.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2026-11-20,38157453.0
@@ -4529,13 +4540,15 @@ id,descripcion,fecha,valor
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2024-11-05,21870949.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2024-11-04,22204535.0
 22,Depósitos en efectivo en las entidades financieras en cuentas corrientes(neto de utilización FUCO),2024-11-01,21846465.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-04,90293946.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-03,88236092.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-02,88608322.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-01,88568955.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-10,86353108.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-09,86591780.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-04,90254464.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-03,88238617.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-02,88615343.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-12-01,88646409.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-30,88539642.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-27,85939838.0
-23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-26,83612699.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-27,85939859.0
+23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-26,83612710.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-25,83218789.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-24,81610863.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2026-11-20,81276084.0
@@ -5031,13 +5044,15 @@ id,descripcion,fecha,valor
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2024-11-05,53037834.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2024-11-04,52337066.0
 23,Depósitos en efectivo en las entidades financieras en cajas de ahorro,2024-11-01,54148657.0
-24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-04,121103723.0
-24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-03,121186878.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-10,119913945.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-09,120064284.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-04,121101547.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-03,121187905.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-02,120601408.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-12-01,120926984.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-30,120039427.0
-24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-27,122567127.0
-24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-26,122968542.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-27,122632458.0
+24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-26,122976202.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-25,121390069.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-24,121652256.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2026-11-20,123030551.0
@@ -5533,6 +5548,7 @@ id,descripcion,fecha,valor
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2024-11-05,48897842.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2024-11-04,48968208.0
 24,Depósitos a plazo en efectivo en las entidades financieras (incluye inversiones y excluye CEDROs) ,2024-11-01,48899290.0
+25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-10,23.7
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-09,24.1
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-08,24.5
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2026-12-07,24.8
@@ -6302,6 +6318,7 @@ id,descripcion,fecha,valor
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2024-11-03,122.8
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2024-11-02,123.1
 25,Variación interanual del promedio móvil de 30 días del M2 privado.,2024-11-01,123.5
+46,Total de factores de explicación de la base monetaria,2026-12-09,-1903852.0
 46,Total de factores de explicación de la base monetaria,2026-12-04,2557542.0
 46,Total de factores de explicación de la base monetaria,2026-12-03,732854.0
 46,Total de factores de explicación de la base monetaria,2026-12-02,-364084.0
@@ -6804,6 +6821,7 @@ id,descripcion,fecha,valor
 46,Total de factores de explicación de la base monetaria,2024-11-05,100768.0
 46,Total de factores de explicación de la base monetaria,2024-11-04,712993.0
 46,Total de factores de explicación de la base monetaria,2024-11-01,2631833.0
+47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-12-09,106437.75
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-12-04,48570.0
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-12-03,98751.0
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2026-12-02,61580.0
@@ -7306,6 +7324,7 @@ id,descripcion,fecha,valor
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2024-11-05,29561.61
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2024-11-04,51513.925
 47,Efecto monetario de las compras netas de divisas al sector privado y otros ,2024-11-01,18321.25
+48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-12-09,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-12-04,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-12-03,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2026-12-02,0.0
@@ -7808,6 +7827,7 @@ id,descripcion,fecha,valor
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2024-11-05,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2024-11-04,0.0
 48,Efecto monetario de las compras netas de divisas al tesoro nacional ,2024-11-01,0.0
+49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-12-09,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-12-04,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-12-03,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2026-12-02,0.0
@@ -8310,6 +8330,7 @@ id,descripcion,fecha,valor
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2024-11-05,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2024-11-04,0.0
 49,Efecto monetario de los adelantos transitorios al tesoro nacional,2024-11-01,0.0
+50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-12-09,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-12-04,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-12-03,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2026-12-02,0.0
@@ -8812,6 +8833,7 @@ id,descripcion,fecha,valor
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2024-11-05,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2024-11-04,0.0
 50,Efecto monetario de las transferencia de utilidades al tesoro nacional ,2024-11-01,0.0
+51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-12-09,-586.1292
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-12-04,-381.8906
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-12-03,20532.7447
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2026-12-02,-511.9505
@@ -9314,6 +9336,7 @@ id,descripcion,fecha,valor
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2024-11-05,-214.7212
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2024-11-04,-121.8922
 51,Efecto monetario del resto de operaciones con el tesoro nacional,2024-11-01,46.0273
+52,Efecto monetario de las operaciones de pases ,2026-12-09,0.0
 52,Efecto monetario de las operaciones de pases ,2026-12-04,0.0
 52,Efecto monetario de las operaciones de pases ,2026-12-03,0.0
 52,Efecto monetario de las operaciones de pases ,2026-12-02,0.0
@@ -9816,6 +9839,7 @@ id,descripcion,fecha,valor
 52,Efecto monetario de las operaciones de pases ,2024-11-05,90.3
 52,Efecto monetario de las operaciones de pases ,2024-11-04,-27205.8272
 52,Efecto monetario de las operaciones de pases ,2024-11-01,-10449.508
+53,Efecto monetario de las LELIQ y NOTALQ ,2026-12-09,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2026-12-04,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2026-12-03,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2026-12-02,0.0
@@ -10318,6 +10342,7 @@ id,descripcion,fecha,valor
 53,Efecto monetario de las LELIQ y NOTALQ ,2024-11-05,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2024-11-04,0.0
 53,Efecto monetario de las LELIQ y NOTALQ ,2024-11-01,0.0
+54,Efecto monetario de los redescuentos y adelantos ,2026-12-09,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2026-12-04,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2026-12-03,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2026-12-02,0.0
@@ -10820,6 +10845,7 @@ id,descripcion,fecha,valor
 54,Efecto monetario de los redescuentos y adelantos ,2024-11-05,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2024-11-04,0.0
 54,Efecto monetario de los redescuentos y adelantos ,2024-11-01,0.0
+55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-12-09,0.0
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-12-04,0.0
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-12-03,0.0
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2026-12-02,0.0
@@ -11322,6 +11348,7 @@ id,descripcion,fecha,valor
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2024-11-05,-16.0844
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2024-11-04,-118.8491
 55,"Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ, NOTALQ, redescuentos y adel. ",2024-11-01,-50.9157
+56,Efecto monetario de las LEBAC y NOBAC ,2026-12-09,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2026-12-04,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2026-12-03,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2026-12-02,0.0
@@ -11824,6 +11851,7 @@ id,descripcion,fecha,valor
 56,Efecto monetario de las LEBAC y NOBAC ,2024-11-05,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2024-11-04,0.0
 56,Efecto monetario de las LEBAC y NOBAC ,2024-11-01,0.0
+57,Efecto monetario del rescate de cuasimonedas ,2026-12-09,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2026-12-04,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2026-12-03,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2026-12-02,0.0
@@ -12326,6 +12354,7 @@ id,descripcion,fecha,valor
 57,Efecto monetario del rescate de cuasimonedas ,2024-11-05,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2024-11-04,0.0
 57,Efecto monetario del rescate de cuasimonedas ,2024-11-01,0.0
+58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-12-09,0.0
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-12-04,0.0
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-12-03,0.0
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2026-12-02,0.0
@@ -12828,6 +12857,7 @@ id,descripcion,fecha,valor
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2024-11-05,59719.764
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2024-11-04,689372.7135
 58,Efecto monetario de las operaciones con letras fiscales de liquidez ,2024-11-01,2543457.782
+59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-12-09,-2009703.6208
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-12-04,2509353.8906
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-12-03,613570.2553
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2026-12-02,-425152.0495
@@ -13330,6 +13360,7 @@ id,descripcion,fecha,valor
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2024-11-05,11627.1316
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2024-11-04,-447.0699
 59,Efecto monetario de otras operaciones que explican la variación de la base monetaria ,2024-11-01,80508.3643
+64,Base monetaria,2026-12-09,-1903852.0
 64,Base monetaria,2026-12-04,2557542.0
 64,Base monetaria,2026-12-03,732854.0
 64,Base monetaria,2026-12-02,-364084.0
@@ -13832,6 +13863,7 @@ id,descripcion,fecha,valor
 64,Base monetaria,2024-11-05,100768.0
 64,Base monetaria,2024-11-04,712993.0
 64,Base monetaria,2024-11-01,2631833.0
+66,Base monetaria más cuasimonedas ,2026-12-09,-1903852.0
 66,Base monetaria más cuasimonedas ,2026-12-04,2557542.0
 66,Base monetaria más cuasimonedas ,2026-12-03,732854.0
 66,Base monetaria más cuasimonedas ,2026-12-02,-364084.0
@@ -14334,6 +14366,7 @@ id,descripcion,fecha,valor
 66,Base monetaria más cuasimonedas ,2024-11-05,100768.0
 66,Base monetaria más cuasimonedas ,2024-11-04,712993.0
 66,Base monetaria más cuasimonedas ,2024-11-01,2631833.0
+71,Base monetaria,2026-12-09,50030927.0
 71,Base monetaria,2026-12-04,51934779.0
 71,Base monetaria,2026-12-03,49377237.0
 71,Base monetaria,2026-12-02,48644383.0
@@ -14836,6 +14869,7 @@ id,descripcion,fecha,valor
 71,Base monetaria,2024-11-05,26160894.0
 71,Base monetaria,2024-11-04,26060126.0
 71,Base monetaria,2024-11-01,25347133.0
+73,Base monetaria más cuasimonedas,2026-12-09,50030927.0
 73,Base monetaria más cuasimonedas,2026-12-04,51934779.0
 73,Base monetaria más cuasimonedas,2026-12-03,49377237.0
 73,Base monetaria más cuasimonedas,2026-12-02,48644383.0
@@ -15338,6 +15372,7 @@ id,descripcion,fecha,valor
 73,Base monetaria más cuasimonedas,2024-11-05,26160894.0
 73,Base monetaria más cuasimonedas,2024-11-04,26060126.0
 73,Base monetaria más cuasimonedas,2024-11-01,25347133.0
+74,Reservas internacionales (excluidas asignaciones deg 2009),2026-12-09,49321.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2026-12-04,49259.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2026-12-03,49167.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2026-12-02,48805.0
@@ -15840,6 +15875,7 @@ id,descripcion,fecha,valor
 74,Reservas internacionales (excluidas asignaciones deg 2009),2024-11-05,30432.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2024-11-04,30182.0
 74,Reservas internacionales (excluidas asignaciones deg 2009),2024-11-01,29603.0
+77,Reservas internacionales ,2026-12-09,61.8728
 77,Reservas internacionales ,2026-12-04,92.0734
 77,Reservas internacionales ,2026-12-03,361.8255
 77,Reservas internacionales ,2026-12-02,-565.1729
@@ -16342,6 +16378,7 @@ id,descripcion,fecha,valor
 77,Reservas internacionales ,2024-11-05,250.1321
 77,Reservas internacionales ,2024-11-04,578.7669
 77,Reservas internacionales ,2024-11-01,984.809
+78,Variación de reservas internacionales por compra de divisas ,2026-12-09,65.55
 78,Variación de reservas internacionales por compra de divisas ,2026-12-04,30.0
 78,Variación de reservas internacionales por compra de divisas ,2026-12-03,61.0
 78,Variación de reservas internacionales por compra de divisas ,2026-12-02,38.0
@@ -16844,6 +16881,7 @@ id,descripcion,fecha,valor
 78,Variación de reservas internacionales por compra de divisas ,2024-11-05,29.77
 78,Variación de reservas internacionales por compra de divisas ,2024-11-04,51.9086
 78,Variación de reservas internacionales por compra de divisas ,2024-11-01,18.5
+79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-12-09,43.8344
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-12-04,32.5059
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-12-03,0.0
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2026-12-02,0.0
@@ -17346,6 +17384,7 @@ id,descripcion,fecha,valor
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2024-11-05,-38.3229
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2024-11-04,-9.1619
 79,Variación de reservas internacionales por operaciones con organismos internacionales,2024-11-01,49.7852
+80,Variación de reservas internacionales por otras operaciones del sector público ,2026-12-09,-0.001
 80,Variación de reservas internacionales por otras operaciones del sector público ,2026-12-04,-14.7394
 80,Variación de reservas internacionales por otras operaciones del sector público ,2026-12-03,12.9998
 80,Variación de reservas internacionales por otras operaciones del sector público ,2026-12-02,0.0
@@ -17848,6 +17887,7 @@ id,descripcion,fecha,valor
 80,Variación de reservas internacionales por otras operaciones del sector público ,2024-11-05,-1.9067
 80,Variación de reservas internacionales por otras operaciones del sector público ,2024-11-04,-7.9429
 80,Variación de reservas internacionales por otras operaciones del sector público ,2024-11-01,0.0
+81,Variación de reservas internacionales por efectivo mínimo ,2026-12-09,-65.5064
 81,Variación de reservas internacionales por efectivo mínimo ,2026-12-04,47.3026
 81,Variación de reservas internacionales por efectivo mínimo ,2026-12-03,171.0986
 81,Variación de reservas internacionales por efectivo mínimo ,2026-12-02,-566.5618
@@ -18350,6 +18390,7 @@ id,descripcion,fecha,valor
 81,Variación de reservas internacionales por efectivo mínimo ,2024-11-05,253.5911
 81,Variación de reservas internacionales por efectivo mínimo ,2024-11-04,468.3382
 81,Variación de reservas internacionales por efectivo mínimo ,2024-11-01,963.9193
+82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-12-09,17.9958
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-12-04,-2.9957
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-12-03,116.7271
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2026-12-02,-36.611
@@ -18852,12 +18893,13 @@ id,descripcion,fecha,valor
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2024-11-05,7.0007
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2024-11-04,75.6249
 82,Variación de reservas internacionales por otras operaciones no incluidas en otros rubros ,2024-11-01,-47.3955
-109,M2 ,2026-12-04,100358929.0
-109,M2 ,2026-12-03,100333222.0
-109,M2 ,2026-12-02,100487678.0
-109,M2 ,2026-12-01,101163038.0
+109,M2 ,2026-12-09,96845821.0
+109,M2 ,2026-12-04,100330348.0
+109,M2 ,2026-12-03,100339198.0
+109,M2 ,2026-12-02,100483680.0
+109,M2 ,2026-12-01,101163196.0
 109,M2 ,2026-11-30,103302886.0
-109,M2 ,2026-11-27,100808006.0
+109,M2 ,2026-11-27,100784564.0
 109,M2 ,2026-11-26,99890006.0
 109,M2 ,2026-11-25,98976187.0
 109,M2 ,2026-11-24,97220851.0
@@ -19354,6 +19396,7 @@ id,descripcion,fecha,valor
 109,M2 ,2024-11-05,57563434.0
 109,M2 ,2024-11-04,56971839.0
 109,M2 ,2024-11-01,58191951.0
+150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-11,24.65
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-10,24.51
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-09,23.99
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2026-12-04,25.98
@@ -19858,6 +19901,7 @@ id,descripcion,fecha,valor
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2024-11-05,36.292
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2024-11-04,36.812
 150,Tasa de interés por operaciones de pases entre terceros a 1 día,2024-11-01,37.183
+151,Operaciones de pases entre terceros a 1 día,2026-12-11,1337445.0
 151,Operaciones de pases entre terceros a 1 día,2026-12-10,1671262.0
 151,Operaciones de pases entre terceros a 1 día,2026-12-09,1475609.0
 151,Operaciones de pases entre terceros a 1 día,2026-12-04,1434981.0
@@ -20362,6 +20406,7 @@ id,descripcion,fecha,valor
 151,Operaciones de pases entre terceros a 1 día,2024-11-05,141662.15
 151,Operaciones de pases entre terceros a 1 día,2024-11-04,130980.3304
 151,Operaciones de pases entre terceros a 1 día,2024-11-01,87584.158
+152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-11,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-10,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-09,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2026-12-04,0.0
@@ -20866,6 +20911,7 @@ id,descripcion,fecha,valor
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2024-11-05,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2024-11-04,0.0
 152,Pases pasivos para el BCRA (incluye pases pasivos con fci),2024-11-01,0.0
+153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-11,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-10,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-09,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2026-12-04,0.0
@@ -21370,6 +21416,7 @@ id,descripcion,fecha,valor
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2024-11-05,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2024-11-04,0.0
 153,Pases pasivos para el BCRA con fondos comunes de inversión,2024-11-01,0.0
+154,Pases activos para el BCRA,2026-12-11,0.0
 154,Pases activos para el BCRA,2026-12-10,0.0
 154,Pases activos para el BCRA,2026-12-09,0.0
 154,Pases activos para el BCRA,2026-12-04,0.0
@@ -22364,12 +22411,13 @@ id,descripcion,fecha,valor
 196,"LEFI en cartera de entidades financieras, en valor técnico",2024-11-05,9437552.6912
 196,"LEFI en cartera de entidades financieras, en valor técnico",2024-11-04,9488174.194
 196,"LEFI en cartera de entidades financieras, en valor técnico",2024-11-01,10148325.1358
-197,M2 transaccional del sector privado,2026-12-04,72239076.771
-197,M2 transaccional del sector privado,2026-12-03,71888098.35
-197,M2 transaccional del sector privado,2026-12-02,70939798.528
-197,M2 transaccional del sector privado,2026-12-01,71164459.921
+197,M2 transaccional del sector privado,2026-12-09,69750610.338
+197,M2 transaccional del sector privado,2026-12-04,72209186.188
+197,M2 transaccional del sector privado,2026-12-03,71894074.35
+197,M2 transaccional del sector privado,2026-12-02,70930754.422
+197,M2 transaccional del sector privado,2026-12-01,71164617.921
 197,M2 transaccional del sector privado,2026-11-30,72262170.556
-197,M2 transaccional del sector privado,2026-11-27,68749166.083
+197,M2 transaccional del sector privado,2026-11-27,68725724.083
 197,M2 transaccional del sector privado,2026-11-26,66889250.274
 197,M2 transaccional del sector privado,2026-11-25,66312422.396
 197,M2 transaccional del sector privado,2026-11-24,65735434.765
@@ -22866,10 +22914,11 @@ id,descripcion,fecha,valor
 197,M2 transaccional del sector privado,2024-11-05,39185718.019
 197,M2 transaccional del sector privado,2024-11-04,38450241.81
 197,M2 transaccional del sector privado,2024-11-01,38794650.266
-239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-09-30,23140011.0
-239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-08-31,22474379.0
-239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-07-31,21140500.0
-239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-06-30,17602902.0
+239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-10-31,24302605.0
+239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-09-30,23141194.0
+239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-08-31,22475363.0
+239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-07-31,21140502.0
+239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-06-30,17604349.0
 239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-05-31,18944008.0
 239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-04-30,16858277.0
 239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-03-31,17175181.0
@@ -22889,11 +22938,12 @@ id,descripcion,fecha,valor
 239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2025-01-31,12484531.0
 239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2024-12-31,16749031.0
 239,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2024-11-30,14446620.0
-240,Depósitos en cuentas corrientes de la administración central,2026-09-30,6837343.0
+240,Depósitos en cuentas corrientes de la administración central,2026-10-31,7742582.0
+240,Depósitos en cuentas corrientes de la administración central,2026-09-30,6837382.0
 240,Depósitos en cuentas corrientes de la administración central,2026-08-31,7561355.0
 240,Depósitos en cuentas corrientes de la administración central,2026-07-31,5841315.0
 240,Depósitos en cuentas corrientes de la administración central,2026-06-30,3647387.0
-240,Depósitos en cuentas corrientes de la administración central,2026-05-31,5791765.0
+240,Depósitos en cuentas corrientes de la administración central,2026-05-31,5791766.0
 240,Depósitos en cuentas corrientes de la administración central,2026-04-30,5184486.0
 240,Depósitos en cuentas corrientes de la administración central,2026-03-31,6755798.0
 240,Depósitos en cuentas corrientes de la administración central,2026-02-28,6245437.0
@@ -22912,11 +22962,12 @@ id,descripcion,fecha,valor
 240,Depósitos en cuentas corrientes de la administración central,2025-01-31,4314386.0
 240,Depósitos en cuentas corrientes de la administración central,2024-12-31,5581231.0
 240,Depósitos en cuentas corrientes de la administración central,2024-11-30,4863010.0
-241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-09-30,3211079.0
+241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-10-31,2903969.0
+241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-09-30,3211097.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-08-31,2856631.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-07-31,3274861.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-06-30,2692467.0
-241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-05-31,3218597.0
+241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-05-31,3218598.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-04-30,2523550.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-03-31,2760402.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-02-28,2359605.0
@@ -22935,11 +22986,12 @@ id,descripcion,fecha,valor
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2025-01-31,2444432.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2024-12-31,3417046.0
 241,Depósitos en cuentas corrientes de las entidades descentralizadas,2024-11-30,2385444.0
-242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-09-30,12080405.0
-242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-08-31,11083659.0
-242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-07-31,11118240.0
-242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-06-30,10288253.0
-242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-05-31,8985977.0
+242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-10-31,12676416.0
+242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-09-30,12081525.0
+242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-08-31,11084643.0
+242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-07-31,11118241.0
+242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-06-30,10289699.0
+242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-05-31,8985975.0
 242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-04-30,8323835.0
 242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-03-31,6749416.0
 242,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-02-28,6228142.0
@@ -22958,7 +23010,8 @@ id,descripcion,fecha,valor
 242,Depósitos en cuentas corrientes de los gobiernos provinciales,2025-01-31,4938617.0
 242,Depósitos en cuentas corrientes de los gobiernos provinciales,2024-12-31,6318235.0
 242,Depósitos en cuentas corrientes de los gobiernos provinciales,2024-11-30,6471459.0
-243,Depósitos en cuentas corrientes de los gobiernos municipales,2026-09-30,1009797.0
+243,Depósitos en cuentas corrientes de los gobiernos municipales,2026-10-31,974110.0
+243,Depósitos en cuentas corrientes de los gobiernos municipales,2026-09-30,1009803.0
 243,Depósitos en cuentas corrientes de los gobiernos municipales,2026-08-31,971498.0
 243,Depósitos en cuentas corrientes de los gobiernos municipales,2026-07-31,904575.0
 243,Depósitos en cuentas corrientes de los gobiernos municipales,2026-06-30,973869.0
@@ -22981,6 +23034,7 @@ id,descripcion,fecha,valor
 243,Depósitos en cuentas corrientes de los gobiernos municipales,2025-01-31,784001.0
 243,Depósitos en cuentas corrientes de los gobiernos municipales,2024-12-31,1429587.0
 243,Depósitos en cuentas corrientes de los gobiernos municipales,2024-11-30,724669.0
+244,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-10-31,5527.0
 244,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-09-30,1387.0
 244,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-08-31,1237.0
 244,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-07-31,1509.0
@@ -23004,9 +23058,10 @@ id,descripcion,fecha,valor
 244,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2025-01-31,3095.0
 244,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2024-12-31,2932.0
 244,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2024-11-30,2038.0
-245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-09-30,231056.0
+245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-10-31,151943.0
+245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-09-30,230922.0
 245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-08-31,244382.0
-245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-07-31,244974.0
+245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-07-31,244973.0
 245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-06-30,187817.0
 245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-05-31,177609.0
 245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-04-30,150918.0
@@ -23027,10 +23082,11 @@ id,descripcion,fecha,valor
 245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2025-01-31,191307.0
 245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2024-12-31,211930.0
 245,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2024-11-30,201736.0
-246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-09-30,438634.0
-246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-08-31,389755.0
+246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-10-31,433580.0
+246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-09-30,437585.0
+246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-08-31,388771.0
 246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-07-31,337117.0
-246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-06-30,385373.0
+246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-06-30,383927.0
 246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-05-31,376167.0
 246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-04-30,357139.0
 246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-03-31,370734.0
@@ -23050,6 +23106,7 @@ id,descripcion,fecha,valor
 246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2025-01-31,232836.0
 246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2024-12-31,311868.0
 246,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2024-11-30,237113.0
+247,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-10-31,18457.0
 247,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-09-30,26800.0
 247,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-08-31,13448.0
 247,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-07-31,13480.0
@@ -23073,6 +23130,7 @@ id,descripcion,fecha,valor
 247,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2025-01-31,13296.0
 247,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2024-12-31,15373.0
 247,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2024-11-30,9612.0
+248,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-10-31,43209.0
 248,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-09-30,40002.0
 248,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-08-31,37167.0
 248,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-07-31,44141.0
@@ -23096,6 +23154,7 @@ id,descripcion,fecha,valor
 248,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2025-01-31,22722.0
 248,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2024-12-31,19598.0
 248,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2024-11-30,16931.0
+279,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-10-31,0.0
 279,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-09-30,0.0
 279,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-08-31,0.0
 279,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2026-07-31,0.0
@@ -23119,6 +23178,7 @@ id,descripcion,fecha,valor
 279,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2025-01-31,0.0
 279,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2024-12-31,0.0
 279,"Depósitos en cuentas corrientes de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamentales",2024-11-30,0.0
+280,Depósitos en cuentas corrientes de la administración central,2026-10-31,0.0
 280,Depósitos en cuentas corrientes de la administración central,2026-09-30,0.0
 280,Depósitos en cuentas corrientes de la administración central,2026-08-31,0.0
 280,Depósitos en cuentas corrientes de la administración central,2026-07-31,0.0
@@ -23142,6 +23202,7 @@ id,descripcion,fecha,valor
 280,Depósitos en cuentas corrientes de la administración central,2025-01-31,0.0
 280,Depósitos en cuentas corrientes de la administración central,2024-12-31,0.0
 280,Depósitos en cuentas corrientes de la administración central,2024-11-30,0.0
+281,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-10-31,0.0
 281,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-09-30,0.0
 281,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-08-31,0.0
 281,Depósitos en cuentas corrientes de las entidades descentralizadas,2026-07-31,0.0
@@ -23165,6 +23226,7 @@ id,descripcion,fecha,valor
 281,Depósitos en cuentas corrientes de las entidades descentralizadas,2025-01-31,0.0
 281,Depósitos en cuentas corrientes de las entidades descentralizadas,2024-12-31,0.0
 281,Depósitos en cuentas corrientes de las entidades descentralizadas,2024-11-30,0.0
+282,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-10-31,0.0
 282,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-09-30,0.0
 282,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-08-31,0.0
 282,Depósitos en cuentas corrientes de los gobiernos provinciales,2026-07-31,0.0
@@ -23188,6 +23250,7 @@ id,descripcion,fecha,valor
 282,Depósitos en cuentas corrientes de los gobiernos provinciales,2025-01-31,0.0
 282,Depósitos en cuentas corrientes de los gobiernos provinciales,2024-12-31,0.0
 282,Depósitos en cuentas corrientes de los gobiernos provinciales,2024-11-30,0.0
+283,Depósitos en cuentas corrientes de los gobiernos municipales,2026-10-31,0.0
 283,Depósitos en cuentas corrientes de los gobiernos municipales,2026-09-30,0.0
 283,Depósitos en cuentas corrientes de los gobiernos municipales,2026-08-31,0.0
 283,Depósitos en cuentas corrientes de los gobiernos municipales,2026-07-31,0.0
@@ -23211,6 +23274,7 @@ id,descripcion,fecha,valor
 283,Depósitos en cuentas corrientes de los gobiernos municipales,2025-01-31,0.0
 283,Depósitos en cuentas corrientes de los gobiernos municipales,2024-12-31,0.0
 283,Depósitos en cuentas corrientes de los gobiernos municipales,2024-11-30,0.0
+284,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-10-31,0.0
 284,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-09-30,0.0
 284,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-08-31,0.0
 284,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2026-07-31,0.0
@@ -23234,6 +23298,7 @@ id,descripcion,fecha,valor
 284,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2025-01-31,0.0
 284,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2024-12-31,0.0
 284,Depósitos en cuentas corrientes de los gobiernos de corporaciones integubernamentales,2024-11-30,0.0
+285,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-10-31,0.0
 285,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-09-30,0.0
 285,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-08-31,0.0
 285,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2026-07-31,0.0
@@ -23257,6 +23322,7 @@ id,descripcion,fecha,valor
 285,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2025-01-31,0.0
 285,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2024-12-31,0.0
 285,Depósitos en cuentas corrientes de empresas y otros entes públicos nacionales,2024-11-30,0.0
+286,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-10-31,0.0
 286,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-09-30,0.0
 286,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-08-31,0.0
 286,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2026-07-31,0.0
@@ -23280,6 +23346,7 @@ id,descripcion,fecha,valor
 286,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2025-01-31,0.0
 286,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2024-12-31,0.0
 286,Depósitos en cuentas corrientes de empresas y otros entes públicos provinciales,2024-11-30,0.0
+287,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-10-31,0.0
 287,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-09-30,0.0
 287,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-08-31,0.0
 287,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2026-07-31,0.0
@@ -23303,6 +23370,7 @@ id,descripcion,fecha,valor
 287,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2025-01-31,0.0
 287,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2024-12-31,0.0
 287,Depósitos en cuentas corrientes de empresas y otros entes públicos municipales,2024-11-30,0.0
+288,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-10-31,0.0
 288,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-09-30,0.0
 288,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-08-31,0.0
 288,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2026-07-31,0.0
@@ -23326,6 +23394,7 @@ id,descripcion,fecha,valor
 288,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2025-01-31,0.0
 288,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2024-12-31,0.0
 288,Depósitos en cuentas corrientes de empresas y otros entes públicos intergubernamentales,2024-11-30,0.0
+391,Depósitos en cuentas corrientes de la Ciudad Autónoma de Buenos Aires,2026-10-31,673636.0
 391,Depósitos en cuentas corrientes de la Ciudad Autónoma de Buenos Aires,2026-09-30,542996.0
 391,Depósitos en cuentas corrientes de la Ciudad Autónoma de Buenos Aires,2026-08-31,615570.0
 391,Depósitos en cuentas corrientes de la Ciudad Autónoma de Buenos Aires,2026-07-31,482667.0
@@ -23349,6 +23418,7 @@ id,descripcion,fecha,valor
 391,Depósitos en cuentas corrientes de la Ciudad Autónoma de Buenos Aires,2025-01-31,166166.0
 391,Depósitos en cuentas corrientes de la Ciudad Autónoma de Buenos Aires,2024-12-31,294762.0
 391,Depósitos en cuentas corrientes de la Ciudad Autónoma de Buenos Aires,2024-11-30,390766.0
+394,Depósitos en cuentas corrientes de la provincia de Buenos Aires,2026-10-31,2555775.0
 394,Depósitos en cuentas corrientes de la provincia de Buenos Aires,2026-09-30,2236962.0
 394,Depósitos en cuentas corrientes de la provincia de Buenos Aires,2026-08-31,1849583.0
 394,Depósitos en cuentas corrientes de la provincia de Buenos Aires,2026-07-31,2437497.0
@@ -23372,6 +23442,7 @@ id,descripcion,fecha,valor
 394,Depósitos en cuentas corrientes de la provincia de Buenos Aires,2025-01-31,1704169.0
 394,Depósitos en cuentas corrientes de la provincia de Buenos Aires,2024-12-31,1420393.0
 394,Depósitos en cuentas corrientes de la provincia de Buenos Aires,2024-11-30,1928011.0
+397,Depósitos en cuentas corrientes de la provincia de Catamarca,2026-10-31,102224.0
 397,Depósitos en cuentas corrientes de la provincia de Catamarca,2026-09-30,204478.0
 397,Depósitos en cuentas corrientes de la provincia de Catamarca,2026-08-31,108614.0
 397,Depósitos en cuentas corrientes de la provincia de Catamarca,2026-07-31,113849.0
@@ -23395,6 +23466,7 @@ id,descripcion,fecha,valor
 397,Depósitos en cuentas corrientes de la provincia de Catamarca,2025-01-31,69667.0
 397,Depósitos en cuentas corrientes de la provincia de Catamarca,2024-12-31,72032.0
 397,Depósitos en cuentas corrientes de la provincia de Catamarca,2024-11-30,69274.0
+400,Depósitos en cuentas corrientes de la provincia de Córdoba,2026-10-31,1606476.0
 400,Depósitos en cuentas corrientes de la provincia de Córdoba,2026-09-30,1643903.0
 400,Depósitos en cuentas corrientes de la provincia de Córdoba,2026-08-31,1642783.0
 400,Depósitos en cuentas corrientes de la provincia de Córdoba,2026-07-31,1804747.0
@@ -23418,6 +23490,7 @@ id,descripcion,fecha,valor
 400,Depósitos en cuentas corrientes de la provincia de Córdoba,2025-01-31,569490.0
 400,Depósitos en cuentas corrientes de la provincia de Córdoba,2024-12-31,536190.0
 400,Depósitos en cuentas corrientes de la provincia de Córdoba,2024-11-30,449436.0
+403,Depósitos en cuentas corrientes de la provincia de Corrientes,2026-10-31,82327.0
 403,Depósitos en cuentas corrientes de la provincia de Corrientes,2026-09-30,96995.0
 403,Depósitos en cuentas corrientes de la provincia de Corrientes,2026-08-31,99377.0
 403,Depósitos en cuentas corrientes de la provincia de Corrientes,2026-07-31,124767.0
@@ -23441,11 +23514,12 @@ id,descripcion,fecha,valor
 403,Depósitos en cuentas corrientes de la provincia de Corrientes,2025-01-31,82430.0
 403,Depósitos en cuentas corrientes de la provincia de Corrientes,2024-12-31,107522.0
 403,Depósitos en cuentas corrientes de la provincia de Corrientes,2024-11-30,140560.0
+406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-10-31,130353.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-09-30,214393.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-08-31,196990.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-07-31,122912.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-06-30,202896.0
-406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-05-31,134192.0
+406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-05-31,134190.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-04-30,113659.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-03-31,133811.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2026-02-28,144706.0
@@ -23464,6 +23538,7 @@ id,descripcion,fecha,valor
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2025-01-31,90132.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2024-12-31,134516.0
 406,Depósitos en cuentas corrientes de la provincia de Chaco,2024-11-30,110239.0
+409,Depósitos en cuentas corrientes de la provincia de Chubut,2026-10-31,305059.0
 409,Depósitos en cuentas corrientes de la provincia de Chubut,2026-09-30,215481.0
 409,Depósitos en cuentas corrientes de la provincia de Chubut,2026-08-31,232244.0
 409,Depósitos en cuentas corrientes de la provincia de Chubut,2026-07-31,140723.0
@@ -23487,6 +23562,7 @@ id,descripcion,fecha,valor
 409,Depósitos en cuentas corrientes de la provincia de Chubut,2025-01-31,166579.0
 409,Depósitos en cuentas corrientes de la provincia de Chubut,2024-12-31,108120.0
 409,Depósitos en cuentas corrientes de la provincia de Chubut,2024-11-30,107147.0
+412,Depósitos en cuentas corrientes de la provincia de Entre Ríos,2026-10-31,231313.0
 412,Depósitos en cuentas corrientes de la provincia de Entre Ríos,2026-09-30,227632.0
 412,Depósitos en cuentas corrientes de la provincia de Entre Ríos,2026-08-31,224396.0
 412,Depósitos en cuentas corrientes de la provincia de Entre Ríos,2026-07-31,208511.0
@@ -23510,6 +23586,7 @@ id,descripcion,fecha,valor
 412,Depósitos en cuentas corrientes de la provincia de Entre Ríos,2025-01-31,130044.0
 412,Depósitos en cuentas corrientes de la provincia de Entre Ríos,2024-12-31,117350.0
 412,Depósitos en cuentas corrientes de la provincia de Entre Ríos,2024-11-30,93047.0
+415,Depósitos en cuentas corrientes de la provincia de Formosa,2026-10-31,177375.0
 415,Depósitos en cuentas corrientes de la provincia de Formosa,2026-09-30,176487.0
 415,Depósitos en cuentas corrientes de la provincia de Formosa,2026-08-31,180152.0
 415,Depósitos en cuentas corrientes de la provincia de Formosa,2026-07-31,170051.0
@@ -23533,6 +23610,7 @@ id,descripcion,fecha,valor
 415,Depósitos en cuentas corrientes de la provincia de Formosa,2025-01-31,258072.0
 415,Depósitos en cuentas corrientes de la provincia de Formosa,2024-12-31,247099.0
 415,Depósitos en cuentas corrientes de la provincia de Formosa,2024-11-30,272779.0
+418,Depósitos en cuentas corrientes de la provincia de Jujuy,2026-10-31,96302.0
 418,Depósitos en cuentas corrientes de la provincia de Jujuy,2026-09-30,107002.0
 418,Depósitos en cuentas corrientes de la provincia de Jujuy,2026-08-31,77253.0
 418,Depósitos en cuentas corrientes de la provincia de Jujuy,2026-07-31,41888.0
@@ -23556,6 +23634,7 @@ id,descripcion,fecha,valor
 418,Depósitos en cuentas corrientes de la provincia de Jujuy,2025-01-31,13324.0
 418,Depósitos en cuentas corrientes de la provincia de Jujuy,2024-12-31,12250.0
 418,Depósitos en cuentas corrientes de la provincia de Jujuy,2024-11-30,12109.0
+421,Depósitos en cuentas corrientes de la provincia de La Pampa,2026-10-31,22967.0
 421,Depósitos en cuentas corrientes de la provincia de La Pampa,2026-09-30,32269.0
 421,Depósitos en cuentas corrientes de la provincia de La Pampa,2026-08-31,30892.0
 421,Depósitos en cuentas corrientes de la provincia de La Pampa,2026-07-31,25833.0
@@ -23579,6 +23658,7 @@ id,descripcion,fecha,valor
 421,Depósitos en cuentas corrientes de la provincia de La Pampa,2025-01-31,17014.0
 421,Depósitos en cuentas corrientes de la provincia de La Pampa,2024-12-31,18822.0
 421,Depósitos en cuentas corrientes de la provincia de La Pampa,2024-11-30,20714.0
+424,Depósitos en cuentas corrientes de la provincia de La Rioja,2026-10-31,185282.0
 424,Depósitos en cuentas corrientes de la provincia de La Rioja,2026-09-30,171122.0
 424,Depósitos en cuentas corrientes de la provincia de La Rioja,2026-08-31,161150.0
 424,Depósitos en cuentas corrientes de la provincia de La Rioja,2026-07-31,138606.0
@@ -23602,6 +23682,7 @@ id,descripcion,fecha,valor
 424,Depósitos en cuentas corrientes de la provincia de La Rioja,2025-01-31,70090.0
 424,Depósitos en cuentas corrientes de la provincia de La Rioja,2024-12-31,82364.0
 424,Depósitos en cuentas corrientes de la provincia de La Rioja,2024-11-30,84169.0
+427,Depósitos en cuentas corrientes de la provincia de Mendoza,2026-10-31,306347.0
 427,Depósitos en cuentas corrientes de la provincia de Mendoza,2026-09-30,299806.0
 427,Depósitos en cuentas corrientes de la provincia de Mendoza,2026-08-31,271957.0
 427,Depósitos en cuentas corrientes de la provincia de Mendoza,2026-07-31,230404.0
@@ -23625,6 +23706,7 @@ id,descripcion,fecha,valor
 427,Depósitos en cuentas corrientes de la provincia de Mendoza,2025-01-31,179996.0
 427,Depósitos en cuentas corrientes de la provincia de Mendoza,2024-12-31,161299.0
 427,Depósitos en cuentas corrientes de la provincia de Mendoza,2024-11-30,127450.0
+430,Depósitos en cuentas corrientes de la provincia de Misiones,2026-10-31,137887.0
 430,Depósitos en cuentas corrientes de la provincia de Misiones,2026-09-30,147323.0
 430,Depósitos en cuentas corrientes de la provincia de Misiones,2026-08-31,152224.0
 430,Depósitos en cuentas corrientes de la provincia de Misiones,2026-07-31,144004.0
@@ -23648,6 +23730,7 @@ id,descripcion,fecha,valor
 430,Depósitos en cuentas corrientes de la provincia de Misiones,2025-01-31,50248.0
 430,Depósitos en cuentas corrientes de la provincia de Misiones,2024-12-31,51753.0
 430,Depósitos en cuentas corrientes de la provincia de Misiones,2024-11-30,47709.0
+433,Depósitos en cuentas corrientes de la provincia de Neuquén,2026-10-31,404278.0
 433,Depósitos en cuentas corrientes de la provincia de Neuquén,2026-09-30,358441.0
 433,Depósitos en cuentas corrientes de la provincia de Neuquén,2026-08-31,437328.0
 433,Depósitos en cuentas corrientes de la provincia de Neuquén,2026-07-31,405539.0
@@ -23671,10 +23754,11 @@ id,descripcion,fecha,valor
 433,Depósitos en cuentas corrientes de la provincia de Neuquén,2025-01-31,167816.0
 433,Depósitos en cuentas corrientes de la provincia de Neuquén,2024-12-31,158357.0
 433,Depósitos en cuentas corrientes de la provincia de Neuquén,2024-11-30,177737.0
-436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-09-30,527393.0
-436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-08-31,385093.0
-436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-07-31,471359.0
-436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-06-30,324832.0
+436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-10-31,504547.0
+436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-09-30,528445.0
+436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-08-31,386077.0
+436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-07-31,471360.0
+436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-06-30,326278.0
 436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-05-31,245066.0
 436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-04-30,329343.0
 436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2026-03-31,213520.0
@@ -23694,6 +23778,7 @@ id,descripcion,fecha,valor
 436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2025-01-31,73343.0
 436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2024-12-31,72302.0
 436,Depósitos en cuentas corrientes de la provincia de Rio Negro,2024-11-30,70335.0
+439,Depósitos en cuentas corrientes de la provincia de Salta,2026-10-31,100392.0
 439,Depósitos en cuentas corrientes de la provincia de Salta,2026-09-30,105664.0
 439,Depósitos en cuentas corrientes de la provincia de Salta,2026-08-31,88034.0
 439,Depósitos en cuentas corrientes de la provincia de Salta,2026-07-31,85869.0
@@ -23717,6 +23802,7 @@ id,descripcion,fecha,valor
 439,Depósitos en cuentas corrientes de la provincia de Salta,2025-01-31,56102.0
 439,Depósitos en cuentas corrientes de la provincia de Salta,2024-12-31,60668.0
 439,Depósitos en cuentas corrientes de la provincia de Salta,2024-11-30,43276.0
+442,Depósitos en cuentas corrientes de la provincia de San Juan,2026-10-31,172247.0
 442,Depósitos en cuentas corrientes de la provincia de San Juan,2026-09-30,116264.0
 442,Depósitos en cuentas corrientes de la provincia de San Juan,2026-08-31,95925.0
 442,Depósitos en cuentas corrientes de la provincia de San Juan,2026-07-31,94982.0
@@ -23740,6 +23826,7 @@ id,descripcion,fecha,valor
 442,Depósitos en cuentas corrientes de la provincia de San Juan,2025-01-31,81198.0
 442,Depósitos en cuentas corrientes de la provincia de San Juan,2024-12-31,83956.0
 442,Depósitos en cuentas corrientes de la provincia de San Juan,2024-11-30,119062.0
+445,Depósitos en cuentas corrientes de la provincia de San Luis,2026-10-31,2630475.0
 445,Depósitos en cuentas corrientes de la provincia de San Luis,2026-09-30,2404158.0
 445,Depósitos en cuentas corrientes de la provincia de San Luis,2026-08-31,2080529.0
 445,Depósitos en cuentas corrientes de la provincia de San Luis,2026-07-31,1766911.0
@@ -23763,6 +23850,7 @@ id,descripcion,fecha,valor
 445,Depósitos en cuentas corrientes de la provincia de San Luis,2025-01-31,261389.0
 445,Depósitos en cuentas corrientes de la provincia de San Luis,2024-12-31,1781601.0
 445,Depósitos en cuentas corrientes de la provincia de San Luis,2024-11-30,1484322.0
+448,Depósitos en cuentas corrientes de la provincia de Santa Cruz,2026-10-31,133217.0
 448,Depósitos en cuentas corrientes de la provincia de Santa Cruz,2026-09-30,95830.0
 448,Depósitos en cuentas corrientes de la provincia de Santa Cruz,2026-08-31,91850.0
 448,Depósitos en cuentas corrientes de la provincia de Santa Cruz,2026-07-31,95788.0
@@ -23786,6 +23874,7 @@ id,descripcion,fecha,valor
 448,Depósitos en cuentas corrientes de la provincia de Santa Cruz,2025-01-31,91172.0
 448,Depósitos en cuentas corrientes de la provincia de Santa Cruz,2024-12-31,113410.0
 448,Depósitos en cuentas corrientes de la provincia de Santa Cruz,2024-11-30,61427.0
+451,Depósitos en cuentas corrientes de la provincia de Santa Fe,2026-10-31,1713217.0
 451,Depósitos en cuentas corrientes de la provincia de Santa Fe,2026-09-30,1712491.0
 451,Depósitos en cuentas corrientes de la provincia de Santa Fe,2026-08-31,1665939.0
 451,Depósitos en cuentas corrientes de la provincia de Santa Fe,2026-07-31,1602483.0
@@ -23809,6 +23898,7 @@ id,descripcion,fecha,valor
 451,Depósitos en cuentas corrientes de la provincia de Santa Fe,2025-01-31,365879.0
 451,Depósitos en cuentas corrientes de la provincia de Santa Fe,2024-12-31,464511.0
 451,Depósitos en cuentas corrientes de la provincia de Santa Fe,2024-11-30,416539.0
+454,Depósitos en cuentas corrientes de la provincia de Santiago del Estero,2026-10-31,102072.0
 454,Depósitos en cuentas corrientes de la provincia de Santiago del Estero,2026-09-30,120161.0
 454,Depósitos en cuentas corrientes de la provincia de Santiago del Estero,2026-08-31,106865.0
 454,Depósitos en cuentas corrientes de la provincia de Santiago del Estero,2026-07-31,82406.0
@@ -23832,6 +23922,7 @@ id,descripcion,fecha,valor
 454,Depósitos en cuentas corrientes de la provincia de Santiago del Estero,2025-01-31,110151.0
 454,Depósitos en cuentas corrientes de la provincia de Santiago del Estero,2024-12-31,86682.0
 454,Depósitos en cuentas corrientes de la provincia de Santiago del Estero,2024-11-30,107885.0
+457,Depósitos en cuentas corrientes de la provincia de Tierra del Fuego,2026-10-31,105261.0
 457,Depósitos en cuentas corrientes de la provincia de Tierra del Fuego,2026-09-30,107855.0
 457,Depósitos en cuentas corrientes de la provincia de Tierra del Fuego,2026-08-31,102679.0
 457,Depósitos en cuentas corrientes de la provincia de Tierra del Fuego,2026-07-31,109246.0
@@ -23855,6 +23946,7 @@ id,descripcion,fecha,valor
 457,Depósitos en cuentas corrientes de la provincia de Tierra del Fuego,2025-01-31,62171.0
 457,Depósitos en cuentas corrientes de la provincia de Tierra del Fuego,2024-12-31,37277.0
 457,Depósitos en cuentas corrientes de la provincia de Tierra del Fuego,2024-11-30,37000.0
+460,Depósitos en cuentas corrientes de la provincia de Tucumán,2026-10-31,197423.0
 460,Depósitos en cuentas corrientes de la provincia de Tucumán,2026-09-30,215369.0
 460,Depósitos en cuentas corrientes de la provincia de Tucumán,2026-08-31,186232.0
 460,Depósitos en cuentas corrientes de la provincia de Tucumán,2026-07-31,217198.0
@@ -23878,6 +23970,7 @@ id,descripcion,fecha,valor
 460,Depósitos en cuentas corrientes de la provincia de Tucumán,2025-01-31,101976.0
 460,Depósitos en cuentas corrientes de la provincia de Tucumán,2024-12-31,94999.0
 460,Depósitos en cuentas corrientes de la provincia de Tucumán,2024-11-30,100468.0
+561,Depósitos en cuentas corrientes de municipios de la PBA,2026-10-31,448009.0
 561,Depósitos en cuentas corrientes de municipios de la PBA,2026-09-30,489189.0
 561,Depósitos en cuentas corrientes de municipios de la PBA,2026-08-31,422948.0
 561,Depósitos en cuentas corrientes de municipios de la PBA,2026-07-31,418574.0
@@ -23901,6 +23994,7 @@ id,descripcion,fecha,valor
 561,Depósitos en cuentas corrientes de municipios de la PBA,2025-01-31,359359.0
 561,Depósitos en cuentas corrientes de municipios de la PBA,2024-12-31,950150.0
 561,Depósitos en cuentas corrientes de municipios de la PBA,2024-11-30,343855.0
+564,Depósitos en cuentas corrientes de municipios del GBA,2026-10-31,201561.0
 564,Depósitos en cuentas corrientes de municipios del GBA,2026-09-30,233289.0
 564,Depósitos en cuentas corrientes de municipios del GBA,2026-08-31,202000.0
 564,Depósitos en cuentas corrientes de municipios del GBA,2026-07-31,203450.0
@@ -23924,6 +24018,7 @@ id,descripcion,fecha,valor
 564,Depósitos en cuentas corrientes de municipios del GBA,2025-01-31,184222.0
 564,Depósitos en cuentas corrientes de municipios del GBA,2024-12-31,584008.0
 564,Depósitos en cuentas corrientes de municipios del GBA,2024-11-30,167855.0
+567,Depósitos en cuentas corrientes de municipios de la PBA no incluidos en GBA,2026-10-31,246448.0
 567,Depósitos en cuentas corrientes de municipios de la PBA no incluidos en GBA,2026-09-30,255900.0
 567,Depósitos en cuentas corrientes de municipios de la PBA no incluidos en GBA,2026-08-31,220947.0
 567,Depósitos en cuentas corrientes de municipios de la PBA no incluidos en GBA,2026-07-31,215124.0
@@ -23947,6 +24042,7 @@ id,descripcion,fecha,valor
 567,Depósitos en cuentas corrientes de municipios de la PBA no incluidos en GBA,2025-01-31,175136.0
 567,Depósitos en cuentas corrientes de municipios de la PBA no incluidos en GBA,2024-12-31,366141.0
 567,Depósitos en cuentas corrientes de municipios de la PBA no incluidos en GBA,2024-11-30,176000.0
+570,Depósitos en cuentas corrientes de municipios de la provincia de Catamarca,2026-10-31,13461.0
 570,Depósitos en cuentas corrientes de municipios de la provincia de Catamarca,2026-09-30,13388.0
 570,Depósitos en cuentas corrientes de municipios de la provincia de Catamarca,2026-08-31,14825.0
 570,Depósitos en cuentas corrientes de municipios de la provincia de Catamarca,2026-07-31,10325.0
@@ -23970,6 +24066,7 @@ id,descripcion,fecha,valor
 570,Depósitos en cuentas corrientes de municipios de la provincia de Catamarca,2025-01-31,13992.0
 570,Depósitos en cuentas corrientes de municipios de la provincia de Catamarca,2024-12-31,13163.0
 570,Depósitos en cuentas corrientes de municipios de la provincia de Catamarca,2024-11-30,15953.0
+573,Depósitos en cuentas corrientes de municipios de la provincia de Córdoba,2026-10-31,47973.0
 573,Depósitos en cuentas corrientes de municipios de la provincia de Córdoba,2026-09-30,50258.0
 573,Depósitos en cuentas corrientes de municipios de la provincia de Córdoba,2026-08-31,70758.0
 573,Depósitos en cuentas corrientes de municipios de la provincia de Córdoba,2026-07-31,47699.0
@@ -23993,6 +24090,7 @@ id,descripcion,fecha,valor
 573,Depósitos en cuentas corrientes de municipios de la provincia de Córdoba,2025-01-31,46269.0
 573,Depósitos en cuentas corrientes de municipios de la provincia de Córdoba,2024-12-31,84031.0
 573,Depósitos en cuentas corrientes de municipios de la provincia de Córdoba,2024-11-30,47327.0
+576,Depósitos en cuentas corrientes de municipios de la provincia de Corrientes,2026-10-31,23237.0
 576,Depósitos en cuentas corrientes de municipios de la provincia de Corrientes,2026-09-30,23772.0
 576,Depósitos en cuentas corrientes de municipios de la provincia de Corrientes,2026-08-31,22975.0
 576,Depósitos en cuentas corrientes de municipios de la provincia de Corrientes,2026-07-31,22735.0
@@ -24016,6 +24114,7 @@ id,descripcion,fecha,valor
 576,Depósitos en cuentas corrientes de municipios de la provincia de Corrientes,2025-01-31,20914.0
 576,Depósitos en cuentas corrientes de municipios de la provincia de Corrientes,2024-12-31,15830.0
 576,Depósitos en cuentas corrientes de municipios de la provincia de Corrientes,2024-11-30,18985.0
+579,Depósitos en cuentas corrientes de municipios de la provincia de Chaco,2026-10-31,12904.0
 579,Depósitos en cuentas corrientes de municipios de la provincia de Chaco,2026-09-30,13256.0
 579,Depósitos en cuentas corrientes de municipios de la provincia de Chaco,2026-08-31,16716.0
 579,Depósitos en cuentas corrientes de municipios de la provincia de Chaco,2026-07-31,14769.0
@@ -24039,6 +24138,7 @@ id,descripcion,fecha,valor
 579,Depósitos en cuentas corrientes de municipios de la provincia de Chaco,2025-01-31,11235.0
 579,Depósitos en cuentas corrientes de municipios de la provincia de Chaco,2024-12-31,17055.0
 579,Depósitos en cuentas corrientes de municipios de la provincia de Chaco,2024-11-30,12509.0
+582,Depósitos en cuentas corrientes de municipios de la provincia de Chubut,2026-10-31,31821.0
 582,Depósitos en cuentas corrientes de municipios de la provincia de Chubut,2026-09-30,27927.0
 582,Depósitos en cuentas corrientes de municipios de la provincia de Chubut,2026-08-31,29165.0
 582,Depósitos en cuentas corrientes de municipios de la provincia de Chubut,2026-07-31,29866.0
@@ -24062,6 +24162,7 @@ id,descripcion,fecha,valor
 582,Depósitos en cuentas corrientes de municipios de la provincia de Chubut,2025-01-31,30206.0
 582,Depósitos en cuentas corrientes de municipios de la provincia de Chubut,2024-12-31,19570.0
 582,Depósitos en cuentas corrientes de municipios de la provincia de Chubut,2024-11-30,15980.0
+585,Depósitos en cuentas corrientes de municipios de la provincia de Entre Ríos,2026-10-31,47763.0
 585,Depósitos en cuentas corrientes de municipios de la provincia de Entre Ríos,2026-09-30,44988.0
 585,Depósitos en cuentas corrientes de municipios de la provincia de Entre Ríos,2026-08-31,49958.0
 585,Depósitos en cuentas corrientes de municipios de la provincia de Entre Ríos,2026-07-31,41036.0
@@ -24085,6 +24186,7 @@ id,descripcion,fecha,valor
 585,Depósitos en cuentas corrientes de municipios de la provincia de Entre Ríos,2025-01-31,33067.0
 585,Depósitos en cuentas corrientes de municipios de la provincia de Entre Ríos,2024-12-31,29576.0
 585,Depósitos en cuentas corrientes de municipios de la provincia de Entre Ríos,2024-11-30,31519.0
+588,Depósitos en cuentas corrientes de municipios de la provincia de Formosa,2026-10-31,2131.0
 588,Depósitos en cuentas corrientes de municipios de la provincia de Formosa,2026-09-30,2723.0
 588,Depósitos en cuentas corrientes de municipios de la provincia de Formosa,2026-08-31,3198.0
 588,Depósitos en cuentas corrientes de municipios de la provincia de Formosa,2026-07-31,1953.0
@@ -24108,6 +24210,7 @@ id,descripcion,fecha,valor
 588,Depósitos en cuentas corrientes de municipios de la provincia de Formosa,2025-01-31,2055.0
 588,Depósitos en cuentas corrientes de municipios de la provincia de Formosa,2024-12-31,3778.0
 588,Depósitos en cuentas corrientes de municipios de la provincia de Formosa,2024-11-30,2580.0
+591,Depósitos en cuentas corrientes de municipios de la provincia de Jujuy,2026-10-31,5144.0
 591,Depósitos en cuentas corrientes de municipios de la provincia de Jujuy,2026-09-30,8380.0
 591,Depósitos en cuentas corrientes de municipios de la provincia de Jujuy,2026-08-31,7793.0
 591,Depósitos en cuentas corrientes de municipios de la provincia de Jujuy,2026-07-31,9964.0
@@ -24131,6 +24234,7 @@ id,descripcion,fecha,valor
 591,Depósitos en cuentas corrientes de municipios de la provincia de Jujuy,2025-01-31,4685.0
 591,Depósitos en cuentas corrientes de municipios de la provincia de Jujuy,2024-12-31,6672.0
 591,Depósitos en cuentas corrientes de municipios de la provincia de Jujuy,2024-11-30,2249.0
+594,Depósitos en cuentas corrientes de municipios de la provincia de la Pampa,2026-10-31,17339.0
 594,Depósitos en cuentas corrientes de municipios de la provincia de la Pampa,2026-09-30,18188.0
 594,Depósitos en cuentas corrientes de municipios de la provincia de la Pampa,2026-08-31,14922.0
 594,Depósitos en cuentas corrientes de municipios de la provincia de la Pampa,2026-07-31,13816.0
@@ -24154,6 +24258,7 @@ id,descripcion,fecha,valor
 594,Depósitos en cuentas corrientes de municipios de la provincia de la Pampa,2025-01-31,12903.0
 594,Depósitos en cuentas corrientes de municipios de la provincia de la Pampa,2024-12-31,9873.0
 594,Depósitos en cuentas corrientes de municipios de la provincia de la Pampa,2024-11-30,12396.0
+597,Depósitos en cuentas corrientes de municipios de la provincia de la Rioja,2026-10-31,653.0
 597,Depósitos en cuentas corrientes de municipios de la provincia de la Rioja,2026-09-30,805.0
 597,Depósitos en cuentas corrientes de municipios de la provincia de la Rioja,2026-08-31,769.0
 597,Depósitos en cuentas corrientes de municipios de la provincia de la Rioja,2026-07-31,708.0
@@ -24177,6 +24282,7 @@ id,descripcion,fecha,valor
 597,Depósitos en cuentas corrientes de municipios de la provincia de la Rioja,2025-01-31,562.0
 597,Depósitos en cuentas corrientes de municipios de la provincia de la Rioja,2024-12-31,356.0
 597,Depósitos en cuentas corrientes de municipios de la provincia de la Rioja,2024-11-30,324.0
+600,Depósitos en cuentas corrientes de municipios de la provincia de Mendoza,2026-10-31,13464.0
 600,Depósitos en cuentas corrientes de municipios de la provincia de Mendoza,2026-09-30,14983.0
 600,Depósitos en cuentas corrientes de municipios de la provincia de Mendoza,2026-08-31,17455.0
 600,Depósitos en cuentas corrientes de municipios de la provincia de Mendoza,2026-07-31,11620.0
@@ -24200,6 +24306,7 @@ id,descripcion,fecha,valor
 600,Depósitos en cuentas corrientes de municipios de la provincia de Mendoza,2025-01-31,23917.0
 600,Depósitos en cuentas corrientes de municipios de la provincia de Mendoza,2024-12-31,41181.0
 600,Depósitos en cuentas corrientes de municipios de la provincia de Mendoza,2024-11-30,25108.0
+603,Depósitos en cuentas corrientes de municipios de la provincia de Misiones,2026-10-31,14839.0
 603,Depósitos en cuentas corrientes de municipios de la provincia de Misiones,2026-09-30,16761.0
 603,Depósitos en cuentas corrientes de municipios de la provincia de Misiones,2026-08-31,14971.0
 603,Depósitos en cuentas corrientes de municipios de la provincia de Misiones,2026-07-31,15329.0
@@ -24223,6 +24330,7 @@ id,descripcion,fecha,valor
 603,Depósitos en cuentas corrientes de municipios de la provincia de Misiones,2025-01-31,14880.0
 603,Depósitos en cuentas corrientes de municipios de la provincia de Misiones,2024-12-31,19853.0
 603,Depósitos en cuentas corrientes de municipios de la provincia de Misiones,2024-11-30,15420.0
+606,Depósitos en cuentas corrientes de municipios de la provincia de Neuquén,2026-10-31,48888.0
 606,Depósitos en cuentas corrientes de municipios de la provincia de Neuquén,2026-09-30,39015.0
 606,Depósitos en cuentas corrientes de municipios de la provincia de Neuquén,2026-08-31,49777.0
 606,Depósitos en cuentas corrientes de municipios de la provincia de Neuquén,2026-07-31,40773.0
@@ -24246,6 +24354,7 @@ id,descripcion,fecha,valor
 606,Depósitos en cuentas corrientes de municipios de la provincia de Neuquén,2025-01-31,21414.0
 606,Depósitos en cuentas corrientes de municipios de la provincia de Neuquén,2024-12-31,23863.0
 606,Depósitos en cuentas corrientes de municipios de la provincia de Neuquén,2024-11-30,19662.0
+609,Depósitos en cuentas corrientes de municipios de la provincia de Rio Negro,2026-10-31,25647.0
 609,Depósitos en cuentas corrientes de municipios de la provincia de Rio Negro,2026-09-30,25642.0
 609,Depósitos en cuentas corrientes de municipios de la provincia de Rio Negro,2026-08-31,25520.0
 609,Depósitos en cuentas corrientes de municipios de la provincia de Rio Negro,2026-07-31,23284.0
@@ -24269,6 +24378,7 @@ id,descripcion,fecha,valor
 609,Depósitos en cuentas corrientes de municipios de la provincia de Rio Negro,2025-01-31,19048.0
 609,Depósitos en cuentas corrientes de municipios de la provincia de Rio Negro,2024-12-31,18993.0
 609,Depósitos en cuentas corrientes de municipios de la provincia de Rio Negro,2024-11-30,9553.0
+612,Depósitos en cuentas corrientes de municipios de la provincia de Salta,2026-10-31,9192.0
 612,Depósitos en cuentas corrientes de municipios de la provincia de Salta,2026-09-30,10075.0
 612,Depósitos en cuentas corrientes de municipios de la provincia de Salta,2026-08-31,9666.0
 612,Depósitos en cuentas corrientes de municipios de la provincia de Salta,2026-07-31,9654.0
@@ -24292,6 +24402,7 @@ id,descripcion,fecha,valor
 612,Depósitos en cuentas corrientes de municipios de la provincia de Salta,2025-01-31,11390.0
 612,Depósitos en cuentas corrientes de municipios de la provincia de Salta,2024-12-31,9572.0
 612,Depósitos en cuentas corrientes de municipios de la provincia de Salta,2024-11-30,9354.0
+615,Depósitos en cuentas corrientes de municipios de la provincia de San Juan,2026-10-31,20318.0
 615,Depósitos en cuentas corrientes de municipios de la provincia de San Juan,2026-09-30,23558.0
 615,Depósitos en cuentas corrientes de municipios de la provincia de San Juan,2026-08-31,24568.0
 615,Depósitos en cuentas corrientes de municipios de la provincia de San Juan,2026-07-31,16580.0
@@ -24315,6 +24426,7 @@ id,descripcion,fecha,valor
 615,Depósitos en cuentas corrientes de municipios de la provincia de San Juan,2025-01-31,10681.0
 615,Depósitos en cuentas corrientes de municipios de la provincia de San Juan,2024-12-31,12291.0
 615,Depósitos en cuentas corrientes de municipios de la provincia de San Juan,2024-11-30,18639.0
+618,Depósitos en cuentas corrientes de municipios de la provincia de San Luis,2026-10-31,5754.0
 618,Depósitos en cuentas corrientes de municipios de la provincia de San Luis,2026-09-30,8010.0
 618,Depósitos en cuentas corrientes de municipios de la provincia de San Luis,2026-08-31,8635.0
 618,Depósitos en cuentas corrientes de municipios de la provincia de San Luis,2026-07-31,6894.0
@@ -24338,6 +24450,7 @@ id,descripcion,fecha,valor
 618,Depósitos en cuentas corrientes de municipios de la provincia de San Luis,2025-01-31,5719.0
 618,Depósitos en cuentas corrientes de municipios de la provincia de San Luis,2024-12-31,3959.0
 618,Depósitos en cuentas corrientes de municipios de la provincia de San Luis,2024-11-30,4215.0
+621,Depósitos en cuentas corrientes de municipios de la provincia de Santa Cruz,2026-10-31,23343.0
 621,Depósitos en cuentas corrientes de municipios de la provincia de Santa Cruz,2026-09-30,19563.0
 621,Depósitos en cuentas corrientes de municipios de la provincia de Santa Cruz,2026-08-31,19392.0
 621,Depósitos en cuentas corrientes de municipios de la provincia de Santa Cruz,2026-07-31,20812.0
@@ -24361,6 +24474,7 @@ id,descripcion,fecha,valor
 621,Depósitos en cuentas corrientes de municipios de la provincia de Santa Cruz,2025-01-31,21431.0
 621,Depósitos en cuentas corrientes de municipios de la provincia de Santa Cruz,2024-12-31,18850.0
 621,Depósitos en cuentas corrientes de municipios de la provincia de Santa Cruz,2024-11-30,19738.0
+624,Depósitos en cuentas corrientes de municipios de la provincia de Santa Fe,2026-10-31,111822.0
 624,Depósitos en cuentas corrientes de municipios de la provincia de Santa Fe,2026-09-30,109187.0
 624,Depósitos en cuentas corrientes de municipios de la provincia de Santa Fe,2026-08-31,90897.0
 624,Depósitos en cuentas corrientes de municipios de la provincia de Santa Fe,2026-07-31,101352.0
@@ -24384,6 +24498,7 @@ id,descripcion,fecha,valor
 624,Depósitos en cuentas corrientes de municipios de la provincia de Santa Fe,2025-01-31,76230.0
 624,Depósitos en cuentas corrientes de municipios de la provincia de Santa Fe,2024-12-31,75256.0
 624,Depósitos en cuentas corrientes de municipios de la provincia de Santa Fe,2024-11-30,62116.0
+627,Depósitos en cuentas corrientes de municipios de la provincia de Santiago del Estero,2026-10-31,17812.0
 627,Depósitos en cuentas corrientes de municipios de la provincia de Santiago del Estero,2026-09-30,18121.0
 627,Depósitos en cuentas corrientes de municipios de la provincia de Santiago del Estero,2026-08-31,20365.0
 627,Depósitos en cuentas corrientes de municipios de la provincia de Santiago del Estero,2026-07-31,18021.0
@@ -24407,6 +24522,7 @@ id,descripcion,fecha,valor
 627,Depósitos en cuentas corrientes de municipios de la provincia de Santiago del Estero,2025-01-31,7288.0
 627,Depósitos en cuentas corrientes de municipios de la provincia de Santiago del Estero,2024-12-31,9318.0
 627,Depósitos en cuentas corrientes de municipios de la provincia de Santiago del Estero,2024-11-30,7744.0
+630,Depósitos en cuentas corrientes de municipios de la provincia de Tierra del Fuego,2026-10-31,4383.0
 630,Depósitos en cuentas corrientes de municipios de la provincia de Tierra del Fuego,2026-09-30,4079.0
 630,Depósitos en cuentas corrientes de municipios de la provincia de Tierra del Fuego,2026-08-31,7317.0
 630,Depósitos en cuentas corrientes de municipios de la provincia de Tierra del Fuego,2026-07-31,8343.0
@@ -24430,6 +24546,7 @@ id,descripcion,fecha,valor
 630,Depósitos en cuentas corrientes de municipios de la provincia de Tierra del Fuego,2025-01-31,9540.0
 630,Depósitos en cuentas corrientes de municipios de la provincia de Tierra del Fuego,2024-12-31,17108.0
 630,Depósitos en cuentas corrientes de municipios de la provincia de Tierra del Fuego,2024-11-30,4672.0
+633,Depósitos en cuentas corrientes de municipios de la provincia de Tucumán,2026-10-31,28217.0
 633,Depósitos en cuentas corrientes de municipios de la provincia de Tucumán,2026-09-30,27934.0
 633,Depósitos en cuentas corrientes de municipios de la provincia de Tucumán,2026-08-31,28907.0
 633,Depósitos en cuentas corrientes de municipios de la provincia de Tucumán,2026-07-31,20470.0
@@ -24453,6 +24570,7 @@ id,descripcion,fecha,valor
 633,Depósitos en cuentas corrientes de municipios de la provincia de Tucumán,2025-01-31,27217.0
 633,Depósitos en cuentas corrientes de municipios de la provincia de Tucumán,2024-12-31,29287.0
 633,Depósitos en cuentas corrientes de municipios de la provincia de Tucumán,2024-11-30,24773.0
+1014,Total de depósitos en cuentas corrientes del sector privado,2026-10-31,22224399.0
 1014,Total de depósitos en cuentas corrientes del sector privado,2026-09-30,23010291.0
 1014,Total de depósitos en cuentas corrientes del sector privado,2026-08-31,22913933.0
 1014,Total de depósitos en cuentas corrientes del sector privado,2026-07-31,22474715.0
@@ -24476,7 +24594,8 @@ id,descripcion,fecha,valor
 1014,Total de depósitos en cuentas corrientes del sector privado,2025-01-31,16419521.0
 1014,Total de depósitos en cuentas corrientes del sector privado,2024-12-31,17040866.0
 1014,Total de depósitos en cuentas corrientes del sector privado,2024-11-30,15333761.0
-1015,Depósitos en cuentas corrientes de personas humanas,2026-09-30,1889832.0
+1015,Depósitos en cuentas corrientes de personas humanas,2026-10-31,1941123.0
+1015,Depósitos en cuentas corrientes de personas humanas,2026-09-30,1904599.0
 1015,Depósitos en cuentas corrientes de personas humanas,2026-08-31,1891430.0
 1015,Depósitos en cuentas corrientes de personas humanas,2026-07-31,1886615.0
 1015,Depósitos en cuentas corrientes de personas humanas,2026-06-30,1925398.0
@@ -24499,7 +24618,8 @@ id,descripcion,fecha,valor
 1015,Depósitos en cuentas corrientes de personas humanas,2025-01-31,1449776.0
 1015,Depósitos en cuentas corrientes de personas humanas,2024-12-31,1331783.0
 1015,Depósitos en cuentas corrientes de personas humanas,2024-11-30,1313060.0
-1016,Depósitos en cuentas corrientes de personas jurídicas,2026-09-30,21120459.0
+1016,Depósitos en cuentas corrientes de personas jurídicas,2026-10-31,20283275.0
+1016,Depósitos en cuentas corrientes de personas jurídicas,2026-09-30,21105692.0
 1016,Depósitos en cuentas corrientes de personas jurídicas,2026-08-31,21022503.0
 1016,Depósitos en cuentas corrientes de personas jurídicas,2026-07-31,20588099.0
 1016,Depósitos en cuentas corrientes de personas jurídicas,2026-06-30,21091833.0
@@ -24522,7 +24642,8 @@ id,descripcion,fecha,valor
 1016,Depósitos en cuentas corrientes de personas jurídicas,2025-01-31,14969744.0
 1016,Depósitos en cuentas corrientes de personas jurídicas,2024-12-31,15709082.0
 1016,Depósitos en cuentas corrientes de personas jurídicas,2024-11-30,14020701.0
-1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2026-09-30,4501977.0
+1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2026-10-31,4112754.0
+1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2026-09-30,4416377.0
 1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2026-08-31,4208661.0
 1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2026-07-31,4595264.0
 1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2026-06-30,4240406.0
@@ -24545,6 +24666,7 @@ id,descripcion,fecha,valor
 1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2025-01-31,3414884.0
 1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2024-12-31,2710271.0
 1017,Depósitos en cuentas corrientes de las prestadoras de servicios financieros,2024-11-30,3022932.0
+1018,Depósitos en cuentas corrientes de las compañías de seguros,2026-10-31,177157.0
 1018,Depósitos en cuentas corrientes de las compañías de seguros,2026-09-30,197555.0
 1018,Depósitos en cuentas corrientes de las compañías de seguros,2026-08-31,171754.0
 1018,Depósitos en cuentas corrientes de las compañías de seguros,2026-07-31,175289.0
@@ -24568,7 +24690,8 @@ id,descripcion,fecha,valor
 1018,Depósitos en cuentas corrientes de las compañías de seguros,2025-01-31,103156.0
 1018,Depósitos en cuentas corrientes de las compañías de seguros,2024-12-31,120953.0
 1018,Depósitos en cuentas corrientes de las compañías de seguros,2024-11-30,129628.0
-1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2026-09-30,4207276.0
+1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2026-10-31,3840463.0
+1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2026-09-30,4124169.0
 1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2026-08-31,3745414.0
 1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2026-07-31,4162220.0
 1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2026-06-30,3801494.0
@@ -24591,6 +24714,7 @@ id,descripcion,fecha,valor
 1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2025-01-31,3253441.0
 1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2024-12-31,2550427.0
 1019,Depósitos en cuentas corrientes de los fondos comunes de inversión,2024-11-30,2859676.0
+1020,Depósitos en cuentas corrientes de las administradoras de fondos de jubilaciones y pensiones,2026-10-31,0.0
 1020,Depósitos en cuentas corrientes de las administradoras de fondos de jubilaciones y pensiones,2026-09-30,0.0
 1020,Depósitos en cuentas corrientes de las administradoras de fondos de jubilaciones y pensiones,2026-08-31,0.0
 1020,Depósitos en cuentas corrientes de las administradoras de fondos de jubilaciones y pensiones,2026-07-31,0.0
@@ -24614,7 +24738,8 @@ id,descripcion,fecha,valor
 1020,Depósitos en cuentas corrientes de las administradoras de fondos de jubilaciones y pensiones,2025-01-31,0.0
 1020,Depósitos en cuentas corrientes de las administradoras de fondos de jubilaciones y pensiones,2024-12-31,0.0
 1020,Depósitos en cuentas corrientes de las administradoras de fondos de jubilaciones y pensiones,2024-11-30,0.0
-1021,Depósitos en cuentas corrientes de las sociedades autorizadas para actuar como fiduciario financiero,2026-09-30,97146.0
+1021,Depósitos en cuentas corrientes de las sociedades autorizadas para actuar como fiduciario financiero,2026-10-31,95134.0
+1021,Depósitos en cuentas corrientes de las sociedades autorizadas para actuar como fiduciario financiero,2026-09-30,94653.0
 1021,Depósitos en cuentas corrientes de las sociedades autorizadas para actuar como fiduciario financiero,2026-08-31,291493.0
 1021,Depósitos en cuentas corrientes de las sociedades autorizadas para actuar como fiduciario financiero,2026-07-31,257755.0
 1021,Depósitos en cuentas corrientes de las sociedades autorizadas para actuar como fiduciario financiero,2026-06-30,192493.0
