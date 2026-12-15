@@ -1,0 +1,76 @@
+name: Tesoro - modelo de vencimientos (vida propia) para ppi--datos
+
+# Pedido de Domingo del 15/12/2026: que el modelo de vencimientos y rollover del Tesoro corra solo.
+# Cadena (scripts de ppi--datos, salvo el de prensa que vive acá): fichas_titulos.py -> rollover_oficial_prensa.py ->
+# tesoro_vencimientos.py -> seguimiento_instrumentos.py -> bcra_estado_semanal.py. Guarda en ppi--datos/fuentes/finanzas
+# con [skip ci]. Corre acá (repositorio público, sin consumo de minutos). Lunes a viernes 22:20 de Buenos Aires,
+# después de finanzas.yml (21:50). Si un paso falla, la cadena sigue y lo avisa en el registro.
+on:
+  schedule:
+    - cron: "20 1 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      probar:
+        description: "Probar la lectura de prensa con una licitación ya cargada (AAAA-MM-DD); no escribe"
+        default: ""
+
+concurrency:
+  group: tesoro
+  cancel-in-progress: false
+
+jobs:
+  tesoro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/Argentina/Buenos_Aires
+      DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
+      PROBAR: ${{ github.event.inputs.probar || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            rollover_oficial_prensa.py
+            estudios/monetarias/series.csv
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas xlrd
+      - name: Cadena del modelo de vencimientos
+        run: |
+          export SERIES_BCRA="$GITHUB_WORKSPACE/estudios/monetarias/series.csv"
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
+          cd datos
+          git sparse-checkout set --no-cone /fichas_titulos.py /tesoro_vencimientos.py /seguimiento_instrumentos.py /bcra_estado_semanal.py /fuentes/
+          git config user.name "bot-tesoro"; git config user.email "bot@users.noreply.github.com"
+          paso() { echo "::group::$1"; if timeout 600 "${@:2}"; then echo "::endgroup::"; else echo "::endgroup::"; echo "::warning::falló $1 (la cadena sigue)"; fi; }
+          if [ -n "$PROBAR" ]; then paso "prensa (prueba $PROBAR)" python ../rollover_oficial_prensa.py . --probar "$PROBAR"; fi
+          paso fichas_titulos python fichas_titulos.py
+          paso rollover_oficial_prensa python ../rollover_oficial_prensa.py .
+          paso tesoro_vencimientos python tesoro_vencimientos.py
+          paso seguimiento_instrumentos python seguimiento_instrumentos.py
+          paso bcra_estado_semanal python bcra_estado_semanal.py
+          python - <<'EOF'
+          import pandas as pd
+          r = pd.read_csv("fuentes/finanzas/rollover.csv")
+          for x in r[r.control_oficial.astype(str).str.startswith("no cierra")].itertuples():
+              print(f"::warning::licitación {x.licitacion} no cierra con el oficial: {x.control_oficial}")
+          if "tipo_diferencia" in r:
+              for x in r[r.tipo_diferencia.astype(str) == "sin clasificar"].itertuples():
+                  print(f"::warning::licitación {x.licitacion}: diferencia contra el factor Tesoro sin clasificar ({x.control_factor_bcra})")
+          try:
+              c = pd.read_csv("fuentes/finanzas/control_semanal_tesoro.csv"); c["semana_cierre"] = pd.to_datetime(c.semana_cierre)
+              liq = pd.to_datetime(r.liquidacion).sort_values().tolist(); sem = c.semana_cierre.tolist()
+              for i in range(1, len(c)):
+                  a, b = sem[i - 1], sem[i]
+                  if any(a < l <= b for l in liq) and abs(c.diferencia_billones.iloc[i]) > 0.3 and b.year >= 2026:
+                      print(f"::warning::semana al {b.date()} (con liquidación): cuenta del Tesoro en el BCRA difiere {c.diferencia_billones.iloc[i]:+.2f} billones del factor")
+          except Exception as e:
+              print("control semanal:", type(e).__name__)
+          EOF
+          git add fuentes/finanzas
+          git diff --cached --quiet && { echo "Nada nuevo"; exit 0; }
+          git commit -q -m "Tesoro: modelo de vencimientos $(date '+%F %H:%M') [skip ci]"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q; sleep 5; done; exit 1
+# FIN tesoro.yml
