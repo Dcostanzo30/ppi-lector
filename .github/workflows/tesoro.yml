@@ -64,7 +64,8 @@ jobs:
               liq = pd.to_datetime(r.liquidacion).sort_values().tolist(); sem = c.semana_cierre.tolist()
               for i in range(1, len(c)):
                   a, b = sem[i - 1], sem[i]
-                  if any(a < l <= b for l in liq) and abs(c.diferencia_billones.iloc[i]) > 0.3 and b.year >= 2026:
+                  # solo las semanas nuevas (21 días): la cuenta incluye los depósitos en dólares, así que la historia tiene ruido conocido
+                  if any(a < l <= b for l in liq) and abs(c.diferencia_billones.iloc[i]) > 0.3 and b >= pd.Timestamp.today() - pd.Timedelta(days=21):
                       print(f"::warning::semana al {b.date()} (con liquidación): cuenta del Tesoro en el BCRA difiere {c.diferencia_billones.iloc[i]:+.2f} billones del factor")
           except Exception as e:
               print("control semanal:", type(e).__name__)

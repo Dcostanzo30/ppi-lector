@@ -59,8 +59,9 @@ def coincide(valores, tol):
     it = list(valores.items())
     for i, (f1, v1) in enumerate(it):
         for f2, v2 in it[i + 1:]:
-            if f1 != f2 and abs(v1 - v2) <= tol:
-                return v1, f"{f1} + {f2}"
+            if f1 != f2 and abs(v1 - v2) <= tol:   # de los dos, el más preciso (91,28 antes que 91,3)
+                v = max((v1, v2), key=lambda x: len(f"{x:.4f}".rstrip("0")))
+                return v, f"{f1} + {f2}"
     return None, ""
 
 
