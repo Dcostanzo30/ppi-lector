@@ -1,6 +1,6 @@
 # Semáforo de riesgo político
 
-Al 14/12/2026: **sin alerta** — 2 de 4 condiciones encendidas (riesgo país 940, brecha CCL–MEP 6,30%).
+Al 14/12/2026: **sin alerta** — 2 de 4 condiciones encendidas (riesgo país 971, brecha CCL–MEP 5,78%).
 
 | Condición | Hoy |
 |---|---|
