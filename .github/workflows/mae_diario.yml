@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "mae.py"
+      - "forex_historico.py"
       - ".github/workflows/mae_diario.yml"
   schedule:
     - cron: "10 21 * * 1-5"
@@ -32,6 +33,8 @@ jobs:
       - run: pip install requests
       - name: Leer A3
         run: python mae.py
+      - name: Forex a la serie histórica (no se pisa; pedido de Domingo 15/12/2026)
+        run: python forex_historico.py || echo "::warning::forex_historico falló"
       - name: Guardar
         run: |
           git config user.name "bot-mercado"
