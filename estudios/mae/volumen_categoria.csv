@@ -1,13 +1,13 @@
 nombre,descripcion,volumen,share,grupo,moneda,orden,consulta
-Renta Fija TRD,Renta Fija Trading,0,0,Contado,ARS,1,2026-12-12
-Renta Fija PPT,Renta Fija PPT,0,0,Contado,ARS,2,2026-12-12
-FOREX,FOREX,0,0,Monedas,ARS,1,2026-12-12
-Futuro de Dólar,Total acumulado en dólares,0,0,Monedas,ARS,2,2026-12-12
-Cauciones,Cauciones,0,0,Tasas,ARS,1,2026-12-12
-REPO,REPO,0,0,Tasas,ARS,2,2026-12-12
-Renta Fija TRD,Renta Fija Trading,0,0,Contado,USD,1,2026-12-12
-Renta Fija PPT,Renta Fija PPT,0,0,Contado,USD,2,2026-12-12
-FOREX,FOREX,0,0,Monedas,USD,1,2026-12-12
-Futuro de Dólar,Total acumulado en dólares,0,0,Monedas,USD,2,2026-12-12
-Cauciones,Cauciones,0,0,Tasas,USD,1,2026-12-12
-REPO,REPO,0,0,Tasas,USD,2,2026-12-12
+Renta Fija TRD,Renta Fija Trading,3751335079243,99.89,Contado,ARS,1,2026-12-14
+Renta Fija PPT,Renta Fija PPT,4002999832,0.11,Contado,ARS,2,2026-12-14
+FOREX,FOREX,581562975300,25.21,Monedas,ARS,1,2026-12-14
+Futuro de Dólar,Total acumulado en dólares,1725426320048,74.79,Monedas,ARS,2,2026-12-14
+Cauciones,Cauciones,2697845919214,32.36,Tasas,ARS,1,2026-12-14
+REPO,REPO,5638313638876,67.64,Tasas,ARS,2,2026-12-14
+Renta Fija TRD,Renta Fija Trading,2302648447.092891,99.89,Contado,USD,1,2026-12-14
+Renta Fija PPT,Renta Fija PPT,2457125.570538996,0.11,Contado,USD,2,2026-12-14
+FOREX,FOREX,356975597.66681707,25.21,Monedas,USD,1,2026-12-14
+Futuro de Dólar,Total acumulado en dólares,1059103000.0000614,74.79,Monedas,USD,2,2026-12-14
+Cauciones,Cauciones,1655994621.954059,32.36,Tasas,USD,1,2026-12-14
+REPO,REPO,3460915612.849067,67.64,Tasas,USD,2,2026-12-14
