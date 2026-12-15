@@ -1,0 +1,43 @@
+name: Títulos en pesos en el secundario para ppi--datos
+
+# pesos_secundario.py: precio y volumen rueda por rueda de LECAP, BONCAP, CER, TAMAR y duales (historia BYMA desde 2023
+# en Hugging Face, la primera vez; después las capturas de mercado_total/). Escribe ppi--datos/fuentes/pesos_secundario.csv.
+# Para probar si el corte de cada licitación es el dato de política monetaria del día. Acordado con Domingo el
+# 15/12/2026. Solo a mano (sin horario) mientras dure el análisis.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pesos-secundario
+  cancel-in-progress: false
+
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Argentina/Buenos_Aires
+      DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pesos_secundario.py
+            mercado_total
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas huggingface_hub
+      - name: Calcular y guardar en ppi--datos
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
+          cd datos && git sparse-checkout set fuentes --no-cone 2>/dev/null || git sparse-checkout set fuentes; cd ..
+          python pesos_secundario.py datos/fuentes | tee -a "$GITHUB_STEP_SUMMARY"
+          cd datos
+          git config user.name "bot-pesos"; git config user.email "bot@users.noreply.github.com"
+          git add fuentes/pesos_secundario.csv
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -q -m "Pesos secundario $(date '+%F %H:%M') [skip ci]"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull --rebase -q; sleep 5; done; exit 1
+# FIN pesos_secundario.yml
