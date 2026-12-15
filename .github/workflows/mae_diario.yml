@@ -33,7 +33,7 @@ jobs:
       - run: pip install requests
       - name: Leer A3
         run: python mae.py
-      - name: Forex a la serie histórica (no se pisa; pedido de Domingo 15/12/2026)
+      - name: Forex, derivados y volumen por categoría a series históricas (no se pisan; pedido de Domingo 15/12/2026)
         run: python forex_historico.py || echo "::warning::forex_historico falló"
       - name: Guardar
         run: |
