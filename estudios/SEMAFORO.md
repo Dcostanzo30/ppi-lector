@@ -1,12 +1,12 @@
 # Semáforo de riesgo político
 
-Al 14/12/2026: **sin alerta** — 2 de 4 condiciones encendidas (riesgo país 971, brecha CCL–MEP 5,78%).
+Al 15/12/2026: **sin alerta** — 1 de 4 condiciones encendidas (riesgo país 947, brecha CCL–MEP 5,77%).
 
 | Condición | Hoy |
 |---|---|
 | Riesgo país en máximo de 60 días | apagada |
 | Brecha CCL–MEP arriba del percentil 90 (250 días) | encendida |
-| Bonos largos caen ≥1 punto más que el corto (3 días) | encendida |
+| Bonos largos caen ≥1 punto más que el corto (3 días) | apagada |
 | Bancos y reguladas ≥1,5 puntos peor que el resto (5 días) | apagada |
 | Volumen en líneas C muy por encima de lo normal | se mide desde el 4/11/2026 |
 
@@ -52,7 +52,7 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 | 19/05/2026 | 1 | 547 | -21,6% | -12,2% | 12,8% | -1,0% | — |
 | 10/08/2026 | 3 | 465 | 6,2% | 83,2% | -3,4% | -23,8% | — |
 | 19/08/2026 | 2 | 517 | -1,4% | 65,4% | 3,1% | -23,3% | — |
-| 15/09/2026 | 1 | 506 | 20,8% | —% | -8,4% | —% | — |
+| 15/09/2026 | 1 | 506 | 20,8% | 87,2% | -8,4% | -18,5% | — |
 | 22/09/2026 | 5 | 555 | 21,4% | —% | -7,7% | —% | — |
 | 01/10/2026 | 2 | 636 | 23,7% | —% | -7,9% | —% | — |
 | 14/10/2026 | 1 | 611 | 35,8% | —% | -14,9% | —% | — |
@@ -66,8 +66,8 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 
 | | Días | RP +20d (media) | Prob. RP +10% en 20d | Panel +20d (media) | Panel +60d (media) |
 |---|---|---|---|---|---|
-| En alerta | 65 | 1,1% | 22% | 2,6% | 14,6% |
-| Sin alerta | 1854 | 2,3% | 22% | 2,7% | 8,2% |
+| En alerta | 65 | 1,1% | 22% | 2,6% | 13,9% |
+| Sin alerta | 1855 | 2,3% | 22% | 2,7% | 8,2% |
 
 Para cada elección: ¿estaba encendido el semáforo en los 20 días hábiles previos?
 
