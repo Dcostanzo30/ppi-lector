@@ -1,6 +1,6 @@
 # Carry del inversor de a pie — 15/12/2026
 
-Dólar mayorista de referencia: 1629.1393. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.09% de puntas medidas (102 lecturas) (= 2.49%).
+Dólar mayorista de referencia: 1629.1393. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.09% de puntas medidas (106 lecturas) (= 2.49%).
 
 ## Lecap, sin cobertura y cubierta con dólar futuro
 
@@ -14,13 +14,13 @@ Dólar mayorista de referencia: 1629.1393. Costo de ida y vuelta del cambio de d
 - *Suba máxima del dólar sin perder:* cuánto puede subir el dólar en el período (hasta el vencimiento) para que la Lecap sin cobertura, ya descontados los costos, no rinda menos que haber quedado en dólares.
 - *Cubierta bruta / neta:* resultado en dólares, en el período, de comprar la Lecap y fijar el precio de vuelta con el futuro del vencimiento igual o inmediato posterior. La neta resta los costos.
 
-## Caución colocadora en pesos a 1 día, renovada (tasa promedio ponderada de A3 de las últimas 10 ruedas hasta 2026-12-15: 23.2% TNA)
+## Caución colocadora en pesos a 1 día, renovada (tasa promedio ponderada de A3 de las últimas 10 ruedas hasta 2026-12-15: 23.1% TNA)
 
 | Plazo | Rinde en pesos | Comisión PPI | Costo de cambio | **Neto en pesos de ida y vuelta** |
 |---|---|---|---|---|
 | 7 días | 0.44% | 0.05% | 2.49% | **-2.09%** |
-| 30 días | 1.90% | 0.20% | 2.49% | **-0.78%** |
-| 90 días | 5.71% | 0.60% | 2.49% | **2.63%** |
+| 30 días | 1.90% | 0.20% | 2.49% | **-0.79%** |
+| 90 días | 5.71% | 0.60% | 2.49% | **2.62%** |
 
 El neto es lo que deja, antes de que se mueva el dólar, pasar de dólares a pesos, prestar en caución y volver a dólares. Si el dólar sube más que ese neto, se pierde.
 
