@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-12-16 06:21
+# Diagnóstico cauciones — 2026-12-16 21:50
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -16,10 +16,10 @@ Muestra de registros crudos (para ajustar la lectura):
 - DOLAR8: {"ticker": "DOLAR8", "description": "DOLAR 8", "currency": "Dolares billete | MEP", "type": "CAUCIONES", "market": "BYMA", "isin": null, "cajaValoresCode": 0, "nominalInPrice": 1}
 - Subyacentes de los instrumentos encontrados: {'?': 18}
 - Con precio actual: 18; sin precio: 0 []
-- Filas de historia diaria: 1558
+- Filas de historia diaria: 1568
 Muestra de precios actuales crudos:
-- DOLAR1: {"date": "2026-12-15T17:00:00.75-03:00", "price": 0.1, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.5, "marketChange": -0.4, "marketChangePercent": "0%"}
-- DOLAR2: {"date": "2026-12-15T17:00:00.753-03:00", "price": 0.3, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.35, "marketChange": -0.05, "marketChangePercent": "0%"}
+- DOLAR1: {"date": "2026-12-16T17:00:00.523-03:00", "price": 0.5, "volume": 1183673449.19, "openingPrice": 0.9, "max": 0.9, "min": 0.32, "previousClose": 0.3, "marketChange": 0.2, "marketChangePercent": "66.66%"}
+- DOLAR2: {"date": "2026-12-16T17:00:00.523-03:00", "price": 0.95, "volume": 2039187.51, "openingPrice": 0.85, "max": 1, "min": 0.4, "previousClose": 0.85, "marketChange": 0.1, "marketChangePercent": "11.76%"}
 - DOLAR3: {"date": "2026-12-15T17:00:00.753-03:00", "price": 0.85, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1.22, "marketChange": -0.38, "marketChangePercent": "0%"}
 - DOLAR4: {"date": "2026-12-14T17:00:00.447-03:00", "price": 1.22, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.7, "marketChange": 0.52, "marketChangePercent": "0%"}
-- DOLAR5: {"date": "2026-12-11T17:00:00.527-03:00", "price": 0.9, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.7, "marketChange": 0.2, "marketChangePercent": "0%"}
+- DOLAR5: {"date": "2026-12-16T17:00:00.523-03:00", "price": 1.6, "volume": 2753304.47, "openingPrice": 0.5, "max": 4, "min": 0.5, "previousClose": 1, "marketChange": 0.6, "marketChangePercent": "60%"}
