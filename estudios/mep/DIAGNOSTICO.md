@@ -1,24 +1,21 @@
-# Diagnóstico MEP — 2026-12-17 17:52
+# Diagnóstico MEP — 2026-12-17 19:56
 
-- GD30 INMEDIATA: compradora 88580.0 vendedora 88580.0
-- GD30D INMEDIATA: compradora 53.76 vendedora 54.75
-- GD30C INMEDIATA: compradora 50.4 vendedora 51.75
-- GD30 A-24HS: compradora 90680.0 vendedora 90680.0
-- GD30D A-24HS: compradora 54.0 vendedora 54.75
-- GD30C A-24HS: compradora 51.05 vendedora 51.75
+- GD30 INMEDIATA: compradora None vendedora 90760.0
+- GD30D INMEDIATA: compradora None vendedora 62.0
+- GD30C INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "2026-12-17T18:45:02.96-03:00", "offers": [{"position": 1, "price": 0, "quantity": 0}], "bids": [{"position": 1))
+- GD30 A-24HS: compradora 856.4 vendedora 104000.0
+- GD30D A-24HS: compradora 47.52 vendedora 54.88
+- GD30C A-24HS: compradora None vendedora 56.33
 - AL30 INMEDIATA: compradora 88010.0 vendedora 88010.0
-- AL30D INMEDIATA: compradora 52.69 vendedora 52.84
-- AL30C INMEDIATA: compradora 51.3 vendedora 54.25
-- AL30 A-24HS: compradora 87170.0 vendedora 87170.0
-- AL30D A-24HS: compradora 52.85 vendedora 52.85
-- AL30C A-24HS: compradora 50.0 vendedora 50.0
+- AL30D INMEDIATA: compradora 49.7 vendedora 53.0
+- AL30C INMEDIATA: compradora 49.0 vendedora 59.0
+- AL30 A-24HS: compradora 81250.0 vendedora 87500.0
+- AL30D A-24HS: compradora 52.3 vendedora 53.0
+- AL30C A-24HS: compradora 48.42 vendedora 54.75
 
-Filas de puntas: 12; de MEP/CCL: 8
-- GD30 MEP INMEDIATA: pagás 1647.69, cobrás 1617.9, costo ida y vuelta 1.842%
-- GD30 CCL INMEDIATA: pagás 1757.54, cobrás 1711.69, costo ida y vuelta 2.679%
-- GD30 MEP A-24HS: pagás 1679.26, cobrás 1656.26, costo ida y vuelta 1.389%
-- GD30 CCL A-24HS: pagás 1776.3, cobrás 1752.27, costo ida y vuelta 1.371%
-- AL30 MEP INMEDIATA: pagás 1670.34, cobrás 1665.59, costo ida y vuelta 0.285%
-- AL30 CCL INMEDIATA: pagás 1715.59, cobrás 1622.3, costo ida y vuelta 5.75%
-- AL30 MEP A-24HS: pagás 1649.39, cobrás 1649.39, costo ida y vuelta 0.0%
-- AL30 CCL A-24HS: pagás 1743.4, cobrás 1743.4, costo ida y vuelta 0.0%
+Filas de puntas: 12; de MEP/CCL: 5
+- GD30 MEP A-24HS: pagás 2188.55, cobrás 15.6, costo ida y vuelta 13924.725%
+- AL30 MEP INMEDIATA: pagás 1770.82, cobrás 1660.57, costo ida y vuelta 6.64%
+- AL30 CCL INMEDIATA: pagás 1796.12, cobrás 1491.69, costo ida y vuelta 20.408%
+- AL30 MEP A-24HS: pagás 1673.04, cobrás 1533.02, costo ida y vuelta 9.134%
+- AL30 CCL A-24HS: pagás 1807.1, cobrás 1484.02, costo ida y vuelta 21.771%
