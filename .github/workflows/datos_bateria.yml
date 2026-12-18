@@ -6,6 +6,12 @@ name: Bateria de hipotesis (desde ppi-lector, para ppi--datos)
 # Una vez por noche, con la captura de BYMA ya bajada (control de cobertura). Respaldo: el reloj nocturno la dispara.
 # A mano: fecha vacía = el último día; una o varias fechas AAAA-MM-DD separadas por espacio; "todo" = reprocesa todos los días.
 on:
+  # 18/12/2026 (pedido de Domingo): arranca cuando termina "Mercado total" de la noche (captura de BYMA del día), si terminó
+  # bien y arrancó después de las 18:00 de Buenos Aires. Ojo: si a Mercado total lo larga otro workflow con GITHUB_TOKEN, su
+  # fin no despierta esta cadena; si lo larga un reloj de Claude (token de usuario), sí. El horario de las 21:30 queda de red.
+  workflow_run:
+    workflows: ["Mercado total"]
+    types: [completed]
   schedule:
     - cron: "30 0 * * 2-6"     # 21:30 de Buenos Aires, de lunes a viernes
   workflow_dispatch:
@@ -19,7 +25,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  filtro:
+    # con workflow_run: sigue solo si Mercado total terminó bien y arrancó después de las 18:00 de Buenos Aires
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      seguir: ${{ steps.f.outputs.seguir }}
+    steps:
+      - id: f
+        env:
+          EVENTO: ${{ github.event_name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          ARRANCO: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          S=si
+          if [ "$EVENTO" = "workflow_run" ]; then
+            H=$(TZ=America/Argentina/Buenos_Aires date -d "$ARRANCO" +%H%M)
+            { [ "$CONCLUSION" = "success" ] && [ "$H" \> "1759" ]; } || S=no
+          fi
+          echo "$EVENTO $CONCLUSION $ARRANCO: seguir=$S"
+          echo "seguir=$S" >> $GITHUB_OUTPUT
   bateria:
+    needs: filtro
+    if: needs.filtro.outputs.seguir == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
