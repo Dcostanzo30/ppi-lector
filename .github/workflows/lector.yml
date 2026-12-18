@@ -42,7 +42,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.turno }}" != "auto" ]; then
             TURNO="${{ github.event.inputs.turno }}"
-          elif [ "$(date +%H%M)" \> "1804" ] || [ "$(date +%H%M)" \< "0800" ]; then
+          elif [ "$(date +%H%M)" \> "1824" ] || [ "$(date +%H%M)" \< "0800" ]; then   # 18/12/2026: antes 1804 (el turno tarde graba hasta 18:30)
             # Lanzado a mano o por el reloj externo fuera del horario de rueda: no hay nada que grabar.
             TURNO="fuera"
           elif [ "$(date +%H%M)" \< "1330" ]; then
@@ -84,7 +84,7 @@ jobs:
         run: |
           case "$TURNO" in
             manana) HASTA="13:45" ;;
-            tarde)  HASTA="18:05" ;;   # desde el 2/11/2026 BYMA opera acciones y CEDEARs a 24 hs hasta las 18:00 (antes 17:10)
+            tarde)  HASTA="18:30" ;;   # desde el 2/11/2026 BYMA opera hasta las 18:00 (antes 17:10). 18/12/2026: hasta 18:30 para ver actividad post cierre; tras 5 jornadas se evalúa cortar a 18:15
             *)      HASTA=$(date -d "+${{ github.event.inputs.minutos || '5' }} minutes" +%H:%M) ;;
           esac
           if [ "$TURNO" = "manana" ]; then
@@ -132,7 +132,7 @@ jobs:
               sleep 600
               H=$(date +%H:%M)
               [ "$H" \< "10:35" ] && continue
-              [ "$H" \> "17:15" ] && break
+              [ "$H" \> "$HASTA" ] && break   # 18/12/2026: antes 17:15; ahora acompaña la grabación (tarde hasta 18:30)
               git pull -q --rebase || true
               OTRAS=$(ls tiempo_real/$HOY/*.txt.gz 2>/dev/null)
               OTRAS_FH=$(ls tiempo_real_afuera/$HOY/*.txt.gz 2>/dev/null)
@@ -160,13 +160,36 @@ jobs:
               echo "$H pantalla publicada"
             done
           ' > pantalla.log 2>&1 &
+          # Respaldo de la cinta (pedido de Domingo 18/12/2026, tras perder 08:36-10:32 del 14/12): cada 15 minutos copia
+          # la parte que se está grabando a la rama respaldo/FECHA/parte_HHMM de ppi--datos, que se pisa en cada guardado
+          # (no acumula historia, como vivo-graficos). Si la corrida se cae, la próxima la rescata (paso "Enviar").
+          INTERVALO_RESPALDO=900; [ "$TURNO" = "prueba" ] && INTERVALO_RESPALDO=60
+          export INTERVALO_RESPALDO
+          nohup bash -c '
+            HOY=$(date +%F); RAMA="respaldo/$HOY/${ARCHIVO%.txt.gz}"
+            [ "$TURNO" = "prueba" ] && RAMA="prueba-respaldo/$HOY/${ARCHIVO%.txt.gz}"   # las pruebas nunca se rescatan
+            while true; do
+              sleep $INTERVALO_RESPALDO
+              [ -f "$ARCHIVO" ] || continue
+              rm -rf /tmp/resp && mkdir -p "/tmp/resp/tiempo_real/$HOY"
+              cp "$ARCHIVO" "/tmp/resp/tiempo_real/$HOY/"
+              [ -f lector.log ] && cp lector.log "/tmp/resp/tiempo_real/$HOY/registro_${ARCHIVO%.txt.gz}.txt"
+              ( cd /tmp/resp && git init -q && git checkout -q -b r && git add -A \
+                && git -c user.name=bot-respaldo -c user.email=bot@users.noreply.github.com commit -q -m "Respaldo $ARCHIVO $(date +%H:%M)" \
+                && git push -q -f "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" "r:refs/heads/$RAMA" ) \
+                && echo "$(date +%H:%M:%S) respaldo en $RAMA" || echo "$(date +%H:%M:%S) respaldo: falló el envío"
+            done
+          ' > respaldo.log 2>&1 &
+          RESPALDO_PID=$!
           echo "Turno $TURNO, escuchando hasta $HASTA"
           while [ "$(date +%H:%M)" \< "$HASTA" ]; do
             python lector.py "$HASTA" "$ARCHIVO" >> lector.log 2>&1 || sleep 20
           done
+          kill $RESPALDO_PID 2>/dev/null || true   # terminada la grabación, el guardado lo hace el paso "Enviar"
           tail -40 lector.log 2>/dev/null || true
           cat posta.log 2>/dev/null || true
           cat pantalla.log 2>/dev/null || true
+          tail -5 respaldo.log 2>/dev/null || true
           tail -5 finnhub.log 2>/dev/null || true
       - name: Resumen de la prueba
         if: env.SEGUIR == 'si' && env.TURNO == 'prueba'
@@ -205,11 +228,33 @@ jobs:
         env:
           DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
         run: |
-          [ -f "$ARCHIVO" ] || { echo "Sin datos"; exit 0; }
           sleep 5
           git clone --depth 1 "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
-          mkdir -p "datos/tiempo_real/$(date +%F)"
-          cp "$ARCHIVO" "datos/tiempo_real/$(date +%F)/"
+          HOY=$(date +%F); REMOTO="https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git"
+          mkdir -p "datos/tiempo_real/$HOY"
+          # Rescate (18/12/2026): respaldos de hoy de corridas que se cayeron sin guardar su parte.
+          for R in $(git ls-remote --heads "$REMOTO" "respaldo/$HOY/*" | awk '{print $2}' | sed 's#refs/heads/##'); do
+            P="${R##*/}"
+            [ "$P.txt.gz" = "$ARCHIVO" ] && continue
+            rm -rf /tmp/resc && git clone -q --depth 1 -b "$R" "$REMOTO" /tmp/resc || continue
+            # un respaldo de menos de 20 minutos es de una corrida que sigue grabando: no se toca
+            [ $(( $(date +%s) - $(cd /tmp/resc && git log -1 --format=%ct) )) -lt 1200 ] && { echo "$R sigue vivo"; continue; }
+            if [ ! -f "datos/tiempo_real/$HOY/$P.txt.gz" ]; then
+              cp /tmp/resc/tiempo_real/$HOY/* "datos/tiempo_real/$HOY/" \
+                && echo "::warning::rescatada $P (corrida caída) desde el respaldo de $(cd /tmp/resc && git log -1 --format=%s)"
+            fi
+            git push -q "$REMOTO" --delete "$R" || true
+          done
+          # Ramas de respaldo de días anteriores (si alguna quedó): se borran
+          for R in $( (git ls-remote --heads "$REMOTO" "respaldo/*" | grep -v "respaldo/$HOY/"; git ls-remote --heads "$REMOTO" "prueba-respaldo/*") | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git push -q "$REMOTO" --delete "$R" || true
+          done
+          if [ ! -f "$ARCHIVO" ]; then
+            echo "Sin datos propios"
+            cd datos && git add tiempo_real && git -c user.name=bot-lector -c user.email=bot@users.noreply.github.com commit -q -m "Tiempo real $HOY: rescate de respaldos" && for i in 1 2 3; do git push && break || (git pull --rebase && sleep 5); done
+            exit 0
+          fi
+          cp "$ARCHIVO" "datos/tiempo_real/$HOY/"
           # registro del lector (conexión, suscripciones, vigía): para poder diagnosticar huecos en la cinta
           [ -f lector.log ] && cp lector.log "datos/tiempo_real/$(date +%F)/registro_${ARCHIVO%.txt.gz}.txt"
           if [ -f "$FH" ]; then mkdir -p "datos/tiempo_real_afuera/$(date +%F)"; cp "$FH" "datos/tiempo_real_afuera/$(date +%F)/"; fi
@@ -219,6 +264,8 @@ jobs:
           git add tiempo_real tiempo_real_afuera 2>/dev/null || git add tiempo_real
           git commit -m "Tiempo real $(date +%F) $ARCHIVO"
           for i in 1 2 3; do git push && break || (git pull --rebase && sleep 5); done
+          # guardada la parte completa, su respaldo ya no hace falta
+          git push -q "$REMOTO" --delete "respaldo/$HOY/${ARCHIVO%.txt.gz}" 2>/dev/null || true
       - name: Copia en Hugging Face
         # 16/11: la cinta cruda también va al depósito domingo27/cinta-byma (misma ruta que deposito.py de ppi--datos),
         # así queda respaldada aunque ppi--datos no tenga minutos. Si falla, solo avisa: el guardado de arriba no cambia.
@@ -248,7 +295,7 @@ jobs:
         # se suma a la cinta del día. Con turno explícito no se frena por el que se está cerrando.
         if: "!cancelled() && env.SEGUIR == 'si' && (env.TURNO == 'manana' || env.TURNO == 'tarde')"
         run: |
-          case "$TURNO" in manana) FIN="13:29" ;; tarde) FIN="17:05" ;; esac
+          case "$TURNO" in manana) FIN="13:29" ;; tarde) FIN="18:25" ;; esac  # 18/12/2026: antes 17:05; si cae hasta las 18:25 se relanza y graba hasta HASTA (18:30)
           if [ "$(date +%H:%M)" \< "$FIN" ]; then
             gh workflow run lector.yml -R "$GITHUB_REPOSITORY" -f turno="$TURNO" && echo "Relanzado el turno $TURNO a las $(date +%H:%M)"
           else
