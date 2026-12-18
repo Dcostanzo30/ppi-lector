@@ -1,4 +1,4 @@
-# Diagnóstico futuros — 2026-12-16 22:37
+# Diagnóstico futuros — 2026-12-17 20:54
 
 Ingreso a PPI correcto.
 
@@ -6,13 +6,13 @@ Ingreso a PPI correcto.
 - Mercados que ofrece PPI: ['ROFEX', 'OTC', 'NYSE', 'NASDAQ', 'BYMA']
 - Tipos considerados futuros: ['FUTUROS']
 - Búsqueda mercado='' tipo='': 44 futuros nuevos
-- Búsqueda mercado='' tipo='FUTUROS': 105 futuros nuevos
+- Búsqueda mercado='' tipo='FUTUROS': 106 futuros nuevos
 - Búsqueda mercado='ROFEX' tipo='': 0 futuros nuevos
 - Búsqueda mercado='ROFEX' tipo='FUTUROS': 0 futuros nuevos
 
-**Futuros encontrados: 149**
+**Futuros encontrados: 150**
 
-- Con precio actual: 114; sin precio: 35 ['AL30/DIC26/FEB27', 'AL30/FEB27', 'AL30D/DIC26/FEB27', 'AL30D/FEB27', 'AL35/DIC26', 'AL35/DIC26/FEB27', 'AL35/FEB27', 'BTC/ENE27', 'DLR/ENE27A', 'DLR/FEB27A', 'DLR/MAR27A', 'DLR/SPOT', 'GD30/DIC26', 'GD30/DIC26/FEB27', 'GD30/FEB27']
+- Con precio actual: 114; sin precio: 36 ['AL30/DIC26/FEB27', 'AL30/FEB27', 'AL30D/DIC26/FEB27', 'AL30D/FEB27', 'AL35/DIC26', 'AL35/DIC26/FEB27', 'AL35/FEB27', 'BTC/DIC26/ENE27', 'BTC/ENE27', 'DLR/ENE27A', 'DLR/FEB27A', 'DLR/MAR27A', 'DLR/SPOT', 'GD30/DIC26', 'GD30/DIC26/FEB27']
   - AL30/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL30/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL30D/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
@@ -20,6 +20,7 @@ Ingreso a PPI correcto.
   - AL35/DIC26: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL35/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL35/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
+  - BTC/DIC26/ENE27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - BTC/ENE27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - DLR/ENE27A: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - DLR/FEB27A: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
@@ -32,6 +33,5 @@ Ingreso a PPI correcto.
   - GD35/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - GD35/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - GGAL/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
-  - MAI.ROS/DIC26M: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
-- Vencimientos tomados de PPI: 145 contratos
-- Filas de historia diaria (DLR simples): 1184
+- Vencimientos tomados de PPI: 146 contratos
+- Filas de historia diaria (DLR simples): 1208
