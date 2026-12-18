@@ -101,6 +101,14 @@ canvas{display:block;width:100%}
 .cierre .res b{font-family:var(--f-num);font-size:18px}
 .cierre td small{color:var(--muted)}
 .cierre td{white-space:nowrap}
+.todas th.grp{text-align:center;border-left:2px solid var(--line);border-bottom:2px solid var(--accent);color:var(--text, inherit)}
+.todas .ini{border-left:2px solid var(--line)}
+.todas tbody tr td.ini,.todas tbody tr td.ini~td{background:transparent}
+.glosario{margin-top:10px}
+.glosario dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px;margin:6px 0 12px}
+.glosario dt{font-weight:600;color:var(--accent)}
+.glosario dd{margin:0}
+.glosario h4{margin:12px 0 2px;font-size:15px}
 
 /* panel de configuración */
 .config{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px;max-width:720px}
@@ -735,14 +743,42 @@ function pintarProy() {
     <p class="nota">Lo que le queda a cada especie hasta las 17:00 en cuatro medidas: movimientos del precio medio del libro (cada cambio del medio entre la mejor compra y la mejor venta), operaciones (una orden que barre varios niveles cuenta una), monto en pesos y cantidad de acciones. E1: lo visto hasta ahora × los cocientes de las 8 ruedas previas en este minuto; se actualiza cada 5 minutos. La banda mínimo–máximo cubre cerca del 78% en la historia; en la primera hora tiende a quedarse corta. En monto y cantidad el centro es poco preciso (una operación grande mueve el total): leer la banda. Grandes: operaciones con importe sobre el percentil 99 de la especie en las 20 ruedas previas; resaltadas si la última fue hace menos de 5 minutos.</p>`;
   if (!filas.length) { box.innerHTML = h + '<p class="nota">Todavía no hay proyección: empieza a las 10:31 con la primera hoja válida de cada especie.</p>'; return; }
   const M = v => v == null ? '—' : ar(v / 1e6, v >= 1e8 ? 0 : 1);
-  const cel = (d, f = ar) => d ? `<td>${f(d.visto)}</td><td><b>${f(d.med)}</b></td><td>${f(d.min)} – ${f(d.max)}</td>` : '<td>—</td><td>—</td><td>—</td>';
-  h += `<div class="tabla"><table><thead><tr><th rowspan="2">Especie</th><th colspan="3">Movimientos del precio medio</th><th colspan="3">Operaciones</th><th colspan="3">Monto ($ millones)</th><th colspan="3">Cantidad (acciones)</th><th colspan="2">Grandes</th></tr>
-    <tr><th>Vistos</th><th>Restan</th><th>Banda</th><th>Vistas</th><th>Restan</th><th>Banda</th><th>Visto</th><th>Resta</th><th>Banda</th><th>Vista</th><th>Resta</th><th>Banda</th><th>Hoy</th><th>Última</th></tr></thead><tbody>`;
+  const cel = (d, f = ar) => d ? `<td class="ini">${f(d.visto)}</td><td><b>${f(d.med)}</b></td><td>${f(d.min)} – ${f(d.max)}</td>` : '<td class="ini">—</td><td>—</td><td>—</td>';
+  h += `<div class="tabla"><table><thead><tr><th rowspan="2">Especie</th><th colspan="3" class="grp">① Movimientos del precio medio</th><th colspan="3" class="grp">② Operaciones</th><th colspan="3" class="grp">③ Monto ($ millones)</th><th colspan="3" class="grp">④ Cantidad (acciones)</th><th colspan="2" class="grp">⑤ Grandes</th></tr>
+    <tr><th class="ini">Vistos</th><th>Restan</th><th>Banda</th><th class="ini">Vistas</th><th>Restan</th><th>Banda</th><th class="ini">Visto</th><th>Resta</th><th>Banda</th><th class="ini">Vista</th><th>Resta</th><th>Banda</th><th class="ini">Hoy</th><th>Última</th></tr></thead><tbody>`;
   for (const f of filas) {
     const g = f.g, reciente = g && ahora && ahora - g.t < 300;
-    h += `<tr><td>${f.tk}</td>${cel(f.m)}${cel(f.o)}${cel(f.p, M)}${cel(f.c)}<td>${g ? ar(g.n) : '0'}</td><td${reciente ? ' style="color:var(--warn);font-weight:600"' : ''}>${g ? hhmmss(g.t) + ' · $' + M(g.imp) + ' M' : '—'}</td></tr>`;
+    h += `<tr><td>${f.tk}</td>${cel(f.m)}${cel(f.o)}${cel(f.p, M)}${cel(f.c)}<td class="ini">${g ? ar(g.n) : '0'}</td><td${reciente ? ' style="color:var(--warn);font-weight:600"' : ''}>${g ? hhmmss(g.t) + ' · $' + M(g.imp) + ' M' : '—'}</td></tr>`;
   }
-  box.innerHTML = h + '</tbody></table></div>';
+  box.innerHTML = h + '</tbody></table></div>' + glosarioProy();
+  $('btnGlosario').onclick = () => { verGlosario = !verGlosario; pintarProy(); };
+}
+// Glosario de la proyección (pedido de Domingo 18/12/2026: "qué significa cada concepto y qué va con qué")
+let verGlosario = false;
+function glosarioProy() {
+  const btn = `<p><button id="btnGlosario" type="button" class="${verGlosario ? 'on' : ''}">${verGlosario ? 'Ocultar' : '¿Qué es cada columna?'}</button></p>`;
+  if (!verGlosario) return btn;
+  return btn + `<div class="glosario">
+    <p class="nota">La tabla tiene cinco bloques, separados por una línea vertical. Los cuatro primeros miden lo mismo de distinta forma y tienen las mismas tres columnas: lo <b>visto</b> desde la apertura, lo que <b>resta</b> hasta las 17:00 según la proyección, y la <b>banda</b> mínimo–máximo de lo que resta.</p>
+    <h4>① Movimientos del precio medio</h4>
+    <dl><dt>Qué mide</dt><dd>Cuántas veces cambió el precio medio del libro (el punto medio entre la mejor compra y la mejor venta). Es la actividad del libro, aunque no se cierre ninguna operación.</dd>
+    <dt>Vistos</dt><dd>Cambios del medio desde la apertura hasta ahora.</dd>
+    <dt>Restan</dt><dd>Cambios que se esperan todavía hasta las 17:00 (valor central de la proyección).</dd>
+    <dt>Banda</dt><dd>Mínimo y máximo esperado de lo que resta; en la historia cubre cerca del 78% de los casos.</dd></dl>
+    <h4>② Operaciones</h4>
+    <dl><dt>Qué mide</dt><dd>Operaciones concretadas. Una orden que barre varios niveles del libro cuenta como una sola.</dd>
+    <dt>Vistas · Restan · Banda</dt><dd>Hechas hasta ahora · las que se esperan hasta las 17:00 · su mínimo–máximo.</dd></dl>
+    <h4>③ Monto ($ millones)</h4>
+    <dl><dt>Qué mide</dt><dd>Pesos operados, en millones.</dd>
+    <dt>Visto · Resta · Banda</dt><dd>Operado hasta ahora · lo que se espera hasta las 17:00 · su mínimo–máximo. Acá conviene mirar la banda: una sola operación grande mueve mucho el total.</dd></dl>
+    <h4>④ Cantidad (acciones)</h4>
+    <dl><dt>Qué mide</dt><dd>Acciones operadas.</dd>
+    <dt>Vista · Resta · Banda</dt><dd>Igual que el monto, pero en cantidad de acciones en vez de pesos.</dd></dl>
+    <h4>⑤ Grandes</h4>
+    <dl><dt>Qué mide</dt><dd>Operaciones con un importe mayor al 1% más grande de esa especie en las 20 ruedas previas (percentil 99).</dd>
+    <dt>Hoy</dt><dd>Cuántas operaciones grandes hubo hoy.</dd>
+    <dt>Última</dt><dd>Hora e importe de la última; se pinta en naranja si fue hace menos de 5 minutos.</dd></dl>
+    <p class="nota">Cómo se proyecta: lo visto hasta ahora multiplicado por cómo siguió la jornada en las 8 ruedas previas a partir de este mismo minuto; se recalcula cada 5 minutos. En la primera hora la banda suele quedarse corta.</p></div>`;
 }
 $('btnProy').onclick = () => { const b = $('proy'); b.hidden = !b.hidden; $('btnProy').classList.toggle('on', !b.hidden); pintar(); };
 $('btnPre').onclick = () => { const b = $('pre'); b.hidden = !b.hidden; $('btnPre').classList.toggle('on', !b.hidden); pintar(); };
