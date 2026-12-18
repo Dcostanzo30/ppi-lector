@@ -51,13 +51,13 @@ Meta de reservas netas de fin de diciembre (tipos del programa): **-4,1**. Últi
 | Paso | Miles de millones de US$ |
 |---|---|
 | Netas del último balance (2026-12-07) | -4,03 |
-| + Compras del BCRA ya publicadas después del balance (hasta 2026-12-04) | 0,00 |
+| + Compras del BCRA ya publicadas después del balance (hasta 2026-12-14) | 0,07 |
 | + Pagos comprometidos que bajan las netas () | 0,00 |
-| + Resto (lo que se fue por otros lados): -0,232 por semana × 3,9 semanas | -0,90 |
-| **= Netas a fin de año si el BCRA no compra más** | **-4,92** |
-| Netas a fin de año al ritmo de compras de las últimas 8 semanas (0,208 por semana) | -4,12 |
+| + Resto (lo que se fue por otros lados): -0,232 por semana × 2,4 semanas | -0,56 |
+| **= Netas a fin de año si el BCRA no compra más** | **-4,53** |
+| Netas a fin de año al ritmo de compras de las últimas 8 semanas (0,208 por semana) | -4,02 |
 
-**Para llegar a la meta, el BCRA tiene que comprar unos US$ 214 millones por semana** de acá a fin de año (viene comprando US$ 208 millones por semana). Al ritmo actual NO llega.
+**Para llegar a la meta, el BCRA tiene que comprar unos US$ 176 millones por semana** de acá a fin de año (viene comprando US$ 208 millones por semana). Al ritmo actual llega.
 
 El "resto" junta todo lo que no son compras: pagos a otros organismos, BOPREAL, encajes, valuación del oro. Se estima con las últimas 8 semanas y cambia cada jueves. Los desembolsos y devoluciones de capital al FMI no mueven las netas (cambian igual reservas y crédito del FMI); los intereses sí.
 

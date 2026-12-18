@@ -1,16 +1,16 @@
 # Base monetaria: expansión y contracción
 
-Rehecho el 12/12/2026. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
+Rehecho el 18/12/2026. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
 
-**Base monetaria al 09/12/2026: $ 50,03 billones.**
+**Base monetaria al 15/12/2026: $ 52,51 billones.**
 
 | Período | Variación | % |
 |---|---|---|
-| Desde fin de mes (30/11/2026) | 0,82 | 1,7% |
-| Últimos 30 días (desde 05/11/2026) | 0,37 | 0,7% |
-| Desde el primer dato (01/11/2024) | 24,68 | 97,4% |
+| Desde fin de mes (30/11/2026) | 3,30 | 6,7% |
+| Últimos 30 días (desde 13/11/2026) | 3,74 | 7,7% |
+| Desde el primer dato (01/11/2024) | 27,16 | 107,1% |
 
-## Factores por mes (último dato de factores: 04/12/2026)
+## Factores por mes (último dato de factores: 14/12/2026)
 
 Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 
@@ -41,22 +41,22 @@ Positivo = expande la base (el BCRA entrega pesos); negativo = la contrae.
 | 09/2026 | 0,72 | -0,27 | 0,00 | -0,99 | -0,54 |
 | 10/2026 | 2,12 | -1,04 | 0,00 | -0,67 | 0,41 |
 | 11/2026 | -0,18 | 4,45 | 0,00 | -2,38 | 1,89 |
-| 12/2026 | 0,21 | 0,11 | 0,00 | 2,41 | 2,73 |
+| 12/2026 | 0,32 | 0,19 | 0,00 | 2,51 | 3,01 |
 
 ## Últimos 10 días con factores
 
 | Fecha | Compra de divisas | Tesoro | Pases y letras del BCRA | Otros | Total |
 |---|---|---|---|---|---|
-| 20/11/2026 | 0,00 | 1,00 | 0,00 | -1,02 | -0,02 |
-| 24/11/2026 | 0,00 | 0,07 | 0,00 | 0,30 | 0,37 |
-| 25/11/2026 | 0,00 | -0,00 | 0,00 | -1,62 | -1,62 |
-| 26/11/2026 | 0,00 | -0,00 | 0,00 | 0,66 | 0,66 |
 | 27/11/2026 | 0,10 | -0,00 | 0,00 | 1,08 | 1,18 |
 | 30/11/2026 | -0,11 | -0,88 | 0,00 | 2,46 | 1,48 |
 | 01/12/2026 | 0,00 | 0,09 | 0,00 | -0,29 | -0,20 |
 | 02/12/2026 | 0,06 | -0,00 | 0,00 | -0,43 | -0,36 |
 | 03/12/2026 | 0,10 | 0,02 | 0,00 | 0,61 | 0,73 |
 | 04/12/2026 | 0,05 | -0,00 | 0,00 | 2,51 | 2,56 |
+| 09/12/2026 | 0,11 | -0,00 | 0,00 | -2,01 | -1,90 |
+| 10/12/2026 | 0,00 | 0,07 | 0,00 | 0,28 | 0,35 |
+| 11/12/2026 | 0,00 | 0,01 | 0,00 | 1,29 | 1,30 |
+| 14/12/2026 | 0,00 | -0,00 | 0,00 | 0,54 | 0,54 |
 
 ## Licitaciones del Tesoro y la base el día de la liquidación
 
@@ -76,13 +76,16 @@ VNO en circulación según el último comunicado oficial de cada instrumento. El
 
 | Vence | Instrumento | Tipo | VNO en circulación | Pago estimado | Dato |
 |---|---|---|---|---|---|
-| 13/11/2026 (vencido) | S13N6 | LECAP | $ 4,18 billones | — | comunicado del 26/06/2026 |
 | 15/01/2027 | D15E7 | LELINK | USD 4,39 mil millones | — | comunicado del 11/11/2026 |
 | 29/01/2027 | S29E7 | LECAP | $ 7,01 billones | $ 7,81 billones | comunicado del 11/11/2026 |
+| 16/02/2027 | S16F7 | LECAP | s/d | 105,67 por cada 100 VNO | falta el VNO: no hay comunicado cargado |
 | 26/02/2027 | S26F7 | LECAP | s/d | 108,37 por cada 100 VNO | falta el VNO: no hay comunicado cargado |
+| 16/04/2027 | S16A7 | LECAP | s/d | 109,86 por cada 100 VNO | falta el VNO: no hay comunicado cargado |
 | 30/04/2027 | M30A7 | LETAMAR | $ 3,51 billones | — | comunicado del 11/11/2026 |
 | 30/06/2027 | T30J7 | BONCAP | $ 10,21 billones | — | comunicado del 11/11/2026 |
+| 16/07/2027 | S16L7 | LECAP | s/d | 120,44 por cada 100 VNO | falta el VNO: no hay comunicado cargado |
 | 30/07/2027 | TAMAR-2027-07-30 | BONTAMAR | $ 2,43 billones | — | comunicado del 26/06/2026 |
+| 31/08/2027 | S31G7 | LECAP | s/d | 124,49 por cada 100 VNO | falta el VNO: no hay comunicado cargado |
 | 29/10/2027 | TZXO7 | BONCER | $ 0,51 billones | — | comunicado del 26/06/2026 |
 | 31/03/2028 | TZXM8 | BONCER | $ 16,85 billones | — | comunicado del 26/06/2026 |
 | 30/06/2028 | TZX28 | BONCER | $ 5,42 billones | — | comunicado del 11/11/2026 |
