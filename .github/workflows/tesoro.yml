@@ -6,8 +6,9 @@ name: Tesoro - modelo de vencimientos (vida propia) para ppi--datos
 # con [skip ci]. Corre acá (repositorio público, sin consumo de minutos). Lunes a viernes 22:20 de Buenos Aires,
 # después de finanzas.yml (21:50). Si un paso falla, la cadena sigue y lo avisa en el registro.
 on:
-  schedule:
-    - cron: "20 1 * * 2-6"
+  workflow_run:
+    workflows: ["Finanzas (licitaciones y canjes del Tesoro) para ppi--datos"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       probar:
@@ -20,6 +21,7 @@ concurrency:
 
 jobs:
   tesoro:
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
