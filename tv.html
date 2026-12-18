@@ -134,6 +134,7 @@ canvas{display:block;width:100%}
     <button id="btnProy" type="button">Proyección</button>
     <button id="btnTodas" type="button">Ver las 22</button>
     <button id="btnCarteras" type="button">Carteras</button>
+    <button id="btnRadar" type="button">Radar noche</button>
     <a class="boton" href="piso_techo.html" target="_blank" rel="noopener">Piso y techo</a>
     <button id="btnElegir" type="button">Elegir especies</button>
     <button id="btnConfig" type="button">Conexión</button>
@@ -158,6 +159,7 @@ canvas{display:block;width:100%}
 </section>
 
 <section id="carteras" class="todas cierre" hidden></section>
+<section id="radar" class="todas cierre" hidden></section>
 <section id="pre" class="todas cierre" hidden></section>
 <section id="cierre" class="todas cierre" hidden></section>
 <section id="proy" class="todas cierre" hidden></section>
@@ -845,6 +847,29 @@ function pintar() {
 }
 window.addEventListener('resize', pintar);
 $('btnTodas').onclick = () => { const b = $('todas'); b.hidden = !b.hidden; $('btnTodas').classList.toggle('on', !b.hidden); $('btnTodas').textContent = b.hidden ? 'Ver las 22' : 'Ocultar las 22'; pintar(); };
+// ---------- RADAR NOCHE (18/12/2026): lo que pasó en el mundo durante la noche argentina; radar.yml publica radar_noche.json a las 07:35 y 10:35 ----------
+function pintarRadar() {
+  const box = $('radar');
+  box.innerHTML = '<p class="nota">Cargando el radar…</p>';
+  fetch('radar_noche.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !Array.isArray(j.datos)) { box.innerHTML = '<p class="nota">Todavía no hay radar publicado.</p>'; return; }
+    const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const grupos = [];
+    for (const d of j.datos) { let g = grupos.find(x => x.n === d.grupo); if (!g) grupos.push(g = { n: d.grupo, f: [] }); g.f.push(d); }
+    let h = `<h2>Radar noche <small>· ${esc(j.generado || '')} · ${j.datos.filter(d => d.valor != null).length} de ${j.datos.length} datos</small></h2><p class="nota">Lo que pasó en el mundo mientras el mercado argentino estaba cerrado. Tasas: variación en puntos básicos (pb).</p>`;
+    for (const g of grupos) {
+      h += `<h3>${esc(g.n)}</h3><div class="tabla"><table><thead><tr><th>Dato</th><th>Último</th><th>Variación</th><th>Fecha</th><th>Fuente</th></tr></thead><tbody>`;
+      for (const d of g.f) {
+        const v = d.var_pb != null ? d.var_pb : d.var_pct, txt = d.var_pb != null ? sg(d.var_pb, 1, ' pb') : sg(d.var_pct, 2);
+        const dec = d.valor == null ? 0 : Math.abs(d.valor) < 10 ? 4 : 2;
+        h += `<tr><td>${esc(d.nombre)}</td><td>${d.valor == null ? 's/d' : ar(d.valor, dec)}</td><td class="${claseVar(v)}">${txt}</td><td>${esc(d.fecha || '')}</td><td>${esc(d.fuente || '')}</td></tr>`;
+      }
+      h += '</tbody></table></div>';
+    }
+    box.innerHTML = h;
+  }).catch(() => { box.innerHTML = '<p class="nota">No se pudo leer el radar.</p>'; });
+}
+$('btnRadar').onclick = () => { const b = $('radar'); b.hidden = !b.hidden; $('btnRadar').classList.toggle('on', !b.hidden); if (!b.hidden) pintarRadar(); };
 $('btnCarteras').onclick = () => { const b = $('carteras'); b.hidden = !b.hidden; $('btnCarteras').classList.toggle('on', !b.hidden); pintar(); };
 $('btnElegir').onclick = () => { const b = $('elegir'); b.hidden = !b.hidden; $('btnElegir').classList.toggle('on', !b.hidden); };
 $('btnConfig').onclick = () => { const b = $('config'); b.hidden = !b.hidden; $('btnConfig').classList.toggle('on', !b.hidden); };
