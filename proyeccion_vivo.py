@@ -2,7 +2,7 @@
 
 Durante la rueda cuenta, por especie del panel líder, dos cosas con la misma definición que el bibliorato:
   - movimientos del precio medio del libro: cambios del medio entre hojas válidas consecutivas (punto 8.3): hora del evento
-    entre 10:30 y 17:00, 5 niveles por lado, libro no cruzado; una hoja inválida se saltea sin reiniciar el medio previo;
+    entre 10:30 y 18:00 (antes 17:00), 5 niveles por lado, libro no cruzado; una hoja inválida se saltea sin reiniciar el medio previo;
   - operaciones: registros de operación con el mismo timestamp de evento cuentan una vez (como bloques.py y la cadencia);
   - monto negociado en pesos y cantidad negociada en acciones (suma de las operaciones de la rueda).
 Además marca las operaciones grandes: una operación (registros con el mismo timestamp de evento) cuyo importe supera el
@@ -25,6 +25,7 @@ PANEL_E1 = ["ALUA", "BBAR", "BMA", "BYMA", "CEPU", "CRES", "ECOG", "EDN", "GGAL"
             "TGSU2", "TRAN", "TXAR", "VALO", "YPFD"]
 DIR = "estudios/microestructura/predictores/proyeccion_e1"
 PERIODO = 300   # segundos entre publicaciones de la proyección
+FIN_SEG = 64800   # 18:00: desde el 2/11/2026 BYMA opera hasta las 18:00 (pedido de Domingo 18/12/2026; antes 61200 = 17:00)
 _plant, _medio, _info = {}, {}, {"base": "s/d", "estado": "sin plantilla"}
 _cuenta = {"medio": {}, "ops": {}, "monto": {}, "cantidad": {}}
 _ts_ops = {}   # ticker -> {timestamp de evento: importe acumulado de esa operación}
@@ -97,7 +98,7 @@ def libro(tk, m):
     if not _plant or tk not in PANEL_E1: return
     try:
         s = _seg(m.get("Date"))
-        if s is None or not (37800 <= s <= 61200): return
+        if s is None or not (37800 <= s <= FIN_SEG): return
         b = sorted(m.get("Bids") or [], key=lambda q: q.get("Position", 0)); a = sorted(m.get("Offers") or [], key=lambda q: q.get("Position", 0))
         if len(b) != 5 or len(a) != 5: return
         pb, pa = float(b[0]["Price"]), float(a[0]["Price"])
@@ -117,7 +118,7 @@ def operacion(tk, fecha, importe=0.0, cantidad=0.0):
     if not _plant or tk not in PANEL_E1: return
     try:
         s = _seg(fecha)
-        if s is None or not (37800 <= s <= 61200): return
+        if s is None or not (37800 <= s <= FIN_SEG): return
         vistos = _ts_ops.setdefault(tk, {})
         if fecha not in vistos:
             vistos[fecha] = 0.0; _cuenta["ops"][tk] = _cuenta["ops"].get(tk, 0) + 1
@@ -152,7 +153,7 @@ def filas(ahora=None):
     if not _plant: return []
     ahora = ahora or datetime.now()
     mm = ahora.hour * 60 + ahora.minute
-    if not (631 <= mm <= 1019): return []
+    if not (631 <= mm <= FIN_SEG // 60 - 1): return []
     clave_min = f"{mm // 60:02d}:{mm % 60:02d}"
     out = []
     for medida, pre in PREFIJO.items():

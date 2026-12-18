@@ -737,10 +737,10 @@ function pintarProy() {
     zona = `<p style="margin:4px 0;font-family:var(--f-dat);font-size:14px">${act ? `Franja ${act}: operaciones grandes <b>×${ar(ZONA[act].rel, 1)}</b> del promedio (zona ${nivel(ZONA[act].rel)})` : 'Fuera de la rueda'}${prox ? ` · próxima zona alta: <b>${prox}</b>` : ''}</p>
       <div style="display:flex;gap:2px;margin:6px 0 10px">${fr.map((k, i) => { const z = ZONA[k], n = nivel(z.rel);
         return `<span title="${k} · ×${ar(z.rel, 2)}" style="flex:1;height:14px;border-radius:2px;background:${n === 'alta' ? 'var(--warn)' : n === 'baja' ? 'color-mix(in srgb,var(--muted) 35%,transparent)' : 'color-mix(in srgb,var(--warn) 35%,transparent)'};${i === aqui ? 'outline:2px solid var(--accent);outline-offset:1px' : ''}"></span>`; }).join('')}</div>
-      <p class="nota">Franjas de 15' de 10:30 a 17:00. Color fuerte: las operaciones grandes son al menos 1,25 veces más frecuentes que el promedio del día; tenue: menos de 0,75. Marco: la franja actual.</p>`;
+      <p class="nota">Franjas de 15' de 10:30 a 18:00. Color fuerte: las operaciones grandes son al menos 1,25 veces más frecuentes que el promedio del día; tenue: menos de 0,75. Marco: la franja actual.</p>`;
   }
   let h = `<h2>Proyección de la jornada ${ult ? '· ' + hhmmss(ult) : ''}</h2>${zona}
-    <p class="nota">Lo que le queda a cada especie hasta las 17:00 en cuatro medidas: movimientos del precio medio del libro (cada cambio del medio entre la mejor compra y la mejor venta), operaciones (una orden que barre varios niveles cuenta una), monto en pesos y cantidad de acciones. E1: lo visto hasta ahora × los cocientes de las 8 ruedas previas en este minuto; se actualiza cada 5 minutos. La banda mínimo–máximo cubre cerca del 78% en la historia; en la primera hora tiende a quedarse corta. En monto y cantidad el centro es poco preciso (una operación grande mueve el total): leer la banda. Grandes: operaciones con importe sobre el percentil 99 de la especie en las 20 ruedas previas; resaltadas si la última fue hace menos de 5 minutos.</p>`;
+    <p class="nota">Lo que le queda a cada especie hasta las 18:00 en cuatro medidas: movimientos del precio medio del libro (cada cambio del medio entre la mejor compra y la mejor venta), operaciones (una orden que barre varios niveles cuenta una), monto en pesos y cantidad de acciones. E1: lo visto hasta ahora × los cocientes de las 8 ruedas previas en este minuto; se actualiza cada 5 minutos. La banda mínimo–máximo cubre cerca del 78% en la historia; en la primera hora tiende a quedarse corta. En monto y cantidad el centro es poco preciso (una operación grande mueve el total): leer la banda. Grandes: operaciones con importe sobre el percentil 99 de la especie en las 20 ruedas previas; resaltadas si la última fue hace menos de 5 minutos.</p>`;
   if (!filas.length) { box.innerHTML = h + '<p class="nota">Todavía no hay proyección: empieza a las 10:31 con la primera hoja válida de cada especie.</p>'; return; }
   const M = v => v == null ? '—' : ar(v / 1e6, v >= 1e8 ? 0 : 1);
   const cel = (d, f = ar) => d ? `<td class="ini">${f(d.visto)}</td><td><b>${f(d.med)}</b></td><td>${f(d.min)} – ${f(d.max)}</td>` : '<td class="ini">—</td><td>—</td><td>—</td>';
@@ -759,18 +759,18 @@ function glosarioProy() {
   const btn = `<p><button id="btnGlosario" type="button" class="${verGlosario ? 'on' : ''}">${verGlosario ? 'Ocultar' : '¿Qué es cada columna?'}</button></p>`;
   if (!verGlosario) return btn;
   return btn + `<div class="glosario">
-    <p class="nota">La tabla tiene cinco bloques, separados por una línea vertical. Los cuatro primeros miden lo mismo de distinta forma y tienen las mismas tres columnas: lo <b>visto</b> desde la apertura, lo que <b>resta</b> hasta las 17:00 según la proyección, y la <b>banda</b> mínimo–máximo de lo que resta.</p>
+    <p class="nota">La tabla tiene cinco bloques, separados por una línea vertical. Los cuatro primeros miden lo mismo de distinta forma y tienen las mismas tres columnas: lo <b>visto</b> desde la apertura, lo que <b>resta</b> hasta las 18:00 según la proyección, y la <b>banda</b> mínimo–máximo de lo que resta.</p>
     <h4>① Movimientos del precio medio</h4>
     <dl><dt>Qué mide</dt><dd>Cuántas veces cambió el precio medio del libro (el punto medio entre la mejor compra y la mejor venta). Es la actividad del libro, aunque no se cierre ninguna operación.</dd>
     <dt>Vistos</dt><dd>Cambios del medio desde la apertura hasta ahora.</dd>
-    <dt>Restan</dt><dd>Cambios que se esperan todavía hasta las 17:00 (valor central de la proyección).</dd>
+    <dt>Restan</dt><dd>Cambios que se esperan todavía hasta las 18:00 (valor central de la proyección).</dd>
     <dt>Banda</dt><dd>Mínimo y máximo esperado de lo que resta; en la historia cubre cerca del 78% de los casos.</dd></dl>
     <h4>② Operaciones</h4>
     <dl><dt>Qué mide</dt><dd>Operaciones concretadas. Una orden que barre varios niveles del libro cuenta como una sola.</dd>
-    <dt>Vistas · Restan · Banda</dt><dd>Hechas hasta ahora · las que se esperan hasta las 17:00 · su mínimo–máximo.</dd></dl>
+    <dt>Vistas · Restan · Banda</dt><dd>Hechas hasta ahora · las que se esperan hasta las 18:00 · su mínimo–máximo.</dd></dl>
     <h4>③ Monto ($ millones)</h4>
     <dl><dt>Qué mide</dt><dd>Pesos operados, en millones.</dd>
-    <dt>Visto · Resta · Banda</dt><dd>Operado hasta ahora · lo que se espera hasta las 17:00 · su mínimo–máximo. Acá conviene mirar la banda: una sola operación grande mueve mucho el total.</dd></dl>
+    <dt>Visto · Resta · Banda</dt><dd>Operado hasta ahora · lo que se espera hasta las 18:00 · su mínimo–máximo. Acá conviene mirar la banda: una sola operación grande mueve mucho el total.</dd></dl>
     <h4>④ Cantidad (acciones)</h4>
     <dl><dt>Qué mide</dt><dd>Acciones operadas.</dd>
     <dt>Vista · Resta · Banda</dt><dd>Igual que el monto, pero en cantidad de acciones en vez de pesos.</dd></dl>
@@ -791,7 +791,7 @@ async function cargarCierresAnteriores(hoy) {
   } catch (e) {}
 }
 
-// ---------- pantalla de CIERRE (se abre sola desde las 17:00; con ?fecha=AAAA-MM-DD muestra otro día) ----------
+// ---------- pantalla de CIERRE (se abre sola desde las 18:00, antes 17:00; con ?fecha=AAAA-MM-DD muestra otro día) ----------
 let cierreAuto = false;
 function datosCierre(tk) {
   const e = S[tk]; if (!e || !e.ops.length) return null;
@@ -875,7 +875,7 @@ function pintar() {
     sem.querySelector('span').textContent = !pn.conDato ? 'sin datos' : rojas >= 2 ? 'rojo' : rojas === 1 ? 'amarillo' : 'verde';
     for (const d of $('grilla').querySelectorAll('.card')) llenar(d, d.dataset.tk, pn);
     pintarAlertas(pn); pintarTodas(pn);
-    if (!cierreAuto && ahora >= 17 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
+    if (!cierreAuto && ahora >= 18 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
     pintarCierre(pn);
     if (!preAuto && modo === 'vivo' && ahora && ahora < 10 * 3600 + 40 * 60) { preAuto = true; $('pre').hidden = false; $('btnPre').classList.add('on'); }
     pintarPre(); pintarCarteras(); pintarTitulos(); pintarProy();
