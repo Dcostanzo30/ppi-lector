@@ -1,6 +1,6 @@
-# Carry del inversor de a pie — 18/12/2026
+# Carry del inversor de a pie — 21/12/2026
 
-Dólar mayorista de referencia: 1617.6793. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.08% de puntas medidas (127 lecturas) (= 2.48%).
+Dólar mayorista de referencia: 1617.6793. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.08% de puntas medidas (133 lecturas) (= 2.48%).
 
 ## Lecap, sin cobertura y cubierta con dólar futuro
 
@@ -26,16 +26,16 @@ Dólar mayorista de referencia: 1617.6793. Costo de ida y vuelta del cambio de d
 
 El neto es lo que deja, antes de que se mueva el dólar, pasar de dólares a pesos, prestar en caución y volver a dólares. Si el dólar sube más que ese neto, se pierde.
 
-## Alternativa que no pasa por pesos: soberanos largos en dólares (rueda 2026-12-17)
+## Alternativa que no pasa por pesos: soberanos largos en dólares (rueda 2026-12-18)
 
 Quien ya tiene dólares compra el bono en dólares (D) y no paga el cambio de moneda: solo 0,60% por comprar y 0,60% por vender. La TIR es la que rinde el bono si se mantiene hasta el vencimiento y se paga todo; el precio puede caer o subir mientras tanto.
 
 | Bono | TIR | Neto a 6 meses | Neto a 12 meses | Precio desde el 1.er dato | MEP implícito | MEP contra mayorista |
 |---|---|---|---|---|---|---|
-| AL30 | 13.6% | 5.6% | 12.4% | -5.4% (desde 2026-07-08) | 1646.84 | 1.8% |
-| AL35 | 13.4% | 5.5% | 12.2% | -15.3% (desde 2026-07-08) | 1659.29 | 2.6% |
-| AE38 | 14.3% | 6.0% | 13.1% | -14.8% (desde 2026-07-08) | 1652.32 | 2.1% |
-| AL41 | 13.0% | 5.3% | 11.8% | -16.7% (desde 2026-07-08) | 1655.64 | 2.3% |
+| AL30 | 14.5% | 6.1% | 13.3% | -6.5% (desde 2026-07-08) | 1662.91 | 2.8% |
+| AL35 | 13.2% | 5.4% | 12.0% | -14.1% (desde 2026-07-08) | 1655.55 | 2.3% |
+| AE38 | 14.0% | 5.8% | 12.8% | -13.8% (desde 2026-07-08) | 1663.06 | 2.8% |
+| AL41 | 12.9% | 5.2% | 11.7% | -16.2% (desde 2026-07-08) | 1672.1 | 3.4% |
 
 - *Neto:* TIR proporcional al plazo menos 1,2% de comisiones de compra y venta (sin la comisión de 0,70% sobre las rentas ni derechos de mercado).
 - *Precio desde el 1.er dato:* variación del precio del bono. Es el riesgo que no aparece en la TIR: cuando sube el riesgo país, el bono baja, aunque la TIR calculada suba.
