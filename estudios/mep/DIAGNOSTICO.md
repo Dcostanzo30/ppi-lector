@@ -1,20 +1,24 @@
-# Diagnóstico MEP — 2026-12-18 19:57
+# Diagnóstico MEP — 2026-12-21 11:36
 
-- GD30 INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "2026-12-18T18:45:04.17-03:00", "offers": [{"position": 1, "price": 0, "quantity": 0}], "bids": [{"position": 1))
-- GD30D INMEDIATA: compradora None vendedora 62.0
-- GD30C INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "2026-12-18T18:45:04.2-03:00", "offers": [{"position": 1, "price": 0, "quantity": 0}], "bids": [{"position": 1,))
-- GD30 A-24HS: compradora 856.4 vendedora 104000.0
-- GD30D A-24HS: compradora 47.52 vendedora 57.0
-- GD30C A-24HS: compradora None vendedora 56.33
-- AL30 INMEDIATA: compradora 86000.0 vendedora 89000.0
-- AL30D INMEDIATA: compradora 49.7 vendedora 54.0
-- AL30C INMEDIATA: compradora None vendedora 59.0
-- AL30 A-24HS: compradora 81250.0 vendedora 89000.0
-- AL30D A-24HS: compradora 51.5 vendedora 53.5
-- AL30C A-24HS: compradora 48.42 vendedora 54.75
+- GD30 INMEDIATA: compradora 90840.0 vendedora 90910.0
+- GD30D INMEDIATA: compradora 54.63 vendedora 54.67
+- GD30C INMEDIATA: compradora 51.73 vendedora 51.81
+- GD30 A-24HS: compradora 90890.0 vendedora 90940.0
+- GD30D A-24HS: compradora 54.64 vendedora 54.66
+- GD30C A-24HS: compradora 51.75 vendedora 51.79
+- AL30 INMEDIATA: compradora 87600.0 vendedora 87610.0
+- AL30D INMEDIATA: compradora 52.67 vendedora 52.68
+- AL30C INMEDIATA: compradora 49.88 vendedora 49.89
+- AL30 A-24HS: compradora 87650.0 vendedora 87670.0
+- AL30D A-24HS: compradora 52.66 vendedora 52.68
+- AL30C A-24HS: compradora 49.88 vendedora 49.89
 
-Filas de puntas: 12; de MEP/CCL: 4
-- GD30 MEP A-24HS: pagás 2188.55, cobrás 15.02, costo ida y vuelta 14466.496%
-- AL30 MEP INMEDIATA: pagás 1790.74, cobrás 1592.59, costo ida y vuelta 12.442%
-- AL30 MEP A-24HS: pagás 1728.16, cobrás 1518.69, costo ida y vuelta 13.792%
-- AL30 CCL A-24HS: pagás 1838.08, cobrás 1484.02, costo ida y vuelta 23.859%
+Filas de puntas: 12; de MEP/CCL: 8
+- GD30 MEP INMEDIATA: pagás 1664.1, cobrás 1661.61, costo ida y vuelta 0.15%
+- GD30 CCL INMEDIATA: pagás 1757.39, cobrás 1753.33, costo ida y vuelta 0.232%
+- GD30 MEP A-24HS: pagás 1664.35, cobrás 1662.82, costo ida y vuelta 0.092%
+- GD30 CCL A-24HS: pagás 1757.29, cobrás 1754.97, costo ida y vuelta 0.132%
+- AL30 MEP INMEDIATA: pagás 1663.38, cobrás 1662.87, costo ida y vuelta 0.03%
+- AL30 CCL INMEDIATA: pagás 1756.42, cobrás 1755.86, costo ida y vuelta 0.031%
+- AL30 MEP A-24HS: pagás 1664.83, cobrás 1663.82, costo ida y vuelta 0.061%
+- AL30 CCL A-24HS: pagás 1757.62, cobrás 1756.87, costo ida y vuelta 0.043%
