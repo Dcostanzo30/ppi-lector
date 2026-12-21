@@ -1,6 +1,6 @@
 # Fiscal: recaudación y gasto base caja
 
-Rehecho el 15/12/2026. Fuente: API de series de datos.gob.ar (Ministerio de Economía), mensual, millones de pesos. La recaudación sale con unos dos meses de atraso en esta API (ARCA la informa el primer día hábil del mes siguiente); el IMIG, con unos tres.
+Rehecho el 21/12/2026. Fuente: API de series de datos.gob.ar (Ministerio de Economía), mensual, millones de pesos. La recaudación sale con unos dos meses de atraso en esta API (ARCA la informa el primer día hábil del mes siguiente); el IMIG, con unos tres.
 
 ## Recaudación (ARCA), último mes: 10/2026
 
@@ -51,7 +51,7 @@ Método: el aguinaldo es medio haber/sueldo. **Control**: en cada diciembre cono
 | 2024 | 4.281.195 | 6.517.190 | 2.235.995 | 0,52 |
 | 2025 | 5.726.522 | 8.619.187 | 2.892.665 | 0,51 |
 
-**Estimación del aguinaldo de diciembre de 2026: $ 4,27 billones** (= último mes conocido 09/2026: 7.780.833 M, llevado a diciembre con el IPC ×1,067 (meses sin IPC todavía, con el último dato: 2026-11, 2026-12), por el exceso promedio de diciembre 2024, 2025: 0,51; 2023 queda afuera por la inflación de ese diciembre). Incluye solo jubilaciones contributivas y remuneraciones del SPN; no incluye otras prestaciones ni transferencias a provincias o universidades. Tipo: compromiso conocido en el monto, estimado en la fecha (se paga en la segunda quincena de diciembre). Estado: a confirmar con el IMIG de diciembre.
+**Estimación del aguinaldo de diciembre de 2026: $ 4,21 billones** (= último mes conocido 09/2026: 7.780.833 M, llevado a diciembre con el IPC ×1,053 (meses sin IPC todavía, con el último dato: 2026-12), por el exceso promedio de diciembre 2024, 2025: 0,51; 2023 queda afuera por la inflación de ese diciembre). Incluye solo jubilaciones contributivas y remuneraciones del SPN; no incluye otras prestaciones ni transferencias a provincias o universidades. Tipo: compromiso conocido en el monto, estimado en la fecha (se paga en la segunda quincena de diciembre). Estado: a confirmar con el IMIG de diciembre.
 
 ## Balanza energética y agro (INDEC, Intercambio Comercial Argentino; millones de US$)
 
