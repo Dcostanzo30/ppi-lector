@@ -1,18 +1,18 @@
 # Seguimiento de soberanos largos en dólares
 
-Última rueda: **2026-12-21**. Riesgo país: **785**. Brent: **US$ 90,61**.
+Última rueda: **2026-12-22**. Riesgo país: **793**. Brent: **US$ 91,09**.
 
 ## Soberanos en dólar MEP: precio / valor residual
 
-Rueda **2026-12-21** (cierre A-24HS). Valor residual cada 100 de nominal, según los flujos de la calculadora de PPI. El precio de BYMA incluye el interés corrido desde el último cupón: el cociente queda apenas por encima de la paridad limpia.
+Rueda **2026-12-22** (cierre A-24HS). Valor residual cada 100 de nominal, según los flujos de la calculadora de PPI. El precio de BYMA incluye el interés corrido desde el último cupón: el cociente queda apenas por encima de la paridad limpia.
 
 | Bono | Precio | Var. | Valor residual | Precio / valor residual |
 |---|---|---|---|---|
-| AL29D | 53,47 | -0,06% | 60,00 | 89,1% |
-| AL30D | 52,94 | 1,22% | 64,00 | 82,7% |
-| AL35D | 69,00 | 0,45% | 100,00 | 69,0% |
-| AE38D | 71,90 | 0,98% | 100,00 | 71,9% |
-| AL41D | 65,40 | 1,54% | 100,00 | 65,4% |
+| AL29D | 53,98 | 0,95% | 60,00 | 90,0% |
+| AL30D | 53,10 | 0,30% | 64,00 | 83,0% |
+| AL35D | 68,99 | -0,01% | 100,00 | 69,0% |
+| AE38D | 71,73 | -0,24% | 100,00 | 71,7% |
+| AL41D | 65,00 | -0,61% | 100,00 | 65,0% |
 
 ## Largos en foco
 
@@ -20,15 +20,16 @@ Precio en D en dólares (incluye interés corrido). TIR sobre ese precio. Parida
 
 | Bono | Precio D | Var. día | TIR | Paridad | MEP implícito | Monto D (US$) |
 |---|---|---|---|---|---|---|
-| **AE38** | 71,90 | 0,98% | 13,75% | 70,3% | 1.664,53 | 1.268.524 |
-| **AL41** | 65,40 | 1,54% | 12,56% | 64,4% | 1.667,43 | 489.168 |
-| AL35 | 69,00 | 0,45% | 13,07% | 67,7% | 1.672,46 | 1.483.199 |
-| AL30 | 52,94 | 1,22% | 13,71% | 82,4% | 1.670,95 | 60.963.341 |
+| **AE38** | 71,73 | -0,24% | 13,83% | 70,1% | 1.659,00 | 1.608.190 |
+| **AL41** | 65,00 | -0,61% | 12,70% | 64,0% | 1.666,15 | 377.451 |
+| AL35 | 68,99 | -0,01% | 13,08% | 67,7% | 1.665,17 | 2.211.766 |
+| AL30 | 53,10 | 0,30% | 13,52% | 82,7% | 1.664,22 | 61.001.059 |
 
 ## Últimas 15 ruedas: TIR de los tres en foco y riesgo país
 
 | Fecha | Riesgo país | Brent | TIR AE38 | TIR AL41 | TIR GD38 | Precio AE38D | Precio AL41D | Precio GD38D | Ley local AE38−GD38 | Ley local AL41−GD41 |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | 793 | 91,09 | 13,83% | 12,70% | —% | 71,73 | 65,00 | — | — | — |
 | 2026-12-21 | 785 | 90,61 | 13,75% | 12,56% | —% | 71,90 | 65,40 | — | — | — |
 | 2026-12-18 | 805 | 90,02 | 14,02% | 12,88% | 11,81% | 71,20 | 64,41 | 77,20 | 2,21 | 1,05 |
 | 2026-12-17 | 816 | 89,66 | 14,30% | 12,97% | 12,02% | 70,41 | 64,06 | 76,50 | 2,28 | 1,22 |
@@ -43,7 +44,6 @@ Precio en D en dólares (incluye interés corrido). TIR sobre ese precio. Parida
 | 2026-12-03 | 984 | 89,57 | 16,38% | 14,75% | 13,95% | 65,20 | 58,77 | 70,95 | 2,43 | 1,32 |
 | 2026-12-02 | 996 | 95,33 | 16,39% | 14,76% | 14,01% | 65,15 | 58,72 | 70,75 | 2,38 | 1,13 |
 | 2026-12-01 | 969 | 94,79 | 16,57% | 14,97% | 14,24% | 64,73 | 58,15 | 70,15 | 2,33 | 1,24 |
-| 2026-11-30 | 985 | 95,66 | 15,80% | 14,40% | 13,49% | 66,40 | 59,64 | 72,06 | 2,31 | 1,13 |
 
 Ley local = TIR del bono de ley argentina menos la de su par de ley Nueva York (puntos). Si se abre sin que suba el riesgo país, el mercado cobra más el riesgo de canje o reperfilamiento de ley local.
 
