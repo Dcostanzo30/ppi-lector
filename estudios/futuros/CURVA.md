@@ -1,18 +1,18 @@
-# Curva de dólar futuro — 22/12/2026
+# Curva de dólar futuro — 23/12/2026
 
 | Contrato | Vence | Días | Precio | Devaluación implícita | Anualizada |
 |---|---|---|---|---|---|
-| DLR/DIC26 | 2026-12-31 | 9 | 1629 | 0.07% | 2.8% |
-| DLR/ENE27 | 2027-01-30 | 39 | 1663 | 2.16% | 22.1% |
-| DLR/FEB27 | 2027-02-27 | 67 | 1694 | 4.06% | 24.2% |
-| DLR/MAR27 | 2027-04-01 | 100 | 1729.5 | 6.24% | 24.7% |
-| DLR/ABR27 | 2027-05-01 | 130 | 1763 | 8.3% | 25.1% |
-| DLR/MAY27 | 2027-06-01 | 161 | 1796.5 | 10.36% | 25.0% |
-| DLR/JUN27 | 2027-07-01 | 191 | 1830.5 | 12.45% | 25.1% |
-| DLR/JUL27 | 2027-07-31 | 221 | 1864.5 | 14.53% | 25.1% |
-| DLR/AGO27 | 2027-09-01 | 253 | 1906 | 17.08% | 25.6% |
-| DLR/SEP27 | 2027-10-01 | 283 | 1962.5 | 20.55% | 27.3% |
-| DLR/OCT27 | 2027-10-30 | 312 | 2040 | 25.32% | 30.2% |
-| DLR/NOV27 | 2027-12-01 | 344 | 2131 | 30.91% | 33.1% |
+| DLR/DIC26 | 2026-12-31 | 8 | 1630 | 0.14% | 6.6% |
+| DLR/ENE27 | 2027-01-30 | 38 | 1665 | 2.29% | 24.3% |
+| DLR/FEB27 | 2027-02-27 | 66 | 1695 | 4.13% | 25.1% |
+| DLR/MAR27 | 2027-04-01 | 99 | 1730.5 | 6.32% | 25.3% |
+| DLR/ABR27 | 2027-05-01 | 129 | 1764 | 8.37% | 25.5% |
+| DLR/MAY27 | 2027-06-01 | 160 | 1797.5 | 10.43% | 25.4% |
+| DLR/JUN27 | 2027-07-01 | 190 | 1832.5 | 12.58% | 25.6% |
+| DLR/JUL27 | 2027-07-31 | 220 | 1867 | 14.7% | 25.6% |
+| DLR/AGO27 | 2027-09-01 | 252 | 1907.5 | 17.19% | 25.8% |
+| DLR/SEP27 | 2027-10-01 | 282 | 1960 | 20.41% | 27.2% |
+| DLR/OCT27 | 2027-10-30 | 311 | 2035 | 25.02% | 30.0% |
+| DLR/NOV27 | 2027-12-01 | 343 | 2125 | 30.55% | 32.8% |
 
-Mayorista de referencia usado: 1627.8935 (2026-12-21). Devaluación implícita = precio del futuro / mayorista − 1. Vencimientos según la descripción del contrato en PPI (si falta, último día hábil del mes).
+Mayorista de referencia usado: 1627.707 (2026-12-22). Devaluación implícita = precio del futuro / mayorista − 1. Vencimientos según la descripción del contrato en PPI (si falta, último día hábil del mes).
