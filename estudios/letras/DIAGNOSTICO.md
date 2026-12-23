@@ -1,12 +1,12 @@
-# Diagnóstico Lecap — 2026-12-22 21:48
+# Diagnóstico Lecap — 2026-12-23 18:32
 
 Letras encontradas (S/T, pesos): 6 -> ['S16A7', 'S16F7', 'S16L7', 'S26F7', 'S29E7', 'S31G7']
 
-- S16A7: vence 2027-04-16, paga 109.865 por 100, 7 días de historia
-- S16F7: vence 2027-02-16, paga 105.668 por 100, 17 días de historia
-- S16L7: vence 2027-07-16, paga 120.444 por 100, 17 días de historia
-- S26F7: vence 2027-02-26, paga 108.368 por 100, 35 días de historia
-- S29E7: vence 2027-01-29, paga 111.414 por 100, 78 días de historia
-- S31G7: vence 2027-08-31, paga 124.487 por 100, 7 días de historia
+- S16A7: vence 2027-04-16, paga 109.865 por 100, 8 días de historia
+- S16F7: vence 2027-02-16, paga 105.668 por 100, 18 días de historia
+- S16L7: vence 2027-07-16, paga 120.444 por 100, 18 días de historia
+- S26F7: vence 2027-02-26, paga 108.368 por 100, 36 días de historia
+- S29E7: vence 2027-01-29, paga 111.414 por 100, 79 días de historia
+- S31G7: vence 2027-08-31, paga 124.487 por 100, 8 días de historia
 
-Filas de tasa: 161
+Filas de tasa: 167
