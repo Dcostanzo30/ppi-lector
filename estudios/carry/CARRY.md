@@ -1,6 +1,6 @@
-# Carry del inversor de a pie — 22/12/2026
+# Carry del inversor de a pie — 23/12/2026
 
-Dólar mayorista de referencia: 1627.8935. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.08% de puntas medidas (142 lecturas) (= 2.48%).
+Dólar mayorista de referencia: 1627.8935. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.08% de puntas medidas (150 lecturas) (= 2.48%).
 
 ## Lecap, sin cobertura y cubierta con dólar futuro
 
