@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-12-22 21:50
+# Diagnóstico cauciones — 2026-12-23 18:32
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -16,10 +16,10 @@ Muestra de registros crudos (para ajustar la lectura):
 - DOLAR8: {"ticker": "DOLAR8", "description": "DOLAR 8", "currency": "Dolares billete | MEP", "type": "CAUCIONES", "market": "BYMA", "isin": null, "cajaValoresCode": 0, "nominalInPrice": 1}
 - Subyacentes de los instrumentos encontrados: {'?': 18}
 - Con precio actual: 18; sin precio: 0 []
-- Filas de historia diaria: 1600
+- Filas de historia diaria: 1606
 Muestra de precios actuales crudos:
-- DOLAR1: {"date": "2026-12-22T17:00:00.475-03:00", "price": 0.1, "volume": 1170092167.35, "openingPrice": 0.9, "max": 1.5, "min": 0.1, "previousClose": 0.15, "marketChange": -0.05, "marketChangePercent": "-33.33%"}
+- DOLAR1: {"date": "2026-12-22T17:00:00.477-03:00", "price": 0.1, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.15, "marketChange": -0.05, "marketChangePercent": "0%"}
 - DOLAR2: {"date": "2026-12-21T17:00:00.567-03:00", "price": 0.15, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.85, "marketChangePercent": "0%"}
 - DOLAR3: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.44, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1.4, "marketChange": -0.96, "marketChangePercent": "0%"}
 - DOLAR4: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.18, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.4, "marketChange": -0.22, "marketChangePercent": "0%"}
-- DOLAR5: {"date": "2026-12-18T17:00:00.46-03:00", "price": 1, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1.25, "marketChange": -0.25, "marketChangePercent": "0%"}
+- DOLAR5: {"date": "2026-12-23T17:00:00.505-03:00", "price": 0.4, "volume": 1180751271.62, "openingPrice": 0.74, "max": 1.3, "min": 0.3, "previousClose": 0.74, "marketChange": -0.34, "marketChangePercent": "-46.09%"}
