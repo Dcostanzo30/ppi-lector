@@ -1,6 +1,6 @@
 # Semáforo de riesgo político
 
-Al 21/12/2026: **sin alerta** — 0 de 4 condiciones encendidas (riesgo país 785, brecha CCL–MEP 5,56%).
+Al 22/12/2026: **sin alerta** — 0 de 4 condiciones encendidas (riesgo país 793, brecha CCL–MEP 5,34%).
 
 | Condición | Hoy |
 |---|---|
@@ -53,12 +53,12 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 | 10/08/2026 | 3 | 465 | 6,2% | 83,2% | -3,4% | -23,8% | — |
 | 19/08/2026 | 2 | 517 | -1,4% | 65,4% | 3,1% | -23,3% | — |
 | 15/09/2026 | 1 | 506 | 20,8% | 87,2% | -8,4% | -18,5% | — |
-| 22/09/2026 | 5 | 555 | 21,4% | —% | -7,7% | —% | — |
+| 22/09/2026 | 5 | 555 | 21,4% | 42,9% | -7,7% | -14,0% | — |
 | 01/10/2026 | 2 | 636 | 23,7% | —% | -7,9% | —% | — |
 | 14/10/2026 | 1 | 611 | 35,8% | —% | -14,9% | —% | — |
 | 30/10/2026 | 6 | 787 | 26,6% | —% | -6,8% | —% | — |
 | 18/11/2026 | 1 | 848 | -5,1% | —% | 10,7% | —% | — |
-| 20/11/2026 | 1 | 1.070 | —% | —% | —% | —% | — |
+| 20/11/2026 | 1 | 1.070 | -25,9% | —% | 14,2% | —% | — |
 | 25/11/2026 | 1 | 1.067 | —% | —% | —% | —% | — |
 | 03/12/2026 | 1 | 984 | —% | —% | —% | —% | — |
 
@@ -66,7 +66,7 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 
 | | Días | RP +20d (media) | Prob. RP +10% en 20d | Panel +20d (media) | Panel +60d (media) |
 |---|---|---|---|---|---|
-| En alerta | 66 | 1,0% | 21% | 2,7% | 13,9% |
+| En alerta | 67 | 0,6% | 21% | 2,9% | 13,4% |
 | Sin alerta | 1858 | 2,3% | 22% | 2,7% | 8,2% |
 
 Para cada elección: ¿estaba encendido el semáforo en los 20 días hábiles previos?
