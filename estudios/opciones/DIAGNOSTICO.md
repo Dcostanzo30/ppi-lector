@@ -1,4 +1,4 @@
-# Diagnóstico opciones — 2026-12-23 21:59
+# Diagnóstico opciones — 2026-12-24 18:34
 
 - OPCIONES mercado='': 1210 nuevos
 - OPCIONES mercado='BYMA': 0 nuevos

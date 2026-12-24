@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-12-23 21:57
+# Diagnóstico cauciones — 2026-12-24 18:32
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -22,4 +22,4 @@ Muestra de precios actuales crudos:
 - DOLAR2: {"date": "2026-12-21T17:00:00.567-03:00", "price": 0.15, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.85, "marketChangePercent": "0%"}
 - DOLAR3: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.44, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1.4, "marketChange": -0.96, "marketChangePercent": "0%"}
 - DOLAR4: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.18, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.4, "marketChange": -0.22, "marketChangePercent": "0%"}
-- DOLAR5: {"date": "2026-12-23T17:00:00.505-03:00", "price": 0.4, "volume": 1180751271.62, "openingPrice": 0.74, "max": 1.3, "min": 0.3, "previousClose": 0.74, "marketChange": -0.34, "marketChangePercent": "-46.09%"}
+- DOLAR5: {"date": "2026-12-23T17:00:00.507-03:00", "price": 0.4, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.74, "marketChange": -0.34, "marketChangePercent": "0%"}
