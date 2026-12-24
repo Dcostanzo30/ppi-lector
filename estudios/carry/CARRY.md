@@ -1,17 +1,17 @@
-# Carry del inversor de a pie — 23/12/2026
+# Carry del inversor de a pie — 24/12/2026
 
-Dólar mayorista de referencia: 1629.2208. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.09% de puntas medidas (153 lecturas) (= 2.48%).
+Dólar mayorista de referencia: 1629.2208. Costo de ida y vuelta del cambio de dólares por bonos: 2.4% de comisiones + 0.09% de puntas medidas (158 lecturas) (= 2.49%).
 
 ## Lecap, sin cobertura y cubierta con dólar futuro
 
 | Letra | Vence | Días | TEA Lecap | Suba máx. del dólar sin perder (sin cobertura) | Futuro usado | Devaluación implícita | Cubierta bruta | Costos | **Cubierta neta** | Días para cubrir costos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S16A7 | 2027-04-16 | 114 | 28.1% | 4.86% | DLR/ABR27 | 8.27% | -0.22% | 4.15% | **-4.37%** | nunca |
-| S16F7 | 2027-02-16 | 55 | 25.6% | 0.45% | DLR/FEB27 | 4.04% | -0.52% | 4.15% | **-4.68%** | nunca |
-| S16L7 | 2027-07-16 | 205 | 31.0% | 12.94% | DLR/JUL27 | 14.59% | 1.55% | 4.15% | **-2.6%** | 546 |
-| S26F7 | 2027-02-26 | 65 | 25.9% | 1.11% | DLR/FEB27 | 4.04% | 0.14% | 4.15% | **-4.02%** | 1966 |
-| S29E7 | 2027-01-29 | 37 | 20.4% | -1.1% | DLR/ENE27 | 2.2% | -0.29% | 4.15% | **-4.44%** | nunca |
-| S31G7 | 2027-08-31 | 251 | 32.1% | 17.54% | DLR/AGO27 | 17.08% | 3.44% | 4.15% | **-0.71%** | 301 |
+| S16A7 | 2027-04-16 | 114 | 28.1% | 4.85% | DLR/ABR27 | 8.27% | -0.22% | 4.16% | **-4.38%** | nunca |
+| S16F7 | 2027-02-16 | 55 | 25.6% | 0.44% | DLR/FEB27 | 4.04% | -0.52% | 4.16% | **-4.68%** | nunca |
+| S16L7 | 2027-07-16 | 205 | 31.0% | 12.94% | DLR/JUL27 | 14.59% | 1.55% | 4.16% | **-2.61%** | 547 |
+| S26F7 | 2027-02-26 | 65 | 25.9% | 1.1% | DLR/FEB27 | 4.04% | 0.14% | 4.16% | **-4.03%** | 1969 |
+| S29E7 | 2027-01-29 | 37 | 20.4% | -1.11% | DLR/ENE27 | 2.2% | -0.29% | 4.16% | **-4.45%** | nunca |
+| S31G7 | 2027-08-31 | 251 | 32.1% | 17.53% | DLR/AGO27 | 17.08% | 3.44% | 4.16% | **-0.72%** | 301 |
 
 - *Suba máxima del dólar sin perder:* cuánto puede subir el dólar en el período (hasta el vencimiento) para que la Lecap sin cobertura, ya descontados los costos, no rinda menos que haber quedado en dólares.
 - *Cubierta bruta / neta:* resultado en dólares, en el período, de comprar la Lecap y fijar el precio de vuelta con el futuro del vencimiento igual o inmediato posterior. La neta resta los costos.
@@ -20,9 +20,9 @@ Dólar mayorista de referencia: 1629.2208. Costo de ida y vuelta del cambio de d
 
 | Plazo | Rinde en pesos | Comisión PPI | Costo de cambio | **Neto en pesos de ida y vuelta** |
 |---|---|---|---|---|
-| 7 días | 0.45% | 0.05% | 2.48% | **-2.08%** |
-| 30 días | 1.95% | 0.20% | 2.48% | **-0.74%** |
-| 90 días | 5.84% | 0.60% | 2.48% | **2.76%** |
+| 7 días | 0.45% | 0.05% | 2.49% | **-2.08%** |
+| 30 días | 1.95% | 0.20% | 2.49% | **-0.74%** |
+| 90 días | 5.84% | 0.60% | 2.49% | **2.75%** |
 
 El neto es lo que deja, antes de que se mueva el dólar, pasar de dólares a pesos, prestar en caución y volver a dólares. Si el dólar sube más que ese neto, se pierde.
 
