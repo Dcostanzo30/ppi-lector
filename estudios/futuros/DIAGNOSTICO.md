@@ -1,4 +1,4 @@
-# Diagnóstico futuros — 2026-12-23 18:32
+# Diagnóstico futuros — 2026-12-23 21:52
 
 Ingreso a PPI correcto.
 
@@ -34,4 +34,4 @@ Ingreso a PPI correcto.
   - MAI.ROS/JUN27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - MAI.ROS/MAR27/JUL27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
 - Vencimientos tomados de PPI: 135 contratos
-- Filas de historia diaria (DLR simples): 1256
+- Filas de historia diaria (DLR simples): 1244
