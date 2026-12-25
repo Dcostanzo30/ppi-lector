@@ -51,11 +51,11 @@ Meta de reservas netas de fin de diciembre (tipos del programa): **-4,1**. Últi
 | Paso | Miles de millones de US$ |
 |---|---|
 | Netas del último balance (2026-12-15) | -3,36 |
-| + Compras del BCRA ya publicadas después del balance (hasta 2026-12-15) | 0,00 |
+| + Compras del BCRA ya publicadas después del balance (hasta 2026-12-21) | 0,32 |
 | + Pagos comprometidos que bajan las netas () | 0,00 |
-| + Resto (lo que se fue por otros lados): -0,145 por semana × 2,3 semanas | -0,33 |
-| **= Netas a fin de año si el BCRA no compra más** | **-3,69** |
-| Netas a fin de año al ritmo de compras de las últimas 8 semanas (0,149 por semana) | -3,35 |
+| + Resto (lo que se fue por otros lados): -0,145 por semana × 1,4 semanas | -0,21 |
+| **= Netas a fin de año si el BCRA no compra más** | **-3,25** |
+| Netas a fin de año al ritmo de compras de las últimas 8 semanas (0,149 por semana) | -3,04 |
 
 **Para llegar a la meta, el BCRA tiene que comprar unos US$ 0 millones por semana** de acá a fin de año (viene comprando US$ 149 millones por semana). Al ritmo actual llega.
 
