@@ -1,3 +1,16 @@
-# Diagnóstico MEP — 2026-12-25 16:49
+# Diagnóstico MEP — 2026-12-25 18:44
 
-No se pudo ingresar: JSONDecodeError Expecting value: line 1 column 1 (char 0)
+- GD30 INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- GD30D INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- GD30C INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- GD30 A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- GD30D A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- GD30C A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- AL30 INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- AL30D INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- AL30C INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- AL30 A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- AL30D A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+- AL30C A-24HS: compradora None vendedora None  (libro vacío ({"date": "0001-01-01T00:53:00-03:00", "offers": [], "bids": []}))
+
+Filas de puntas: 12; de MEP/CCL: 0
