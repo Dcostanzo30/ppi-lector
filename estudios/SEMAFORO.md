@@ -1,6 +1,6 @@
 # Semáforo de riesgo político
 
-Al 23/12/2026: **sin alerta** — 1 de 4 condiciones encendidas (riesgo país 792, brecha CCL–MEP 5,66%).
+Al 24/12/2026: **sin alerta** — 1 de 4 condiciones encendidas (riesgo país 791, brecha CCL–MEP -9,20%).
 
 | Condición | Hoy |
 |---|---|
@@ -59,14 +59,14 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 | 30/10/2026 | 6 | 787 | 26,6% | —% | -6,8% | —% | — |
 | 18/11/2026 | 1 | 848 | -5,1% | —% | 10,7% | —% | — |
 | 20/11/2026 | 1 | 1.070 | -25,9% | —% | 14,2% | —% | — |
-| 25/11/2026 | 1 | 1.067 | —% | —% | —% | —% | — |
+| 25/11/2026 | 1 | 1.067 | -25,9% | —% | 11,4% | —% | — |
 | 03/12/2026 | 1 | 984 | —% | —% | —% | —% | — |
 
 ## ¿Sirve? (días en alerta contra el resto)
 
 | | Días | RP +20d (media) | Prob. RP +10% en 20d | Panel +20d (media) | Panel +60d (media) |
 |---|---|---|---|---|---|
-| En alerta | 67 | 0,6% | 21% | 2,9% | 12,9% |
+| En alerta | 68 | 0,2% | 21% | 3,0% | 12,4% |
 | Sin alerta | 1859 | 2,3% | 22% | 2,7% | 8,2% |
 
 Para cada elección: ¿estaba encendido el semáforo en los 20 días hábiles previos?
