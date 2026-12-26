@@ -1,0 +1,7 @@
+ticker,tipo,plazo,moneda,price,volume,openingPrice,max,min,operaciones,nominales,hora_ultima
+CX1LC.SB,ON,INMEDIATA,Dólares CCL,0,0,0,0,0,0,0,
+CX1LC,ON,INMEDIATA,Dólares CCL,0,0,0,0,0,0,0,
+CX1LD.SB,ON,INMEDIATA,Dólares MEP,0,0,0,0,0,0,0,
+CX1LD,ON,INMEDIATA,Dólares MEP,0,0,0,0,0,0,0,
+CXS1L.SB,ON,INMEDIATA,Pesos,0,0,0,0,0,0,0,
+CXS1L,ON,INMEDIATA,Pesos,0,0,0,0,0,0,0,
