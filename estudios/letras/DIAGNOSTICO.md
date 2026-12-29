@@ -1,4 +1,4 @@
-# Diagnóstico Lecap — 2026-12-28 18:32
+# Diagnóstico Lecap — 2026-12-29 00:16
 
 Letras encontradas (S/T, pesos): 6 -> ['S16A7', 'S16F7', 'S16L7', 'S26F7', 'S29E7', 'S31G7']
 
