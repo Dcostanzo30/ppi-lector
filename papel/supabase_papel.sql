@@ -27,22 +27,25 @@ create table if not exists public.papel_ops (
   creado   timestamptz not null default now(),
   grupo    uuid not null,
   n        smallint not null,
-  cartera  text not null check (cartera ~ '^[A-Z][A-Z0-9]{0,5}$'),
-  tipo     text not null check (tipo in ('APERTURA','COMPRA','VENTA')),
+  cuenta   text not null check (cuenta in ('ROTACION','A','B','C','D')),   -- ROTACION: la cuenta propia; A a D: ventas de las carteras originales
+  cartera  text check (cartera ~ '^[A-Z][A-Z0-9]{0,5}$'),
+  tipo     text not null check (tipo in ('APORTE','RETIRO','CAMBIO','COMPRA','VENTA')),
   especie  text,
   cantidad numeric,
   precio   numeric,
-  monto    numeric not null check (monto > 0),
-  costo    numeric not null default 0 check (costo >= 0),
+  moneda   text check (moneda in ('USD','ARS')),
+  costo    numeric not null default 0 check (costo >= 0),   -- comisión, en la moneda de la especie
+  usd      numeric not null default 0,                      -- movimiento del efectivo en dólares
+  ars      numeric not null default 0,                      -- movimiento del efectivo en pesos
+  mep      numeric check (mep > 0),                         -- MEP del momento, para medir en dólares
   detalle  jsonb,
   unique (grupo, n),
-  check (tipo = 'APERTURA' or (especie is not null and cantidad > 0 and precio > 0))
+  check (tipo not in ('COMPRA','VENTA') or (cartera is not null and especie is not null and moneda is not null and cantidad > 0 and precio > 0))
 );
-create unique index if not exists papel_una_apertura on public.papel_ops (cartera) where tipo = 'APERTURA';
 alter table public.papel_ops enable row level security;
 revoke all on public.papel_ops from anon, authenticated;
 grant select on public.papel_ops to anon, authenticated;
-grant insert (grupo, n, cartera, tipo, especie, cantidad, precio, monto, costo, detalle) on public.papel_ops to authenticated;
+grant insert (grupo, n, cuenta, cartera, tipo, especie, cantidad, precio, moneda, costo, usd, ars, mep, detalle) on public.papel_ops to authenticated;
 drop policy if exists papel_leer on public.papel_ops;
 create policy papel_leer on public.papel_ops for select to anon, authenticated using (true);
 drop policy if exists papel_anotar on public.papel_ops;
