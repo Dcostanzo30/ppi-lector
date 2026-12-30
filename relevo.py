@@ -70,6 +70,7 @@ def _resto(m, tk):
             fecha, acum = str(m.get("Date", "")), num(m.get("VolumeTotalAmount"))
             _xp[tk] = {"p": p, "var": num(m.get("VarDay")), "fecha": fecha, "acum": acum}
             _xpc.add(tk); _xf.add(tk)
+            _a_papel(tk, fecha, p, num(m.get("VolumeAmount")) or 0.0)
             if tk in ANCHO:
                 nom = num(m.get("VolumeAmount")) or 0.0
                 clave = f"W|{tk}|{fecha}|{p}|{nom}|{acum}"
@@ -90,6 +91,21 @@ def _resto(m, tk):
         _xl[tk] = {l: [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get(k) or [])[:5] if isinstance(n, dict)]
                    for l, k in (("bids", "Bids"), ("offers", "Offers"))}
         _xlc.add(tk); _lt[tk] = time.time()
+
+
+_papel = None   # órdenes de práctica (papel_ejecutor.py)
+
+
+def _a_papel(tk, fecha, p, nom):
+    """Avisa cada operación a las órdenes de práctica, con quién vino a buscar el precio (C compra, V venta). Nunca frena al lector."""
+    if _papel is None or tk not in _papel.activos:
+        return
+    try:
+        lb = _xl.get(tk) or _libro.get(tk) or {}
+        bc, bv = (lb.get("bids") or [[None]])[0][0], (lb.get("offers") or [[None]])[0][0]
+        _papel.operacion(tk, fecha, p, nom, "C" if bv and p >= bv else "V" if bc and p <= bc else "M")
+    except Exception:
+        pass
 
 
 _lt = {}      # ticker -> hora en que llegó su último libro
@@ -225,6 +241,7 @@ def recibir(crudo):
                     _ult[tk] = {"p": p, "var": num(m.get("VarDay")), "maxd": num(m.get("MaxDay")), "mind": num(m.get("MinDay")),
                                 "acum": num(m.get("VolumeTotalAmount")), "fecha": str(m.get("Date", ""))}
                     _ult_cambio.add(tk)
+                    _a_papel(tk, str(m.get("Date", "")), p, num(m.get("VolumeAmount")) or 0.0)
             else:
                 _libro[tk] = {"bids": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Bids") or [])[:5] if isinstance(n, dict)],
                               "offers": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Offers") or [])[:5] if isinstance(n, dict)]}
@@ -261,7 +278,9 @@ def recibir(crudo):
         _vistas.add(clave)
         if proyeccion_vivo and tipo == "ACCIONES":
             proyeccion_vivo.operacion(tk, fecha, num(m.get("VolumeCurrency")) or 0.0, nom)
-        if p: _abrio.add(tk)
+        if p:
+            _abrio.add(tk)
+            _a_papel(tk, fecha, p, nom)
         try:
             ts = datetime.fromisoformat(fecha).replace(tzinfo=None)
         except ValueError:
@@ -397,7 +416,8 @@ if ACTIVO:
         threading.Thread(target=_enviar_resto, daemon=True).start()
     try:      # órdenes de práctica con precio (papel_ejecutor.py): solo lee los libros; no manda nada al mercado
         import papel_ejecutor
-        threading.Thread(target=papel_ejecutor.correr, args=(URL, _cab, requests.Session(), _libro_con_hora), daemon=True).start()
+        _papel = papel_ejecutor.Ejecutor(URL, _cab, requests.Session(), _libro_con_hora)
+        threading.Thread(target=papel_ejecutor.correr, args=(_papel,), daemon=True).start()
     except Exception as e:
         print("órdenes de práctica: no se pudo cargar:", str(e)[:100], flush=True)
     print("relevo: activo (Supabase)", flush=True)
