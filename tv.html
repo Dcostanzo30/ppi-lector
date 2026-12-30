@@ -110,6 +110,8 @@ canvas{display:block;width:100%}
 .glosario dd{margin:0}
 .glosario h4{margin:12px 0 2px;font-size:15px}
 
+#papLibro{padding:8px 4px}
+#papLibro th,#papLibro td{padding:5px 4px;letter-spacing:0;white-space:nowrap}
 /* panel de configuración */
 .config{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px;max-width:720px}
 .config label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
@@ -900,8 +902,13 @@ const opcs = L => L.map(t => `<option>${t}</option>`).join('');
 const GRUPOS = [['Acciones en pesos', 'ACCIONES', 'ARS'], ['Acciones en dólar MEP', 'ACCIONES', 'MEP'], ['CEDEAR en pesos', 'CEDEARS', 'ARS'], ['CEDEAR en dólar MEP', 'CEDEARS', 'MEP'], ['Bonos en dólar MEP', 'BONOS', 'MEP'], ['Bonos en pesos', 'BONOS', 'ARS'], ['Letras en pesos', 'LETRAS', 'ARS'], ['Obligaciones negociables en dólar MEP', 'ON', 'MEP']];
 const opEsp = () => '<option value="">(ninguno)</option>' + GRUPOS.map(([n, tp, m]) => { const L = Object.keys(PADRON).filter(k => PADRON[k].vigente && PADRON[k].tipo === tp && PADRON[k].moneda === m).sort(); return L.length ? `<optgroup label="${n}">${opcs(L)}</optgroup>` : ''; }).join('');
 const tengo = () => { const { cta, base } = estadoPapel(), L = []; for (const c of Object.values(cta.car)) for (const [t, p] of Object.entries(c.pos)) L.push({ cuenta: 'ROTACION', car: c.id, tk: t, cant: p.cant }); for (const b of Object.values(base)) for (const [t, p] of Object.entries(b.pos)) L.push({ cuenta: b.id, car: b.id, tk: t, cant: p.cant }); return L; };
-const opCartera = cta => { let n = 1; while (cta.car['R' + n]) n++; return `<option value="R${n}">Abrir nueva: R${n}</option>${Object.values(cta.car).map(c => `<option value="${escP(c.id)}">Sumar a ${escP(c.id)} (${escP(Object.keys(c.pos).join(' + ') || 'cerrada')})</option>`).join('')}`; };
-const CAMPOS = (v, todo) => `<div id="papInfo" class="nota" style="font-size:14px"></div><label>Tipo de orden<select id="papTipo"><option value="MERCADO">A precio de mercado: se ejecuta ya</option><option value="PRECIO">Con precio: espera hasta que se alcance</option></select></label>
+const opCartera = cta => {
+  const C = {}; for (const c of Object.values(cta.car)) C[c.id] = Object.keys(c.pos);
+  for (const o of vivas()) if (o.cuenta === 'ROTACION' && o.lado === 'COMPRA') { const L = C[o.cartera] ??= []; if (!L.includes(o.especie)) L.push(o.especie + ' en orden'); }
+  let n = 1; const usadas = new Set([...Object.keys(C), ...ORDENES.map(o => o.cartera)]); while (usadas.has('R' + n)) n++;
+  return `<option value="R${n}">Abrir nueva: R${n}</option>${Object.entries(C).map(([id, L]) => `<option value="${escP(id)}">Sumar a ${escP(id)} (${escP([...new Set(L)].join(' + ') || 'cerrada')})</option>`).join('')}`;
+};
+const CAMPOS = (v, todo) => `<div id="papInfo" class="nota" style="font-size:14px"></div><label>Tipo de orden<select id="papTipo"><option value="MERCADO">A precio de mercado: se ejecuta ya</option><option value="PRECIO">Con precio: uno solo, y espera hasta que se alcance</option></select></label>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Cantidad a ${v}<input id="papNum" inputmode="decimal" autocomplete="off"></label><label id="papLimL" hidden>${todo ? 'Precio mínimo' : 'Precio máximo'}<input id="papLim" inputmode="decimal" autocomplete="off"></label></div>
   <label id="papVigL" hidden>Vigencia<select id="papVig"><option value="DIA">Por el día</option><option value="CANC">Hasta que la cancele</option></select></label>${todo ? '<div><button id="papTodo" type="button">Todo lo que tengo</button></div>' : ''}<div id="papLibro" class="todas" style="margin:0"></div>`;
 const conPrecio = () => $('papTipo')?.value === 'PRECIO';
@@ -913,11 +920,12 @@ function pintarOrden(ya) {
   const venta = $('papQue').value === 'VENDER', y = venta ? enVenta() : null, tk = venta ? y?.tk : $('papAct').value;
   for (const k of ['papLimL', 'papVigL']) { $(k).hidden = !conPrecio(); $(k).style.display = conPrecio() ? '' : 'none'; }
   if (!tk) { $('papInfo').textContent = 'Elegí el activo.'; $('papLibro').innerHTML = ''; return; }
-  const us = monDe(tk) === 'USD' ? 'US$ ' : '$ ', u = ultimoP(tk), lb = libroDe(tk), lado = venta ? 'VENTA' : 'COMPRA', q = numAr($('papNum').value), L = conPrecio() ? numAr($('papLim').value) : NaN, pf = v => ar(v, Math.min(4, Math.max(dc(v), (String(v).split('.')[1] || '').length)));
-  $('papInfo').innerHTML = `${venta ? `Tenés <b>${ar(y.cant)}</b> de ${escP(tk)}${enOrden(y.cuenta, y.car, tk) ? ` (${ar(enOrden(y.cuenta, y.car, tk))} ya en órdenes de venta)` : ''}. ` : ''}Último precio: <b>${u == null ? 's/d' : us + pf(u)}</b>${cadaDe(tk) === 100 ? ' cada 100 nominales' : ''}. ${sinLibro(tk) ? 'Sin libro reciente.' : `Libro recibido hace ${Math.round((Date.now() - LIBRO_T[tk]) / 1000)} s.`}`;
+  if (!COMPLETAS.has(tk) && PADRON[tk]) cargarAncho(tk);
+  const us = monDe(tk) === 'USD' ? 'US$ ' : '$ ', u = ultimoP(tk), uo = S[tk]?.ops.at(-1), lb = libroDe(tk), lado = venta ? 'VENTA' : 'COMPRA', q = numAr($('papNum').value), L = conPrecio() ? numAr($('papLim').value) : NaN, pf = v => ar(v, Math.min(4, Math.max(dc(v), (String(v).split('.')[1] || '').length)));
+  $('papInfo').innerHTML = `${venta ? `Tenés <b>${ar(y.cant)}</b> de ${escP(tk)}${enOrden(y.cuenta, y.car, tk) ? ` (${ar(enOrden(y.cuenta, y.car, tk))} ya en órdenes de venta)` : ''}. ` : ''}Última operación: <b>${u == null ? 's/d' : us + pf(u)}</b>${uo?.n ? ` por ${ar(uo.n)} a las ${hhmmss(uo.t)}` : ''}${cadaDe(tk) === 100 ? ' cada 100 nominales' : ''}. ${sinLibro(tk) ? 'Sin libro reciente.' : `Libro recibido hace ${Math.round((Date.now() - LIBRO_T[tk]) / 1000)} s.`}`;
   const p = q >= 1 ? barrer(tk, lado, { cant: Math.floor(q), lim: L > 0 ? L : null }) : null, ren = (venta ? lb?.bids : lb?.offers) || [], toma = new Map(p?.det || []);
-  if (!ren.length) { $('papLibro').innerHTML = `<p class="nota">No hay ${venta ? 'compradores' : 'vendedores'} en el libro.</p>`; return; }
-  $('papLibro').innerHTML = `<table><thead><tr><th>${venta ? 'Te compran a' : 'Te venden a'}</th><th>Cantidad</th><th>Toma tu orden</th></tr></thead><tbody>${ren.map(([a, b]) => `<tr class="${toma.has(a) ? 'sel' : ''}"><td data-px="${a}">${us}${pf(a)}</td><td>${ar(b)}</td><td>${toma.has(a) ? '<b>' + ar(toma.get(a)) + '</b>' : '—'}</td></tr>`).join('')}</tbody></table>${p ? `<p class="nota">${p.cant ? `Precio promedio ${us}${ar(p.precio, 3)}. ${venta ? 'Cobrás' : 'Pagás'} ${us}${ar(venta ? p.monto - p.costo : p.monto + p.costo, 2)} con comisión.` : 'A ese precio hoy no hay contraparte: la orden queda esperando.'}${p.cant && p.corto ? conPrecio() ? ` Se ejecutan ya ${ar(p.cant)} de ${ar(Math.floor(q))}; el resto queda esperando.` : ` Se ejecutan ${ar(p.cant)} de ${ar(Math.floor(q))}: el libro no muestra más.` : ''}</p>` : ''}`;
+  const B = lb?.bids || [], O = lb?.offers || [], cel = (x, mio) => { const k = mio && x ? toma.get(x[0]) : 0; return { p: x ? `<span${mio ? ` data-px="${x[0]}" style="cursor:pointer"` : ''}>${pf(x[0])}</span>` : '', q: x ? ar(x[1]) + (k ? ` <b>(${ar(k)})</b>` : '') : '' }; };
+  $('papLibro').innerHTML = `<table><thead><tr><th style="text-align:right">Cantidad</th><th>Compran</th><th>Venden</th><th>Cantidad</th></tr></thead><tbody>${[0, 1, 2, 3, 4].filter(k => B[k] || O[k]).map(k => { const b = cel(B[k], venta), o = cel(O[k], !venta); return `<tr><td style="text-align:right;font:inherit;font-family:var(--f-dat);font-size:14px;color:inherit;cursor:default">${b.q}</td><td>${b.p}</td><td>${o.p}</td><td>${o.q}</td></tr>`; }).join('')}</tbody></table>${ren.length ? '' : `<p class="nota">No hay ${venta ? 'compradores' : 'vendedores'} en el libro.</p>`}${p ? `<p class="nota">${p.cant ? `Precio promedio ${us}${ar(p.precio, 3)}. ${venta ? 'Cobrás' : 'Pagás'} ${us}${ar(venta ? p.monto - p.costo : p.monto + p.costo, 2)} con comisión.` : 'A ese precio hoy no hay contraparte: la orden queda esperando.'}${p.cant && p.corto ? conPrecio() ? ` Se ejecutan ya ${ar(p.cant)} de ${ar(Math.floor(q))}; el resto queda esperando.` : ` Se ejecutan ${ar(p.cant)} de ${ar(Math.floor(q))}: el libro no muestra más.` : ''}</p>` : ''}`;
 }
 function formOperar() {
   const q = $('papQue').value, f = $('papForm'), { cta } = estadoPapel(); avisoP('');
@@ -1040,7 +1048,13 @@ async function confirmarPlan() {
   // si se cortó la conexión y ya había quedado anotada, el grupo repetido (23505) se verifica leyendo el libro
   await leerPapel();
   if (error && ![...PAPEL, ...ORDENES].some(o => o.grupo === pl.grupo)) { $('papOk').disabled = false; avisoP('No se anotó: ' + error.message + '. Podés tocar Confirmar de nuevo.'); return; }
-  pantallaOperar(); avisoP(pl.orden ? 'Orden puesta. La vas a ver abajo hasta que se ejecute, venza o la canceles.' : 'Anotada. Ya está en el cuadro de abajo.');
+  pantallaOperar();
+  if (pl.orden) {
+    const o = pl.orden, v = o.lado === 'VENTA'; $('papQue').value = v ? 'VENDER' : 'COMPRAR'; formOperar();
+    if (v) $('papTen').value = `${o.cartera}|${o.especie}`; else { $('papCar').value = o.cartera; $('papAct').value = o.especie; }
+    $('papTipo').value = 'PRECIO'; $('papVig').value = o.vence ? 'DIA' : 'CANC'; pintarOrden(true);
+  }
+  avisoP(pl.orden ? 'Orden puesta. Para otro precio, poné otra orden. La vas a ver abajo hasta que se ejecute, venza o la canceles.' : 'Anotada. Ya está en el cuadro de abajo.');
   $('carteras').hidden = false; $('btnCarteras').classList.add('on'); pintar();
 }
 $('btnOperar').onclick = async () => { const b = $('operar'); b.hidden = !b.hidden; $('btnOperar').classList.toggle('on', !b.hidden); if (!b.hidden && cPapel) { await verSesion(); pantallaOperar(); } };
