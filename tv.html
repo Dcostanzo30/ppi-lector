@@ -141,6 +141,7 @@ canvas{display:block;width:100%}
     <button id="btnCierre" type="button">Cierre</button>
     <button id="btnProy" type="button">Proyección</button>
     <button id="btnTodas" type="button">Ver las 22</button>
+    <button id="btnMercado" type="button">Todo el mercado</button>
     <button id="btnCarteras" type="button">Carteras</button>
     <button id="btnOperar" type="button">Operar</button>
     <button id="btnRadar" type="button">Radar noche</button>
@@ -167,6 +168,7 @@ canvas{display:block;width:100%}
   <div id="cfgEstado" class="nota"></div>
 </section>
 
+<section id="mercado" class="todas cierre" hidden></section>
 <section id="operar" class="config" hidden></section>
 <section id="carteras" class="todas cierre" hidden></section>
 <section id="radar" class="todas cierre" hidden></section>
@@ -271,7 +273,7 @@ function extremo(tk) {
 // ---------- franja del dólar (relevo: $MEP, $CCL, $MEPGD, $CCLGD cada 30 s con medios del libro; $ADR en US$) ----------
 function ultimo(tk) { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1] : null; }
 function pintarDolar() {
-  const m = ultimo('$MEP'), mg = ultimo('$MEPGD'), c = ultimo('$CCL'), a = ultimo('$ADR'), g = ultimo('GGAL');
+  const m = ultimo('$MEP'), mg = ultimo('$MEPGD'), c = ultimo('$CCL'), na = VX['N:GGAL'], a = na ? { p: na.p, t: na.t ?? ahora } : ultimo('$ADR'), g = ultimo('GGAL');
   const viejo = o => o && ahora - o.t > 180 ? ' <small>(viejo)</small>' : '';
   $('dMep').innerHTML = m || mg ? `${ar(m?.p, 0)} · ${ar(mg?.p, 0)}${viejo(m || mg)}` : '—';
   $('dCcl').innerHTML = c ? `${ar(c.p, 0)} · ${m ? sg((c.p / m.p - 1) * 100, 1) : '—'}${viejo(c)}` : '—';
@@ -643,6 +645,53 @@ function valuar(c) {
   const neto = total - c.inicial - (c.costos_incluidos ? 0 : c.costos), vende = neto - salida;
   return { filas, total, neto, netoP: neto / c.inicial * 100, dia: (total / ant - 1) * 100, salida, vende, vendeP: vende / c.inicial * 100 };
 }
+// ---------- MESA AMPLIADA (30/12/2026): panel líder y general, títulos públicos, Vista, los 10 CEDEAR más líquidos (mesa.json) y ADR ----------
+let CEDEARS_MESA = [];
+const CARGADA = new Set(), CARGANDO = {};
+const ADRS = ['BBAR', 'BMA', 'CEPU', 'CRESY', 'EDN', 'GGAL', 'IRS', 'LOMA', 'PAM', 'SUPV', 'TEO', 'TGS', 'VIST', 'YPF'];
+const COMPLETAS = new Set([...PANEL, ...EXTRA, 'AL30', 'AL30D', 'AL30C', 'GD30', 'GD30D', 'GD30C', 'AL29', 'GD29', 'AL35', 'GD35', 'AE38', 'GD38', 'AL41', 'GD41', 'GD46']);   // ya vienen enteras con la carga inicial
+function gruposMesa() {
+  const de = (tp, m, f = () => true) => Object.keys(PADRON).filter(k => PADRON[k].vigente && PADRON[k].tipo === tp && PADRON[k].moneda === m && f(k)).sort(), dura = k => /^(AL|AE|GD|AO)\d\d/.test(k);
+  return [['Panel líder', PANEL], ['Panel general', de('ACCIONES', 'ARS', k => !PANEL.includes(k))], ['Acciones en dólar MEP', de('ACCIONES', 'MEP')], ['Soberanos en dólar MEP', de('BONOS', 'MEP')],
+    ['Soberanos en dólares, cotizados en pesos', de('BONOS', 'ARS', dura)], ['Títulos del Tesoro en pesos', [...de('BONOS', 'ARS', k => !dura(k)), ...de('LETRAS', 'ARS')]],
+    ['CEDEAR: Vista y los 10 más líquidos', ['VIST', 'VISTD', ...CEDEARS_MESA]], ['ADR en Nueva York', ADRS.map(k => 'N:' + k)]].filter(g => g[1].length);
+}
+function recibirX(p) {
+  for (const [tk, lb] of Object.entries(p.libro || {})) { LX[tk] = lb; LIBRO_T[tk] = Date.now(); if (CARGADA.has(tk)) { nuevo(tk).libro = lb; regLibro(tk, lb); } }
+  for (const [tk, [q, v, m]] of Object.entries(p.p || {})) VX[tk] = { p: q, v, m };
+  for (const r of p.ops || []) { const tk = r.tk.slice(2); VX[tk] = { p: r.precio, v: r.var, m: r.acum }; if (CARGANDO[tk]) CARGANDO[tk].push(r); else cargarFila(r); }
+  pintar();
+}
+async function cargarAncho(tk) {                                        // trae las operaciones del día de una especie de la mesa ampliada, solo cuando se la abre
+  if (COMPLETAS.has(tk) || CARGADA.has(tk) || CARGANDO[tk] || !cliente) return;
+  const cli = cliente, cola = CARGANDO[tk] = [], filas = [];
+  try {
+    for (let n = 0; ; n += 1000) {
+      const { data, error } = await cli.from('ops').select('clave,ts,tk,precio,nom,monto,lado,var').eq('fecha', fechaVista).eq('tk', 'W:' + tk).order('ts', { ascending: true }).order('clave', { ascending: true }).range(n, n + 999);
+      if (error) throw error; filas.push(...data); if (data.length < 1000) break;
+    }
+    if (cli !== cliente) return;
+    CARGADA.add(tk); for (const r of [...filas, ...cola]) cargarFila(r);
+    if (LX[tk]) nuevo(tk).libro = LX[tk];
+  } catch (e) {} finally { delete CARGANDO[tk]; pintar(); }
+}
+function pintarMercado() {
+  const box = $('mercado'); if (box.hidden) { box.dataset.t = 0; return; }
+  const sello = elegidas.join(); if (Date.now() - box.dataset.t < 3000 && box.dataset.s === sello) return;   // cada 3 s, así no se pierde el toque
+  box.dataset.t = Date.now(); box.dataset.s = sello;
+  const lado = box.scrollLeft; let h = '<h2>Todo el mercado de la mesa</h2><p class="nota">Tocá una especie para sumarla o sacarla de la mesa. Los ADR van solo con precio: Finnhub no da el libro.</p>';
+  for (const [n, L] of gruposMesa()) {
+    const F = L.map(tk => { const e = S[tk], u = e?.ops.length ? e.ops[e.ops.length - 1] : null, x = VX[tk], lb = libroDe(tk); return { tk, p: u?.p ?? x?.p, v: u ? e.varp : x?.v == null ? null : x.v * 100, m: u && !CARGADA.has(tk) && !/^(AL|GD)30/.test(tk) ? e.ops.reduce((a, o) => a + o.m, 0) : x?.m, c: lb?.bids?.[0]?.[0], q: lb?.offers?.[0]?.[0] }; });
+    const con = F.filter(f => f.p != null).sort((a, b) => (b.v ?? -99) - (a.v ?? -99)), sin = F.filter(f => f.p == null).map(f => f.tk.replace('N:', '')), adr = n.startsWith('ADR');
+    h += `<h3>${n} <small>· ${con.length} con operaciones hoy</small></h3>`;
+    if (con.length) h += `<table><thead><tr><th>Especie</th><th>Último</th><th>Var. día</th>${adr ? '' : '<th>Compra</th><th>Venta</th><th>Monto</th>'}</tr></thead><tbody>${con.map(f => { const us = adr || monDe(f.tk) === 'USD'; return `<tr class="${elegidas.includes(f.tk) ? 'sel' : ''}"><td${adr ? ' style="cursor:default"' : ` data-tk="${escP(f.tk)}"`}>${escP(f.tk.replace('N:', ''))}</td><td>${us ? 'US$ ' : '$ '}${ar(f.p, dc(f.p))}</td><td class="${claseVar(f.v)}">${sg(f.v, 2)}</td>${adr ? '' : `<td>${f.c > 0 ? ar(f.c, dc(f.c)) : '—'}</td><td>${f.q > 0 ? ar(f.q, dc(f.q)) : '—'}</td><td>${f.m ? us ? ar(f.m / 1e3, 0) + ' <small>mil US$</small>' : ar(f.m / 1e6, 0) + ' <small>M$</small>' : '—'}</td>`}</tr>`; }).join('')}</tbody></table>`;
+    if (sin.length) h += `<p class="nota">Sin operaciones: ${escP(sin.join(', '))}</p>`;
+  }
+  box.innerHTML = h; box.scrollLeft = lado;
+}
+$('mercado').onclick = ev => { const tk = ev.target.closest('[data-tk]')?.dataset.tk; if (tk) alternar(tk); };
+$('btnMercado').onclick = () => { const b = $('mercado'); b.hidden = !b.hidden; $('btnMercado').classList.toggle('on', !b.hidden); pintar(); };
+
 function pintarCarteras() {
   const box = $('carteras'); if (box.hidden) return;
   if (!CARTERAS) { box.innerHTML = '<p class="nota">No se pudo leer carteras.json.</p>'; return; }
@@ -697,7 +746,10 @@ async function leerPadron() {
     const mon = l.includes(',MEP,') ? 'MEP' : l.includes(',CCL,') ? 'CCL' : 'ARS'; if (mon === 'CCL') continue;
     const d = f[i('desde')], h = f[i('hasta')]; P[f[i('ticker')]] = { tipo: f[i('tipo')], moneda: mon, vigente: d <= hoy && (!h || hoy < h) };
   }
-  PADRON = P; pintar();
+  try { CEDEARS_MESA = (await (await fetch('mesa.json', { cache: 'no-store' })).json()).cedears; } catch (e) {}
+  PADRON = P;
+  for (const k in P) if (P[k].moneda === 'MEP' && !BONOS_D.includes(k)) BONOS_D.push(k);
+  armar(); for (const tk of elegidas) cargarAncho(tk);
 }
 const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
 const f2 = v => v == null ? 's/d' : (v < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(v), 2);
@@ -706,7 +758,7 @@ const escP = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': 
 const cuando = iso => new Date(iso).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 let cPapel = null, PAPEL = [], papelListo = null, soyYo = false, planPapel = null;
 const LIBRO_T = {};                                                     // cuándo llegó el último libro de cada especie
-const ultimoP = tk => { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1].p : VX[tk] ?? null; };
+const ultimoP = tk => { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1].p : VX[tk]?.p ?? null; };
 const mepP = () => ultimoP('$MEP');
 
 // recorre el libro real, renglón por renglón. tope: { plata } (en la moneda de la especie, comisión incluida), { cant } o { neto } (venta que deja ese neto)
@@ -1114,12 +1166,16 @@ $('btnCierre').onclick = () => { const b = $('cierre'); b.hidden = !b.hidden; $(
 
 // ---------- armado y refresco ----------
 function alternar(tk) {
+  if (!elegidas.includes(tk)) cargarAncho(tk);
   elegidas = elegidas.includes(tk) ? elegidas.filter(x => x !== tk) : [...elegidas, tk];
   guardar('mesa.elegidas', elegidas); armar();
 }
 function chips() {
-  $('chips').replaceChildren(...[...PANEL, ...EXTRA].map(tk => { const b = document.createElement('button'); b.type = 'button'; b.textContent = tk;
-    b.className = elegidas.includes(tk) ? 'on' : ''; b.setAttribute('aria-pressed', elegidas.includes(tk)); b.onclick = () => alternar(tk); return b; }));
+  const boton = tk => { const b = document.createElement('button'); b.type = 'button'; b.textContent = tk; b.className = elegidas.includes(tk) ? 'on' : ''; b.setAttribute('aria-pressed', elegidas.includes(tk)); b.onclick = () => alternar(tk); return b; };
+  const G = gruposMesa(), hijos = [];
+  if (!Object.keys(PADRON).length) hijos.push(...[...PANEL, ...EXTRA].map(boton));
+  else for (const [n, L] of G) { if (n === 'ADR en Nueva York') continue; const h = document.createElement('div'); h.className = 'lbl'; h.style.cssText = 'flex-basis:100%;margin-top:6px'; h.textContent = n; hijos.push(h, ...L.map(boton)); }
+  $('chips').replaceChildren(...hijos);
 }
 function armar() {
   const gr = $('grilla');
@@ -1146,7 +1202,7 @@ function pintar() {
     if (!cierreAuto && ahora >= 18 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
     pintarCierre(pn);
     if (!preAuto && modo === 'vivo' && ahora && ahora < 10 * 3600 + 40 * 60) { preAuto = true; $('pre').hidden = false; $('btnPre').classList.add('on'); }
-    pintarPre(); pintarCarteras(); pintarTitulos(); pintarProy();
+    pintarPre(); pintarMercado(); pintarCarteras(); pintarTitulos(); pintarProy();
   });
 }
 window.addEventListener('resize', pintar);
@@ -1208,7 +1264,7 @@ async function vivo(url, key) {
   if (!window.supabase) { $('cfgEstado').textContent = 'No cargó la librería de Supabase; revisá la conexión.'; return; }
   if (demoTimer) clearInterval(demoTimer);
   $('velocidad').hidden = true;
-  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {}; E1M = {}; E1C = {}; BLQ = {}; ZONA = {};
+  modo = 'vivo'; CARGADA.clear(); S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {}; E1M = {}; E1C = {}; BLQ = {}; ZONA = {};
   $('modo').innerHTML = '<b>CONECTANDO…</b>';
   armar();
   try {
@@ -1225,12 +1281,11 @@ async function vivo(url, key) {
       if (!listo) { cola.push(payload); return; }
       recibirLote(payload);
     }).on('broadcast', { event: 'x' }, ({ payload }) => {
-      for (const [tk, lb] of Object.entries(payload.libro || {})) { LX[tk] = lb; LIBRO_T[tk] = Date.now(); }
-      Object.assign(VX, payload.p || {});
+      recibirX(payload);
     }).subscribe(st => { if (st === 'SUBSCRIBED') $('cfgEstado').textContent = 'Escuchando la cinta en vivo.'; });
     let desdeN = 0;
     for (;;) {
-      const { data, error } = await cliente.from('ops').select('clave,ts,tk,precio,nom,monto,lado,var,acum,maxd,mind').eq('fecha', hoy)
+      const { data, error } = await cliente.from('ops').select('clave,ts,tk,precio,nom,monto,lado,var,acum,maxd,mind').eq('fecha', hoy).not('tk', 'like', 'W:%')
         .order('ts', { ascending: true }).order('clave', { ascending: true }).range(desdeN, desdeN + 999);
       if (error) throw error;
       for (const r of data) cargarFila(r);
@@ -1238,6 +1293,7 @@ async function vivo(url, key) {
       if (data.length < 1000) break; desdeN += 1000;
     }
     listo = true; for (const p of cola) recibirLote(p);
+    for (const tk of elegidas) cargarAncho(tk);
     cargarCierresAnteriores(hoy).then(pintar);
     const esHoy = fechaVista === new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
     $('modo').innerHTML = esHoy ? '<b>EN VIVO</b> cinta de PPI vía Supabase' : `<b>RUEDA DEL ${fechaVista.split('-').reverse().join('/')}</b> (cerrada)`;
@@ -1275,7 +1331,8 @@ function cargarFila(r) {
     if (!BLQ[tk] || BLQ[tk].n <= r.nom) BLQ[tk] = { n: r.nom, t, imp: r.acum, umbral: r.precio };
     return;
   }
-  if (pre === 'X:') { VX[r.tk.slice(2)] ??= r.precio; return; }   // resto de la cinta: último precio (relevo.py)
+  if (pre === 'X:' || pre === 'N:') { VX[pre === 'N:' ? r.tk : r.tk.slice(2)] ??= { p: r.precio, v: r.var, m: r.acum, t: segDe(r.ts) }; return; }   // resto de la cinta y ADR: último precio
+  if (pre === 'W:') { const tk = r.tk.slice(2); if (CARGADA.has(tk)) agregar(tk, segDe(r.ts), r.precio, r.nom, r.monto, r.lado, r.var); return; }   // operación de la mesa ampliada
   if (pre === 'ZONA:') { ZONA[r.tk.slice(5)] = { rel: r.precio, n: r.nom }; return; }
   if (r.tk && r.tk.startsWith('PRE:')) {      // libro de preapertura (ver relevo.py)
     const tk = r.tk.slice(4), t = segDe(r.ts);

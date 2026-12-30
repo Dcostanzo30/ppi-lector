@@ -1,7 +1,7 @@
 """Relevo en tiempo real: cada operación que llega al lector se manda a Supabase (tabla ops + aviso al instante).
 Si faltan SUPABASE_URL o SUPABASE_SECRET no hace nada. Nunca frena al lector: si Supabase falla, sigue grabando igual."""
 import csv, json, os, queue, threading, time
-from datetime import datetime
+from datetime import datetime, timedelta
 import requests
 from pantalla import parsear, num, mejor
 try:
@@ -46,7 +46,20 @@ def _padron():
 
 RESTO = _padron() if os.environ.get("RESTO", "si") == "si" else set()
 RESTO = {(t, c) for t, c in RESTO if t not in PANEL | MESA_EXTRA | RESUMEN}
+# Mesa ampliada (30/12/2026): de las acciones, los bonos, las letras y los CEDEAR de mesa.json van además todas las operaciones,
+# cada 5 s, con el ticker "W:TICKER" en la tabla ops (la mesa las lee solo si se abre esa especie). Se guarda solo la rueda en curso.
+def _cedears_mesa():
+    try:
+        with open("mesa.json", encoding="utf-8") as fh:
+            return set(json.load(fh)["cedears"])
+    except Exception:
+        return set()
+
+
+_CM = _cedears_mesa()
+ANCHO = {t for t, c in RESTO if c in ("ACCIONES", "BONOS", "LETRAS") or (c == "CEDEARS" and t in _CM)}
 _xl, _xp, _xlc, _xpc, _xf, _xviva = {}, {}, set(), set(), set(), [0.0]
+_xcola, _xvistas = queue.Queue(maxsize=200000), set()
 
 
 def _resto(m, tk):
@@ -54,8 +67,25 @@ def _resto(m, tk):
     if m.get("Trade") in (True, "true", "True"):
         p = num(m.get("Price"))
         if p:
-            _xp[tk] = {"p": p, "var": num(m.get("VarDay")), "fecha": str(m.get("Date", ""))}
+            fecha, acum = str(m.get("Date", "")), num(m.get("VolumeTotalAmount"))
+            _xp[tk] = {"p": p, "var": num(m.get("VarDay")), "fecha": fecha, "acum": acum}
             _xpc.add(tk); _xf.add(tk)
+            if tk in ANCHO:
+                nom = num(m.get("VolumeAmount")) or 0.0
+                clave = f"W|{tk}|{fecha}|{p}|{nom}|{acum}"
+                if clave in _xvistas:
+                    return
+                _xvistas.add(clave)
+                try:
+                    ts = datetime.fromisoformat(fecha).replace(tzinfo=None)
+                except ValueError:
+                    ts = datetime.now()
+                lb = _xl.get(tk) or {}
+                bc, bv = (lb.get("bids") or [[None]])[0][0], (lb.get("offers") or [[None]])[0][0]
+                _xcola.put_nowait({"clave": clave, "fecha": ts.strftime("%Y-%m-%d"), "ts": ts.isoformat(timespec="milliseconds"), "tk": "W:" + tk,
+                                   "precio": p, "nom": nom, "monto": num(m.get("VolumeCurrency")) or 0.0, "acum": acum,
+                                   "lado": "C" if bv and p >= bv else "V" if bc and p <= bc else "M",
+                                   "var": num(m.get("VarDay")), "maxd": num(m.get("MaxDay")), "mind": num(m.get("MinDay"))})
     else:
         _xl[tk] = {l: [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get(k) or [])[:5] if isinstance(n, dict)]
                    for l, k in (("bids", "Bids"), ("offers", "Offers"))}
@@ -70,23 +100,52 @@ def _tomar(c):
     return t
 
 
+def _aviso_x(s, payload):
+    r = s.post(f"{URL}/realtime/v1/api/broadcast", timeout=10, headers=_cab(),
+               data=json.dumps({"messages": [{"topic": "cinta", "event": "x", "payload": payload}]}))
+    if r.status_code >= 300:
+        raise RuntimeError(f"aviso {r.status_code} {r.text[:120]}")
+
+
+def _guardar_x(s, filas, modo):
+    r = s.post(f"{URL}/rest/v1/ops?on_conflict=clave", data=json.dumps(filas), timeout=10,
+               headers=_cab({"Prefer": f"resolution={modo}-duplicates,return=minimal"}))
+    if r.status_code >= 300:
+        raise RuntimeError(f"tabla {r.status_code} {r.text[:120]}")
+
+
+def _borrar_ancho_viejo(s):
+    """Saca de la tabla las operaciones "W:" de ruedas anteriores (la cinta original queda en GitHub y Hugging Face)."""
+    hoy = datetime.now().date()
+    for d in range(1, 8):
+        r = s.delete(f"{URL}/rest/v1/ops?fecha=eq.{hoy - timedelta(days=d)}&tk=like.W:*", timeout=60, headers=_cab({"Prefer": "return=minimal"}))
+        if r.status_code >= 300:
+            raise RuntimeError(f"borrado {r.status_code} {r.text[:120]}")
+
+
 def _enviar_resto():
-    s = requests.Session(); t_todo = t_fila = 0.0; errores = 0
+    s = requests.Session(); t_todo = t_fila = t_lib = 0.0; errores = 0; pend = []
+    try:
+        _borrar_ancho_viejo(s)
+    except Exception as e:
+        print("relevo resto: no se pudo borrar lo viejo:", str(e)[:120], flush=True)
     while True:
-        time.sleep(20)
+        time.sleep(5)
         ahora = time.time()
-        if ahora - _xviva[0] > 120:      # sin mensajes nuevos no se reenvía nada: la mesa ve que el libro quedó viejo
-            continue
-        todo = ahora - t_todo >= 180
-        lib, pre = _tomar(_xlc), _tomar(_xpc)
-        if todo:
-            lib, pre, t_todo = list(_xl), list(_xp), ahora
         try:
+            while pend or not _xcola.empty():             # operaciones de la mesa ampliada, cada 5 s
+                while not _xcola.empty() and len(pend) < 400:
+                    pend.append(_xcola.get())
+                _guardar_x(s, pend, "ignore"); _aviso_x(s, {"ops": pend}); pend = []
+            if ahora - t_lib < 20 or ahora - _xviva[0] > 120:   # sin mensajes nuevos no se reenvían libros: la mesa ve que quedaron viejos
+                continue
+            t_lib = ahora
+            todo = ahora - t_todo >= 180
+            lib, pre = _tomar(_xlc), _tomar(_xpc)
+            if todo:
+                lib, pre, t_todo = list(_xl), list(_xp), ahora
             for i in range(0, max(len(lib), len(pre)), 80):
-                r = s.post(f"{URL}/realtime/v1/api/broadcast", timeout=10, headers=_cab(), data=json.dumps({"messages": [{
-                    "topic": "cinta", "event": "x", "payload": {"libro": {t: _xl[t] for t in lib[i:i + 80]}, "p": {t: _xp[t]["p"] for t in pre[i:i + 80]}}}]}))
-                if r.status_code >= 300:
-                    raise RuntimeError(f"aviso {r.status_code} {r.text[:120]}")
+                _aviso_x(s, {"libro": {t: _xl[t] for t in lib[i:i + 80]}, "p": {t: [_xp[t][k] for k in ("p", "var", "acum")] for t in pre[i:i + 80]}})
             if ahora - t_fila >= 60 and _xf:
                 t_fila = ahora; tks = _tomar(_xf); filas = []
                 for t in tks:
@@ -96,15 +155,18 @@ def _enviar_resto():
                     except ValueError:
                         ts = datetime.now()
                     filas.append({"clave": f"X|{t}|{ts:%Y-%m-%d}", "fecha": f"{ts:%Y-%m-%d}", "ts": ts.isoformat(timespec="milliseconds"),
-                                  "tk": "X:" + t, "precio": u["p"], "nom": 0, "monto": 0, "lado": "M", "var": u["var"]})
-                r = s.post(f"{URL}/rest/v1/ops?on_conflict=clave", data=json.dumps(filas), timeout=10,
-                           headers=_cab({"Prefer": "resolution=merge-duplicates,return=minimal"}))
-                if r.status_code >= 300:
-                    _xf.update(tks); raise RuntimeError(f"tabla {r.status_code} {r.text[:120]}")
+                                  "tk": "X:" + t, "precio": u["p"], "nom": 0, "monto": 0, "acum": u["acum"], "lado": "M", "var": u["var"]})
+                try:
+                    _guardar_x(s, filas, "merge")
+                except Exception:
+                    _xf.update(tks); raise
         except Exception as e:
             errores += 1; t_todo = 0.0
             if errores in (1, 10, 100) or errores % 1000 == 0:
                 print(f"{datetime.now():%H:%M:%S} relevo resto: error {errores}: {str(e)[:150]}", flush=True)
+            time.sleep(5)
+
+
 # Preapertura: hasta la primera operación de cada especie de la mesa, cada 20 s se guarda su libro (si cambió) como una
 # fila del ticker sintético "PRE:TICKER" en la tabla ops. Campos: precio = apertura teórica si el libro está cruzado
 # (si no, el medio); nom = cantidad que se ejecutaría a ese precio; acum / var = profundidad de 5 niveles compra / venta;
