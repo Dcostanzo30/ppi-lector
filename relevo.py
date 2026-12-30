@@ -89,7 +89,15 @@ def _resto(m, tk):
     else:
         _xl[tk] = {l: [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get(k) or [])[:5] if isinstance(n, dict)]
                    for l, k in (("bids", "Bids"), ("offers", "Offers"))}
-        _xlc.add(tk)
+        _xlc.add(tk); _lt[tk] = time.time()
+
+
+_lt = {}      # ticker -> hora en que llegó su último libro
+
+
+def _libro_con_hora(tk):
+    lb = _xl.get(tk) or _libro.get(tk)
+    return (lb, _lt[tk]) if lb and tk in _lt else None
 
 
 def _tomar(c):
@@ -220,6 +228,7 @@ def recibir(crudo):
             else:
                 _libro[tk] = {"bids": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Bids") or [])[:5] if isinstance(n, dict)],
                               "offers": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Offers") or [])[:5] if isinstance(n, dict)]}
+                _lt[tk] = time.time()
             return
         if (tk, tipo) in RESTO:
             _resto(m, tk)
@@ -239,6 +248,7 @@ def recibir(crudo):
             _puntas[tk] = (bc, bv)
             _libro[tk] = {"bids": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Bids") or [])[:5] if isinstance(n, dict)],
                           "offers": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Offers") or [])[:5] if isinstance(n, dict)]}
+            _lt[tk] = time.time()
             if tk not in _abrio:
                 _pre[tk] = _libro[tk]; _pre_cambio.add(tk)
             return
@@ -385,6 +395,11 @@ if ACTIVO:
     threading.Thread(target=_enviar, daemon=True).start()
     if RESTO:
         threading.Thread(target=_enviar_resto, daemon=True).start()
+    try:      # órdenes de práctica con precio (papel_ejecutor.py): solo lee los libros; no manda nada al mercado
+        import papel_ejecutor
+        threading.Thread(target=papel_ejecutor.correr, args=(URL, _cab, requests.Session(), _libro_con_hora), daemon=True).start()
+    except Exception as e:
+        print("órdenes de práctica: no se pudo cargar:", str(e)[:100], flush=True)
     print("relevo: activo (Supabase)", flush=True)
 else:
     print("relevo: apagado (faltan SUPABASE_URL o SUPABASE_SECRET)", flush=True)
