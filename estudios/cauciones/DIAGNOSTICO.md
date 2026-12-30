@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-12-29 22:43
+# Diagnóstico cauciones — 2026-12-30 18:32
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -16,10 +16,10 @@ Muestra de registros crudos (para ajustar la lectura):
 - DOLAR8: {"ticker": "DOLAR8", "description": "DOLAR 8", "currency": "Dolares billete | MEP", "type": "CAUCIONES", "market": "BYMA", "isin": null, "cajaValoresCode": 0, "nominalInPrice": 1}
 - Subyacentes de los instrumentos encontrados: {'?': 18}
 - Con precio actual: 18; sin precio: 0 []
-- Filas de historia diaria: 1626
+- Filas de historia diaria: 1636
 Muestra de precios actuales crudos:
-- DOLAR1: {"date": "2026-12-29T17:00:00.476-03:00", "price": 0.3, "volume": 1085690988.68, "openingPrice": 0.95, "max": 2.55, "min": 0.3, "previousClose": 0.52, "marketChange": -0.22, "marketChangePercent": "-42.85%"}
+- DOLAR1: {"date": "2026-12-29T17:00:00.477-03:00", "price": 0.3, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.52, "marketChange": -0.22, "marketChangePercent": "0%"}
 - DOLAR2: {"date": "2026-12-28T17:00:00.457-03:00", "price": 0.52, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.48, "marketChangePercent": "0%"}
 - DOLAR3: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.44, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1.4, "marketChange": -0.96, "marketChangePercent": "0%"}
 - DOLAR4: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.18, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.4, "marketChange": -0.22, "marketChangePercent": "0%"}
-- DOLAR5: {"date": "2026-12-23T17:00:00.507-03:00", "price": 0.4, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.74, "marketChange": -0.34, "marketChangePercent": "0%"}
+- DOLAR5: {"date": "2026-12-30T17:00:00.473-03:00", "price": 0.1, "volume": 1142643551.83, "openingPrice": 0.95, "max": 2.5, "min": 0.1, "previousClose": 1.06, "marketChange": -0.96, "marketChangePercent": "-90.56%"}
