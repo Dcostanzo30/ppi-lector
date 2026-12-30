@@ -97,6 +97,103 @@
      "salida_pct": 0.726
     }
    ]
+  },
+  {
+   "id": "A2",
+   "nombre": "BBARD + AL41D",
+   "fecha": "01/12/2026",
+   "inicial": 10000,
+   "efectivo": 0.16,
+   "costos": 65.04,
+   "posiciones": [
+    {
+     "tk": "BBARD",
+     "cant": 1260,
+     "precio": 3.174516,
+     "cada": 1,
+     "salida_pct": 0.726
+    },
+    {
+     "tk": "AL41D",
+     "cant": 10254,
+     "precio": 58.513266,
+     "cada": 100,
+     "salida_pct": 0.6
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "nombre": "AE38D + AL41D",
+   "fecha": "01/12/2026",
+   "inicial": 10000,
+   "efectivo": 5237.57,
+   "costos": 28.57,
+   "posiciones": [
+    {
+     "tk": "AE38D",
+     "cant": 3993,
+     "precio": 65.2385,
+     "cada": 100,
+     "salida_pct": 0.6
+    },
+    {
+     "tk": "AL41D",
+     "cant": 3679,
+     "precio": 58.642463,
+     "cada": 100,
+     "salida_pct": 0.6
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "nombre": "VISTD + GD41D",
+   "fecha": "01/12/2026",
+   "inicial": 10000,
+   "efectivo": 4179.3,
+   "costos": 41.2,
+   "posiciones": [
+    {
+     "tk": "VISTD",
+     "cant": 263,
+     "precio": 18.95,
+     "cada": 1,
+     "salida_pct": 0.726
+    },
+    {
+     "tk": "GD41D",
+     "cant": 1358,
+     "precio": 61.62408,
+     "cada": 100,
+     "salida_pct": 0.6
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "nombre": "TXARD + BMA.D",
+   "fecha": "01/12/2026",
+   "inicial": 10000,
+   "efectivo": 2.84,
+   "costos": 72.06,
+   "costos_incluidos": true,
+   "posiciones": [
+    {
+     "tk": "TXARD",
+     "cant": 11857,
+     "precio": 0.418639,
+     "cada": 1,
+     "salida_pct": 0.726
+    },
+    {
+     "tk": "BMA.D",
+     "cant": 865,
+     "precio": 5.73561,
+     "cada": 1,
+     "salida_pct": 0.726
+    }
+   ]
   }
  ]
 }
