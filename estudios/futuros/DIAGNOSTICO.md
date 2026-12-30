@@ -1,4 +1,4 @@
-# Diagnóstico futuros — 2026-12-29 22:39
+# Diagnóstico futuros — 2026-12-30 18:32
 
 Ingreso a PPI correcto.
 
@@ -12,9 +12,8 @@ Ingreso a PPI correcto.
 
 **Futuros encontrados: 138**
 
-- Con precio actual: 108; sin precio: 30 ['AL30/DIC26/FEB27', 'AL30/FEB27', 'AL30D/DIC26/FEB27', 'AL30D/FEB27', 'AL35/DIC26', 'AL35/DIC26/FEB27', 'AL35/FEB27', 'BTC/ENE27', 'BTC/FEB27', 'DLR/ENE27A', 'DLR/FEB27A', 'DLR/MAR27A', 'DLR/SPOT', 'GD30/DIC26', 'GD30/DIC26/FEB27']
+- Con precio actual: 110; sin precio: 28 ['AL30/DIC26/FEB27', 'AL30D/DIC26/FEB27', 'AL30D/FEB27', 'AL35/DIC26', 'AL35/DIC26/FEB27', 'AL35/FEB27', 'BTC/ENE27', 'BTC/FEB27', 'DLR/ENE27A', 'DLR/FEB27A', 'DLR/MAR27A', 'DLR/SPOT', 'GD30/DIC26', 'GD30/DIC26/FEB27', 'GD30/FEB27']
   - AL30/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
-  - AL30/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL30D/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL30D/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - AL35/DIC26: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
@@ -33,5 +32,6 @@ Ingreso a PPI correcto.
   - GD35/DIC26/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - GD35/FEB27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
   - MAI.ROS/JUN27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
+  - MAI.ROS/MAR27/JUL27: respuesta vacía en A-24HS: {'date': '0001-01-01T00:53:00-03:00', 'price': 0, 'volume': 0, 'openingPrice': 0, 'max': 0, 'min': 0, 'previousClose': 0
 - Vencimientos tomados de PPI: 134 contratos
-- Filas de historia diaria (DLR simples): 1268
+- Filas de historia diaria (DLR simples): 1292
