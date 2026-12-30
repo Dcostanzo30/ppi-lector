@@ -801,7 +801,9 @@ function estadoPapel() {
     if (o.tipo === 'COMPRA') { p.cant += q; p.costo += neto; e.comprado += neto; }
     else {
       const parte = p.cant ? p.costo * q / p.cant : 0; p.cant -= q; p.costo -= parte;
-      e.ventas.push({ tk: o.especie, cant: q, precio: +o.precio, neto, res: neto - parte, pct: parte ? (neto / parte - 1) * 100 : null, cuando: o.creado });
+const ya = o.detalle?.orden ? e.ventas.find(x => x.grupo === o.grupo) : null;                       // una orden ejecutada en partes se ve como una sola venta
+      if (ya) { ya.precio = (ya.precio * ya.cant + o.precio * q) / (ya.cant + q); ya.cant += q; ya.neto += neto; ya.res += neto - parte; ya.costo += parte; ya.partes++; ya.pct = ya.costo ? (ya.neto / ya.costo - 1) * 100 : null; ya.cuando = o.creado; }
+      else e.ventas.push({ grupo: o.grupo, tk: o.especie, cant: q, precio: +o.precio, neto, res: neto - parte, costo: parte, partes: 1, pct: parte ? (neto / parte - 1) * 100 : null, cuando: o.creado });
     }
     if (p.cant <= 1e-9) delete e.pos[o.especie];
   }
@@ -840,7 +842,7 @@ function tablasPos(e) {
   }
   if (e.ventas.length) {
     h += '<table><thead><tr><th>Vendido</th><th>Fecha</th><th>Cantidad</th><th>Precio</th><th>Resultado neto</th><th>%</th><th>Seguir − venta</th></tr></thead><tbody>';
-    for (const x of e.ventas) { const v = valeHoy(x.tk, x.cant), d = v == null ? null : v - x.neto; h += `<tr><td>${escP(x.tk)}</td><td>${cuando(x.cuando)}</td><td>${ar(x.cant)}</td><td>${monDe(x.tk) === 'ARS' ? '$' : 'US$'} ${ar(x.precio, 3)}</td><td class="${claseVar(x.res)}">${f2(x.res)}</td><td>${sg(x.pct, 2)}</td><td class="${claseVar(d)}">${f2(d)}</td></tr>`; }
+    for (const x of e.ventas) { const v = valeHoy(x.tk, x.cant), d = v == null ? null : v - x.neto; h += `<tr><td>${escP(x.tk)}</td><td>${cuando(x.cuando)}${x.partes > 1 ? ` <small>(${x.partes} partes)</small>` : ''}</td><td>${ar(x.cant)}</td><td>${monDe(x.tk) === 'ARS' ? '$' : 'US$'} ${ar(x.precio, 3)}</td><td class="${claseVar(x.res)}">${f2(x.res)}</td><td>${sg(x.pct, 2)}</td><td class="${claseVar(d)}">${f2(d)}</td></tr>`; }
     h += '</tbody></table>';
   }
   return h;
@@ -859,7 +861,9 @@ function htmlPapel() {
   return h;
 }
 async function leerPapel() {
-  const { data, error } = await cPapel.from('papel_ops').select('*').order('id', { ascending: true }).limit(1000);
+  let data = [], error = null;                                          // de a 1.000: una orden puede tener cientos de partes
+  for (;;) { const r = await cPapel.from('papel_ops').select('id,creado,grupo,n,cuenta,cartera,tipo,especie,cantidad,precio,moneda,costo,usd,ars,mep,orden:detalle->>orden').order('id', { ascending: true }).range(data.length, data.length + 999); if (r.error) { error = r.error; break; } data = data.concat(r.data); if (r.data.length < 1000) break; }
+  data = data.map(o => ({ ...o, detalle: { orden: o.orden ?? o.detalle?.orden } }));
   const r2o = await cPapel.from('papel_ordenes').select('*').order('id', { ascending: true }).limit(1000);
   papelListo = !error && !r2o.error; if (!error) PAPEL = data; if (!r2o.error) ORDENES = r2o.data;
   pintar();
