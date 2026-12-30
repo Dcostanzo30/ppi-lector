@@ -141,6 +141,7 @@ canvas{display:block;width:100%}
     <button id="btnCierre" type="button">Cierre</button>
     <button id="btnProy" type="button">Proyección</button>
     <button id="btnTodas" type="button">Ver las 22</button>
+    <button id="btnMercado" type="button">Todo el mercado</button>
     <button id="btnCarteras" type="button">Carteras</button>
     <button id="btnOperar" type="button">Operar</button>
     <button id="btnRadar" type="button">Radar noche</button>
@@ -167,6 +168,7 @@ canvas{display:block;width:100%}
   <div id="cfgEstado" class="nota"></div>
 </section>
 
+<section id="mercado" class="todas cierre" hidden></section>
 <section id="operar" class="config" hidden></section>
 <section id="carteras" class="todas cierre" hidden></section>
 <section id="radar" class="todas cierre" hidden></section>
@@ -271,7 +273,7 @@ function extremo(tk) {
 // ---------- franja del dólar (relevo: $MEP, $CCL, $MEPGD, $CCLGD cada 30 s con medios del libro; $ADR en US$) ----------
 function ultimo(tk) { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1] : null; }
 function pintarDolar() {
-  const m = ultimo('$MEP'), mg = ultimo('$MEPGD'), c = ultimo('$CCL'), a = ultimo('$ADR'), g = ultimo('GGAL');
+  const m = ultimo('$MEP'), mg = ultimo('$MEPGD'), c = ultimo('$CCL'), na = VX['N:GGAL'], a = na ? { p: na.p, t: na.t ?? ahora } : ultimo('$ADR'), g = ultimo('GGAL');
   const viejo = o => o && ahora - o.t > 180 ? ' <small>(viejo)</small>' : '';
   $('dMep').innerHTML = m || mg ? `${ar(m?.p, 0)} · ${ar(mg?.p, 0)}${viejo(m || mg)}` : '—';
   $('dCcl').innerHTML = c ? `${ar(c.p, 0)} · ${m ? sg((c.p / m.p - 1) * 100, 1) : '—'}${viejo(c)}` : '—';
@@ -643,6 +645,53 @@ function valuar(c) {
   const neto = total - c.inicial - (c.costos_incluidos ? 0 : c.costos), vende = neto - salida;
   return { filas, total, neto, netoP: neto / c.inicial * 100, dia: (total / ant - 1) * 100, salida, vende, vendeP: vende / c.inicial * 100 };
 }
+// ---------- MESA AMPLIADA (30/12/2026): panel líder y general, títulos públicos, Vista, los 10 CEDEAR más líquidos (mesa.json) y ADR ----------
+let CEDEARS_MESA = [];
+const CARGADA = new Set(), CARGANDO = {};
+const ADRS = ['BBAR', 'BMA', 'CEPU', 'CRESY', 'EDN', 'GGAL', 'IRS', 'LOMA', 'PAM', 'SUPV', 'TEO', 'TGS', 'VIST', 'YPF'];
+const COMPLETAS = new Set([...PANEL, ...EXTRA, 'AL30', 'AL30D', 'AL30C', 'GD30', 'GD30D', 'GD30C', 'AL29', 'GD29', 'AL35', 'GD35', 'AE38', 'GD38', 'AL41', 'GD41', 'GD46']);   // ya vienen enteras con la carga inicial
+function gruposMesa() {
+  const de = (tp, m, f = () => true) => Object.keys(PADRON).filter(k => PADRON[k].vigente && PADRON[k].tipo === tp && PADRON[k].moneda === m && f(k)).sort(), dura = k => /^(AL|AE|GD|AO)\d\d/.test(k);
+  return [['Panel líder', PANEL], ['Panel general', de('ACCIONES', 'ARS', k => !PANEL.includes(k))], ['Acciones en dólar MEP', de('ACCIONES', 'MEP')], ['Soberanos en dólar MEP', de('BONOS', 'MEP')],
+    ['Soberanos en dólares, cotizados en pesos', de('BONOS', 'ARS', dura)], ['Títulos del Tesoro en pesos', [...de('BONOS', 'ARS', k => !dura(k)), ...de('LETRAS', 'ARS')]],
+    ['CEDEAR: Vista y los 10 más líquidos', ['VIST', 'VISTD', ...CEDEARS_MESA]], ['ADR en Nueva York', ADRS.map(k => 'N:' + k)]].filter(g => g[1].length);
+}
+function recibirX(p) {
+  for (const [tk, lb] of Object.entries(p.libro || {})) { LX[tk] = lb; LIBRO_T[tk] = Date.now(); if (CARGADA.has(tk)) { nuevo(tk).libro = lb; regLibro(tk, lb); } }
+  for (const [tk, [q, v, m]] of Object.entries(p.p || {})) VX[tk] = { p: q, v, m };
+  for (const r of p.ops || []) { const tk = r.tk.slice(2); VX[tk] = { p: r.precio, v: r.var, m: r.acum }; if (CARGANDO[tk]) CARGANDO[tk].push(r); else cargarFila(r); }
+  pintar();
+}
+async function cargarAncho(tk) {                                        // trae las operaciones del día de una especie de la mesa ampliada, solo cuando se la abre
+  if (COMPLETAS.has(tk) || CARGADA.has(tk) || CARGANDO[tk] || !cliente) return;
+  const cli = cliente, cola = CARGANDO[tk] = [], filas = [];
+  try {
+    for (let n = 0; ; n += 1000) {
+      const { data, error } = await cli.from('ops').select('clave,ts,tk,precio,nom,monto,lado,var').eq('fecha', fechaVista).eq('tk', 'W:' + tk).order('ts', { ascending: true }).order('clave', { ascending: true }).range(n, n + 999);
+      if (error) throw error; filas.push(...data); if (data.length < 1000) break;
+    }
+    if (cli !== cliente) return;
+    CARGADA.add(tk); for (const r of [...filas, ...cola]) cargarFila(r);
+    if (LX[tk]) nuevo(tk).libro = LX[tk];
+  } catch (e) {} finally { delete CARGANDO[tk]; pintar(); }
+}
+function pintarMercado() {
+  const box = $('mercado'); if (box.hidden) { box.dataset.t = 0; return; }
+  const sello = elegidas.join(); if (Date.now() - box.dataset.t < 3000 && box.dataset.s === sello) return;   // cada 3 s, así no se pierde el toque
+  box.dataset.t = Date.now(); box.dataset.s = sello;
+  const lado = box.scrollLeft; let h = '<h2>Todo el mercado de la mesa</h2><p class="nota">Tocá una especie para sumarla o sacarla de la mesa. Los ADR van solo con precio: Finnhub no da el libro.</p>';
+  for (const [n, L] of gruposMesa()) {
+    const F = L.map(tk => { const e = S[tk], u = e?.ops.length ? e.ops[e.ops.length - 1] : null, x = VX[tk], lb = libroDe(tk); return { tk, p: u?.p ?? x?.p, v: u ? e.varp : x?.v == null ? null : x.v * 100, m: u && !CARGADA.has(tk) && !/^(AL|GD)30/.test(tk) ? e.ops.reduce((a, o) => a + o.m, 0) : x?.m, c: lb?.bids?.[0]?.[0], q: lb?.offers?.[0]?.[0] }; });
+    const con = F.filter(f => f.p != null).sort((a, b) => (b.v ?? -99) - (a.v ?? -99)), sin = F.filter(f => f.p == null).map(f => f.tk.replace('N:', '')), adr = n.startsWith('ADR');
+    h += `<h3>${n} <small>· ${con.length} con operaciones hoy</small></h3>`;
+    if (con.length) h += `<table><thead><tr><th>Especie</th><th>Último</th><th>Var. día</th>${adr ? '' : '<th>Compra</th><th>Venta</th><th>Monto</th>'}</tr></thead><tbody>${con.map(f => { const us = adr || monDe(f.tk) === 'USD'; return `<tr class="${elegidas.includes(f.tk) ? 'sel' : ''}"><td${adr ? ' style="cursor:default"' : ` data-tk="${escP(f.tk)}"`}>${escP(f.tk.replace('N:', ''))}</td><td>${us ? 'US$ ' : '$ '}${ar(f.p, dc(f.p))}</td><td class="${claseVar(f.v)}">${sg(f.v, 2)}</td>${adr ? '' : `<td>${f.c > 0 ? ar(f.c, dc(f.c)) : '—'}</td><td>${f.q > 0 ? ar(f.q, dc(f.q)) : '—'}</td><td>${f.m ? us ? ar(f.m / 1e3, 0) + ' <small>mil US$</small>' : ar(f.m / 1e6, 0) + ' <small>M$</small>' : '—'}</td>`}</tr>`; }).join('')}</tbody></table>`;
+    if (sin.length) h += `<p class="nota">Sin operaciones: ${escP(sin.join(', '))}</p>`;
+  }
+  box.innerHTML = h; box.scrollLeft = lado;
+}
+$('mercado').onclick = ev => { const tk = ev.target.closest('[data-tk]')?.dataset.tk; if (tk) alternar(tk); };
+$('btnMercado').onclick = () => { const b = $('mercado'); b.hidden = !b.hidden; $('btnMercado').classList.toggle('on', !b.hidden); pintar(); };
+
 function pintarCarteras() {
   const box = $('carteras'); if (box.hidden) return;
   if (!CARTERAS) { box.innerHTML = '<p class="nota">No se pudo leer carteras.json.</p>'; return; }
@@ -697,7 +746,10 @@ async function leerPadron() {
     const mon = l.includes(',MEP,') ? 'MEP' : l.includes(',CCL,') ? 'CCL' : 'ARS'; if (mon === 'CCL') continue;
     const d = f[i('desde')], h = f[i('hasta')]; P[f[i('ticker')]] = { tipo: f[i('tipo')], moneda: mon, vigente: d <= hoy && (!h || hoy < h) };
   }
-  PADRON = P; pintar();
+  try { CEDEARS_MESA = (await (await fetch('mesa.json', { cache: 'no-store' })).json()).cedears; } catch (e) {}
+  PADRON = P;
+  for (const k in P) if (P[k].moneda === 'MEP' && !BONOS_D.includes(k)) BONOS_D.push(k);
+  armar(); for (const tk of elegidas) cargarAncho(tk);
 }
 const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
 const f2 = v => v == null ? 's/d' : (v < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(v), 2);
@@ -706,12 +758,12 @@ const escP = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': 
 const cuando = iso => new Date(iso).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 let cPapel = null, PAPEL = [], papelListo = null, soyYo = false, planPapel = null;
 const LIBRO_T = {};                                                     // cuándo llegó el último libro de cada especie
-const ultimoP = tk => { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1].p : VX[tk] ?? null; };
+const ultimoP = tk => { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1].p : VX[tk]?.p ?? null; };
 const mepP = () => ultimoP('$MEP');
 
 // recorre el libro real, renglón por renglón. tope: { plata } (en la moneda de la especie, comisión incluida), { cant } o { neto } (venta que deja ese neto)
 function barrer(tk, lado, tope) {
-  const lb = libroDe(tk), ren = ((lado === 'COMPRA' ? lb?.offers : lb?.bids) || []).filter(x => x[0] > 0 && x[1] > 0);
+  const lb = libroDe(tk), ren = ((lado === 'COMPRA' ? lb?.offers : lb?.bids) || []).filter(x => x[0] > 0 && x[1] > 0 && (tope.lim == null || (lado === 'COMPRA' ? x[0] <= tope.lim + 1e-9 : x[0] >= tope.lim - 1e-9)));
   const cada = cadaDe(tk), tasa = tasaDe(tk), det = [];
   let cant = 0, monto = 0, corto = true;
   for (const [p, q] of ren) {
@@ -757,6 +809,25 @@ function estadoPapel() {
 function valeHoy(tk, cant) {                                            // US$ que deja vender hoy al último precio, con comisión; los pesos, al MEP
   const u = ultimoP(tk), m = monDe(tk) === 'ARS' ? mepP() : 1; return u == null || !m ? null : cant * u / cadaDe(tk) * (1 - tasaDe(tk)) / m;
 }
+// órdenes con precio: lo ejecutado se deduce de las operaciones con el mismo grupo
+let ORDENES = [];
+const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+function ordenes() {
+  return ORDENES.map(o => { const L = PAPEL.filter(x => x.grupo === o.grupo && (x.tipo === 'COMPRA' || x.tipo === 'VENTA')), hecho = L.reduce((a, x) => a + +x.cantidad, 0), cant = +o.cantidad;
+    return { ...o, cant, lim: +o.limite, hecho, falta: cant - hecho, prom: hecho ? L.reduce((a, x) => a + x.cantidad * x.precio, 0) / hecho : null, estado: hecho >= cant ? 'Ejecutada' : o.cancelada ? 'Cancelada' : o.vence && o.vence < hoyBA() ? 'Vencida' : hecho ? 'Parcial' : 'Pendiente' }; });
+}
+const vivas = () => ordenes().filter(o => o.estado === 'Pendiente' || o.estado === 'Parcial');
+// lo comprometido en órdenes pendientes: dólares (los pesos, al MEP y con 1,5% de margen por el cambio) y nominales
+const reservado = () => vivas().filter(o => o.lado === 'COMPRA').reduce((a, o) => a + o.falta * o.lim / cadaDe(o.especie) * (1 + tasaDe(o.especie)) * (monDe(o.especie) === 'ARS' ? 1.015 / (mepP() || Infinity) : 1), 0);
+const enOrden = (cuenta, car, tk) => vivas().filter(o => o.lado === 'VENTA' && o.cuenta === cuenta && o.cartera === car && o.especie === tk).reduce((a, o) => a + o.falta, 0);
+function htmlOrdenes() {
+  const L = ordenes().reverse(), V = L.filter(o => o.falta > 0 && (o.estado === 'Pendiente' || o.estado === 'Parcial')), F = L.filter(o => !V.includes(o)).slice(0, 10); if (!L.length) return '';
+  const fila = o => { const us = monDe(o.especie) === 'USD' ? 'US$ ' : '$ ', u = ultimoP(o.especie); return `<tr><td>${escP(o.especie)}</td><td>${o.lado === 'COMPRA' ? 'Compra' : 'Venta'} · ${escP(o.cartera)}</td><td>${ar(o.hecho)} de ${ar(o.cant)}</td><td>${us}${ar(o.lim, 3)}</td><td>${u == null ? 's/d' : us + ar(u, dc(u))}</td><td>${o.prom ? us + ar(o.prom, 3) : '—'}</td><td>${o.estado}</td><td>${V.includes(o) ? (soyYo ? `<button type="button" data-cancelar="${o.id}">Cancelar</button>` : o.vence ? 'por el día' : 'hasta cancelar') : cuando(o.creado)}</td></tr>`; };
+  return `<h3>Órdenes con precio <small>· ${V.length} pendientes</small></h3><table><thead><tr><th>Activo</th><th>Orden</th><th>Ejecutado</th><th>Precio puesto</th><th>Último</th><th>Precio logrado</th><th>Estado</th><th></th></tr></thead><tbody>${[...V, ...F].map(fila).join('')}</tbody></table>`;
+}
+async function cancelarOrden(id) { const { error } = await cPapel.from('papel_ordenes').update({ cancelada: new Date().toISOString() }).eq('id', id); await leerPapel(); if (error) alertaPapel('No se pudo cancelar: ' + error.message); }
+const alertaPapel = t => { $('operar').hidden = false; avisoP(t); };
+$('carteras').addEventListener('click', ev => { const b = ev.target.closest('[data-cancelar]'); if (b) { b.disabled = true; cancelarOrden(+b.dataset.cancelar); } });
 const sumaN = L => L.some(x => x == null) ? null : L.reduce((a, b) => a + b, 0);
 function tablasPos(e) {
   let h = '';
@@ -773,10 +844,11 @@ function tablasPos(e) {
   return h;
 }
 function htmlPapel() {
-  if (!PAPEL.length) return '';
+  if (!PAPEL.length && !ORDENES.length) return '';
   const { cta, base } = estadoPapel(), m = mepP(), cars = Object.values(cta.car);
   const enPos = sumaN(cars.flatMap(c => Object.entries(c.pos).map(([t, p]) => valeHoy(t, p.cant)))), total = enPos == null || (cta.ars && !m) ? null : cta.usd + (cta.ars ? cta.ars / m : 0) + enPos, res = total == null ? null : total - cta.aporte;
   let h = `<h2>Cuenta de rotación</h2><div class="res"><span>Puesto por vos <b>US$ ${ar(cta.aporte, 2)}</b></span><span>Efectivo <b>US$ ${ar(cta.usd, 2)}</b>${cta.ars ? ` <b>+ $ ${ar(cta.ars, 2)}</b>` : ''}</span><span>En activos, si vendés ahora <b>${enPos == null ? 's/d' : 'US$ ' + ar(enPos, 2)}</b></span><span>Total <b>${total == null ? 's/d' : 'US$ ' + ar(total, 2)}</b></span><span>Resultado <b class="${claseVar(res)}">${f2(res)}${res == null || !cta.aporte ? '' : ' (' + sg(res / cta.aporte * 100, 2) + ')'}</b></span></div><p class="nota">Práctica, sin dinero real. Resultados en dólares, netos de comisiones de entrada y salida. Los pesos se miden al MEP del momento; pasarlos a dólares tiene además el costo del cambio.</p>`;
+  h += htmlOrdenes();
   for (const c of cars) {
     const v = sumaN(Object.entries(c.pos).map(([t, p]) => { const x = valeHoy(t, p.cant); return x == null ? null : x - p.costo; })), r = v == null ? null : v + c.ventas.reduce((a, x) => a + x.res, 0) - c.cambio;
     h += `<h3>${escP(c.id)} <small>(abierta el ${cuando(c.desde).slice(0, 10)}${Object.keys(c.pos).length ? '' : ', cerrada'})</small></h3>${tablasPos(c)}<div class="res"><span>${Object.keys(c.pos).length ? 'Resultado si vendés ahora' : 'Resultado final'} <b class="${claseVar(r)}">${f2(r)}${r == null || !c.comprado ? '' : ' (' + sg(r / c.comprado * 100, 2) + ' de lo comprado)'}</b></span>${c.cambio > 0.005 ? `<span>Incluye costo de cambio US$ ${ar(c.cambio, 2)}</span>` : ''}</div>`;
@@ -786,7 +858,8 @@ function htmlPapel() {
 }
 async function leerPapel() {
   const { data, error } = await cPapel.from('papel_ops').select('*').order('id', { ascending: true }).limit(1000);
-  papelListo = !error; if (!error) PAPEL = data;
+  const r2o = await cPapel.from('papel_ordenes').select('*').order('id', { ascending: true }).limit(1000);
+  papelListo = !error && !r2o.error; if (!error) PAPEL = data; if (!r2o.error) ORDENES = r2o.data;
   pintar();
 }
 async function verSesion() {
@@ -810,7 +883,7 @@ function pantallaOperar() {
     return;
   }
   box.innerHTML = `<div class="lbl">Práctica, sin dinero real. No manda órdenes al mercado.</div><div id="papCta" class="nota"></div>
-    <label>Qué querés hacer<select id="papQue"><option value="COMPRAR">Comprar</option><option value="VENDER">Vender</option><option value="EFECTIVO">Poner o sacar efectivo</option><option value="CAMBIO">Pasar pesos a dólares</option></select></label>
+    <label>Qué querés hacer<select id="papQue"><option value="COMPRAR">Orden de compra</option><option value="VENDER">Orden de venta</option><option value="REPETIR">Comprar con la proporción de otra cartera</option><option value="EFECTIVO">Poner o sacar efectivo</option><option value="CAMBIO">Pasar pesos a dólares</option></select></label>
     <div id="papForm" style="display:grid;gap:10px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="papVer" type="button">Ver la operación</button><button id="papOk" type="button" hidden>Confirmar</button><button id="papSalir" type="button">Salir</button></div>
     <div id="papPlan" class="todas" style="margin:0" hidden></div><div id="papAviso" class="nota" role="status"></div>`;
@@ -818,6 +891,8 @@ function pantallaOperar() {
   $('papSalir').onclick = async () => { await cPapel.auth.signOut(); soyYo = false; pantallaOperar(); };
   box.oninput = () => { planPapel = null; $('papOk').hidden = true; $('papPlan').hidden = true; avisoP(''); };
   $('papQue').onchange = formOperar;
+  box.addEventListener('input', () => pintarOrden(true));
+  box.onclick = ev => { const x = ev.target.closest('[data-px]')?.dataset.px; if (x && $('papLim')) { $('papTipo').value = 'PRECIO'; $('papLim').value = x.replace('.', ','); planPapel = null; $('papOk').hidden = $('papPlan').hidden = true; pintarOrden(true); } };   // tocar un renglón pone ese precio
   if (!estadoPapel().cta.aporte) $('papQue').value = 'EFECTIVO';
   formOperar();
 }
@@ -825,6 +900,25 @@ const opcs = L => L.map(t => `<option>${t}</option>`).join('');
 const GRUPOS = [['Acciones en pesos', 'ACCIONES', 'ARS'], ['Acciones en dólar MEP', 'ACCIONES', 'MEP'], ['CEDEAR en pesos', 'CEDEARS', 'ARS'], ['CEDEAR en dólar MEP', 'CEDEARS', 'MEP'], ['Bonos en dólar MEP', 'BONOS', 'MEP'], ['Bonos en pesos', 'BONOS', 'ARS'], ['Letras en pesos', 'LETRAS', 'ARS'], ['Obligaciones negociables en dólar MEP', 'ON', 'MEP']];
 const opEsp = () => '<option value="">(ninguno)</option>' + GRUPOS.map(([n, tp, m]) => { const L = Object.keys(PADRON).filter(k => PADRON[k].vigente && PADRON[k].tipo === tp && PADRON[k].moneda === m).sort(); return L.length ? `<optgroup label="${n}">${opcs(L)}</optgroup>` : ''; }).join('');
 const tengo = () => { const { cta, base } = estadoPapel(), L = []; for (const c of Object.values(cta.car)) for (const [t, p] of Object.entries(c.pos)) L.push({ cuenta: 'ROTACION', car: c.id, tk: t, cant: p.cant }); for (const b of Object.values(base)) for (const [t, p] of Object.entries(b.pos)) L.push({ cuenta: b.id, car: b.id, tk: t, cant: p.cant }); return L; };
+const opCartera = cta => { let n = 1; while (cta.car['R' + n]) n++; return `<option value="R${n}">Abrir nueva: R${n}</option>${Object.values(cta.car).map(c => `<option value="${escP(c.id)}">Sumar a ${escP(c.id)} (${escP(Object.keys(c.pos).join(' + ') || 'cerrada')})</option>`).join('')}`; };
+const CAMPOS = (v, todo) => `<div id="papInfo" class="nota" style="font-size:14px"></div><label>Tipo de orden<select id="papTipo"><option value="MERCADO">A precio de mercado: se ejecuta ya</option><option value="PRECIO">Con precio: espera hasta que se alcance</option></select></label>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Cantidad a ${v}<input id="papNum" inputmode="decimal" autocomplete="off"></label><label id="papLimL" hidden>${todo ? 'Precio mínimo' : 'Precio máximo'}<input id="papLim" inputmode="decimal" autocomplete="off"></label></div>
+  <label id="papVigL" hidden>Vigencia<select id="papVig"><option value="DIA">Por el día</option><option value="CANC">Hasta que la cancele</option></select></label>${todo ? '<div><button id="papTodo" type="button">Todo lo que tengo</button></div>' : ''}<div id="papLibro" class="todas" style="margin:0"></div>`;
+const conPrecio = () => $('papTipo')?.value === 'PRECIO';
+const enVenta = () => { const [car, tk] = ($('papTen')?.value ?? '').split('|'); return tengo().find(y => y.car === car && y.tk === tk); };
+// boleta en vivo: tenencia, último precio, libro con lo que toma la orden de cada renglón y total. Se rehace cada segundo sin tocar los campos
+let ordenT = 0;
+function pintarOrden(ya) {
+  if ($('operar').hidden || !$('papLibro') || (!ya && Date.now() - ordenT < 1000)) return; ordenT = Date.now();
+  const venta = $('papQue').value === 'VENDER', y = venta ? enVenta() : null, tk = venta ? y?.tk : $('papAct').value;
+  for (const k of ['papLimL', 'papVigL']) { $(k).hidden = !conPrecio(); $(k).style.display = conPrecio() ? '' : 'none'; }
+  if (!tk) { $('papInfo').textContent = 'Elegí el activo.'; $('papLibro').innerHTML = ''; return; }
+  const us = monDe(tk) === 'USD' ? 'US$ ' : '$ ', u = ultimoP(tk), lb = libroDe(tk), lado = venta ? 'VENTA' : 'COMPRA', q = numAr($('papNum').value), L = conPrecio() ? numAr($('papLim').value) : NaN, pf = v => ar(v, Math.min(4, Math.max(dc(v), (String(v).split('.')[1] || '').length)));
+  $('papInfo').innerHTML = `${venta ? `Tenés <b>${ar(y.cant)}</b> de ${escP(tk)}${enOrden(y.cuenta, y.car, tk) ? ` (${ar(enOrden(y.cuenta, y.car, tk))} ya en órdenes de venta)` : ''}. ` : ''}Último precio: <b>${u == null ? 's/d' : us + pf(u)}</b>${cadaDe(tk) === 100 ? ' cada 100 nominales' : ''}. ${sinLibro(tk) ? 'Sin libro reciente.' : `Libro recibido hace ${Math.round((Date.now() - LIBRO_T[tk]) / 1000)} s.`}`;
+  const p = q >= 1 ? barrer(tk, lado, { cant: Math.floor(q), lim: L > 0 ? L : null }) : null, ren = (venta ? lb?.bids : lb?.offers) || [], toma = new Map(p?.det || []);
+  if (!ren.length) { $('papLibro').innerHTML = `<p class="nota">No hay ${venta ? 'compradores' : 'vendedores'} en el libro.</p>`; return; }
+  $('papLibro').innerHTML = `<table><thead><tr><th>${venta ? 'Te compran a' : 'Te venden a'}</th><th>Cantidad</th><th>Toma tu orden</th></tr></thead><tbody>${ren.map(([a, b]) => `<tr class="${toma.has(a) ? 'sel' : ''}"><td data-px="${a}">${us}${pf(a)}</td><td>${ar(b)}</td><td>${toma.has(a) ? '<b>' + ar(toma.get(a)) + '</b>' : '—'}</td></tr>`).join('')}</tbody></table>${p ? `<p class="nota">${p.cant ? `Precio promedio ${us}${ar(p.precio, 3)}. ${venta ? 'Cobrás' : 'Pagás'} ${us}${ar(venta ? p.monto - p.costo : p.monto + p.costo, 2)} con comisión.` : 'A ese precio hoy no hay contraparte: la orden queda esperando.'}${p.cant && p.corto ? conPrecio() ? ` Se ejecutan ya ${ar(p.cant)} de ${ar(Math.floor(q))}; el resto queda esperando.` : ` Se ejecutan ${ar(p.cant)} de ${ar(Math.floor(q))}: el libro no muestra más.` : ''}</p>` : ''}`;
+}
 function formOperar() {
   const q = $('papQue').value, f = $('papForm'), { cta } = estadoPapel(); avisoP('');
   $('papCta').textContent = `Efectivo disponible: US$ ${ar(cta.usd, 2)}${cta.ars ? ` y $ ${ar(cta.ars, 2)}` : ''}. Puesto: US$ ${ar(cta.aporte, 2)} de ${ar(TOPE_CUENTA)}.`;
@@ -833,10 +927,14 @@ function formOperar() {
   } else if (q === 'CAMBIO') f.innerHTML = `<div class="nota">Pasa todos los pesos ($ ${ar(cta.ars, 2)}) a dólares con AL30 y AL30D, con sus comisiones.</div>`;
   else if (q === 'VENDER') {
     const L = tengo(), G = [...new Set(L.map(x => x.car))];
-    f.innerHTML = L.length ? `<label>Activo en cartera<select id="papTen">${G.map(g => `<optgroup label="${escP(g)}${L.find(x => x.car === g).cuenta === 'ROTACION' ? '' : ' (original)'}">${L.filter(x => x.car === g).length > 1 ? `<option value="${escP(g)}|*">${escP(g)}: vender todo</option>` : ''}${L.filter(x => x.car === g).map(x => `<option value="${escP(g)}|${escP(x.tk)}">${escP(g)}: ${escP(x.tk)} (${ar(x.cant)})</option>`).join('')}</optgroup>`).join('')}</select></label><label>Cantidad (vacío = todo)<input id="papNum" inputmode="decimal" autocomplete="off"></label>` : '<div class="nota">No hay activos en cartera.</div>';
+    f.innerHTML = L.length ? `<label>Activo en cartera<select id="papTen">${G.map(g => `<optgroup label="${escP(g)}${L.find(x => x.car === g).cuenta === 'ROTACION' ? '' : ' (original)'}">${L.filter(x => x.car === g).map(x => `<option value="${escP(g)}|${escP(x.tk)}">${escP(g)}: ${escP(x.tk)} · tenés ${ar(x.cant)}</option>`).join('')}</optgroup>`).join('')}</select></label>${CAMPOS('vender', true)}` : '<div class="nota">No hay activos en cartera.</div>';
+    if (L.length) { $('papTen').onchange = () => { $('papNum').value = ''; $('papLim').value = ''; pintarOrden(true); }; $('papTodo').onclick = () => { const y = enVenta(); if (y) { $('papNum').value = ar(y.cant - enOrden(y.cuenta, y.car, y.tk)); $('papOk').hidden = $('papPlan').hidden = true; planPapel = null; pintarOrden(true); } }; }
+    pintarOrden(true);
+  } else if (q === 'COMPRAR') {
+    f.innerHTML = `<label>Cartera<select id="papCar">${opCartera(cta)}</select></label><label>Activo<select id="papAct">${opEsp()}</select></label>${CAMPOS('comprar', false)}`;
+    $('papAct').onchange = () => { $('papNum').value = ''; $('papLim').value = ''; pintarOrden(true); }; pintarOrden(true);
   } else {
-    let n = 1; while (cta.car['R' + n]) n++;
-    f.innerHTML = `<label>Cartera<select id="papCar"><option value="R${n}">Abrir nueva: R${n}</option>${Object.values(cta.car).map(c => `<option value="${escP(c.id)}">Sumar a ${escP(c.id)} (${escP(Object.keys(c.pos).join(' + ') || 'cerrada')})</option>`).join('')}</select></label>
+    f.innerHTML = `<label>Cartera<select id="papCar">${opCartera(cta)}</select></label>
       <label>Copiar activos y proporción de<select id="papCop"><option value="">(elijo yo)</option>${(CARTERAS?.carteras || []).map(c => `<option value="${c.id}">${c.id} · ${escP(c.nombre)}</option>`).join('')}</select></label>
       <label>Monto total en US$, comisión incluida<input id="papNum" inputmode="decimal" autocomplete="off"></label>
       ${[1, 2, 3, 4].map(i => `<div style="display:grid;grid-template-columns:2fr 1fr;gap:8px"><label>Activo ${i}<select class="papT">${opEsp()}</select></label><label>% del monto<input class="papP" inputmode="decimal" autocomplete="off" value="${i === 1 ? 100 : ''}"></label></div>`).join('')}`;
@@ -866,18 +964,33 @@ function armarPlan() {
     const c = cambiar(false, cta.ars); if (!c) return { error: 'El libro de AL30 no alcanza, o los pesos son muy pocos.' };
     fila({ tipo: 'CAMBIO', ...c }); return { filas, notas };
   }
-  if (q === 'VENDER') {
-    if (!$('papTen')) return { error: 'No hay activos en cartera.' };
-    const [car, tk] = $('papTen').value.split('|'), L = tengo().filter(y => y.car === car && (tk === '*' || y.tk === tk));
-    if (!L.length) return { error: 'Ese activo ya no está en cartera.' };
-    if (txt && tk === '*') return { error: 'Para vender todo, dejá la cantidad vacía.' };
-    if (txt && !(x >= 1)) return mal; if (txt && x > L[0].cant) return { error: `Tenés ${ar(L[0].cant)} de ${tk}.` };
-    const s = falta(L.map(y => y.tk)); if (s) return s;
-    for (const y of L) {
-      const p = barrer(y.tk, 'VENTA', { cant: txt ? Math.floor(x) : y.cant }), n = r2(p.monto - p.costo); if (!p.cant) return { error: `No hay compradores de ${y.tk} en el libro.` };
-      if (p.mon === 'ARS' && !mepP()) return sinMep; corta(p);
-      fila({ tipo: 'VENTA', cuenta: y.cuenta, cartera: car, especie: p.tk, cantidad: p.cant, precio: +p.precio.toFixed(6), moneda: p.mon, costo: p.costo, [p.mon === 'ARS' ? 'ars' : 'usd']: n, detalle: { libro: p.det } });
+  if (q === 'VENDER' || q === 'COMPRAR') {
+    const venta = q === 'VENDER', y = venta ? enVenta() : null, tk = venta ? y?.tk : $('papAct').value, precio = conPrecio(), lim = precio ? numAr($('papLim').value) : null, us = tk && monDe(tk) === 'USD' ? 'US$ ' : '$ ';
+    if (!tk) return { error: venta ? 'No hay activos en cartera.' : 'Elegí el activo.' };
+    if (!(x >= 1) || x !== Math.floor(x)) return { error: 'Poné la cantidad, en números enteros.' };
+    if (precio && !(lim > 0)) return { error: 'Poné el precio: usá coma para los decimales, por ejemplo 3,47.' };
+    if (venta) { const enO = enOrden(y.cuenta, y.car, tk); if (x > y.cant - enO) return { error: `Tenés ${ar(y.cant)} de ${tk}${enO ? `, con ${ar(enO)} ya en órdenes de venta` : ''}.` }; }
+    if (precio) {
+      const u = ultimoP(tk); if (monDe(tk) === 'ARS' && !mepP()) return sinMep;
+      const cuesta = x * lim / cadaDe(tk) * (1 + tasaDe(tk)) * (monDe(tk) === 'ARS' ? 1.015 / mepP() : 1), libre = cta.usd + (cta.ars && mepP() ? cta.ars / mepP() : 0) - reservado();
+      if (!venta && cuesta > libre + 0.005) return { error: `Puede costar hasta US$ ${ar(cuesta, 2)} y tenés libres US$ ${ar(Math.max(0, libre), 2)}, descontadas las órdenes pendientes.` };
+      if (u && Math.abs(lim / u - 1) > 0.2) notas.push(`Ojo: el precio está a ${sg((lim / u - 1) * 100, 1)} del último.`);
+      notas.push('Se ejecuta solo si el mercado llega a ese precio; puede no pasar.');
+      return { orden: { cuenta: venta ? y.cuenta : 'ROTACION', cartera: venta ? y.car : $('papCar').value, lado: venta ? 'VENTA' : 'COMPRA', especie: tk, cantidad: x, limite: lim, vence: $('papVig').value === 'DIA' ? hoyBA() : null }, filas: [], notas };
     }
+    const s = falta([tk]); if (s) return s; if (monDe(tk) === 'ARS' && !mepP()) return sinMep;
+    const p = barrer(tk, venta ? 'VENTA' : 'COMPRA', { cant: x, lim });
+    if (!p.cant) return { error: `No hay ${venta ? 'compradores' : 'vendedores'} de ${tk} en el libro.` };
+    if (p.corto) notas.push(`Se ejecutan ${ar(p.cant)} de ${ar(x)}: es lo que muestran los cinco renglones del libro. Para el resto podés dejar una orden con precio.`);
+    const car = venta ? y.car : $('papCar').value, n = venta ? r2(p.monto - p.costo) : r2(p.monto + p.costo);
+    const res = reservado(); if (!venta && p.mon === 'USD' && n > cta.usd - res + 0.005) return { error: `Cuesta US$ ${ar(n, 2)} y el efectivo libre es US$ ${ar(Math.max(0, cta.usd - res), 2)}${res ? ', descontadas las órdenes pendientes' : ''}.` };
+    if (!venta && p.mon === 'ARS' && n > cta.ars + 0.005) {      // los pesos que faltan salen de los dólares, por AL30
+      const s2 = falta(['AL30', 'AL30D']); if (s2) return s2;
+      const c = cambiar(true, n - cta.ars); if (!c) return { error: 'El libro de AL30 no alcanza para el cambio a pesos.' };
+      if (-c.usd > cta.usd - res + 0.005) return { error: `Hacen falta US$ ${ar(-c.usd, 2)} y el efectivo libre es US$ ${ar(Math.max(0, cta.usd - res), 2)}.` };
+      fila({ tipo: 'CAMBIO', cartera: car, ...c });
+    }
+    fila({ tipo: venta ? 'VENTA' : 'COMPRA', cuenta: venta ? y.cuenta : 'ROTACION', cartera: car, especie: tk, cantidad: p.cant, precio: +p.precio.toFixed(6), moneda: p.mon, costo: p.costo, [p.mon === 'ARS' ? 'ars' : 'usd']: venta ? n : -n, detalle: { libro: p.det, pedida: x, limite: lim } });
     return { filas, notas };
   }
   if (!(x > 0)) return mal;
@@ -903,33 +1016,38 @@ function armarPlan() {
     const n = r2(p.monto + p.costo); if (p.mon === 'USD') dolares -= n; else pesos += tope - n;
     fila({ tipo: 'COMPRA', cartera: car, especie: p.tk, cantidad: p.cant, precio: +p.precio.toFixed(6), moneda: p.mon, costo: p.costo, [p.mon === 'ARS' ? 'ars' : 'usd']: -n, detalle: { libro: p.det } });
   }
-  if (dolares < -0.005) return { error: `No alcanza: el efectivo disponible es US$ ${ar(cta.usd, 2)}${cta.ars ? ` y $ ${ar(cta.ars, 2)}` : ''}.` };
+  if (dolares < reservado() - 0.005) return { error: `No alcanza: el efectivo disponible es US$ ${ar(cta.usd, 2)}${cta.ars ? ` y $ ${ar(cta.ars, 2)}` : ''}.` };
   return { filas, notas };
 }
 const NOMB = { APORTE: 'Poner efectivo', RETIRO: 'Sacar efectivo', CAMBIO: 'Cambio por AL30', COMPRA: 'Compra', VENTA: 'Venta' };
 function verPlan() {
   const pl = armarPlan(); if (pl.error) { planPapel = null; $('papOk').hidden = true; $('papPlan').hidden = true; avisoP(pl.error); return; }
+  if (pl.orden) {
+    const o = pl.orden, us = monDe(o.especie) === 'USD' ? 'US$ ' : '$ ';
+    $('papPlan').hidden = false; $('papPlan').innerHTML = `<table><thead><tr><th>Orden con precio</th><th>Cantidad</th><th>${o.lado === 'COMPRA' ? 'Hasta' : 'Desde'}</th><th>Vigencia</th></tr></thead><tbody><tr><td>${o.lado === 'COMPRA' ? 'Compra' : 'Venta'} ${escP(o.especie)}</td><td>${ar(o.cantidad)}</td><td>${us}${ar(o.limite, 3)}</td><td>${o.vence ? 'Por el día' : 'Hasta cancelar'}</td></tr></tbody></table>`;
+    planPapel = { grupo: crypto.randomUUID(), orden: o, t: Date.now() }; $('papOk').hidden = false; $('papOk').disabled = false; avisoP(pl.notas.join(' ')); return;
+  }
   const mov = f => [f.usd ? (f.usd < 0 ? '−' : '+') + plata(Math.abs(f.usd), 'USD') : '', f.ars ? (f.ars < 0 ? '−' : '+') + plata(Math.abs(f.ars), 'ARS') : ''].filter(Boolean).join('<br>');
-  $('papPlan').hidden = false; $('papPlan').innerHTML = `<table><thead><tr><th>Operación</th><th>Cantidad</th><th>Precio</th><th>Efectivo, con comisión</th></tr></thead><tbody>${pl.filas.map(f => `<tr><td>${NOMB[f.tipo]}${f.especie ? ' ' + f.especie : ''}</td><td>${f.cantidad ? ar(f.cantidad) : ''}</td><td>${f.precio ? (f.moneda === 'ARS' ? '$ ' : 'US$ ') + ar(f.precio, 3) : ''}</td><td>${mov(f)}</td></tr>`).join('')}</tbody></table>`;
+  $('papPlan').hidden = false; $('papPlan').innerHTML = `<table><thead><tr><th>Operación</th><th>Cantidad</th><th>Precio</th><th>Efectivo, con comisión</th></tr></thead><tbody>${pl.filas.map(f => `<tr><td>${NOMB[f.tipo]}${f.especie ? ' ' + f.especie : ''}</td><td>${f.cantidad ? ar(f.cantidad) : ''}</td><td>${f.precio ? (f.moneda === 'ARS' ? '$ ' : 'US$ ') + ar(f.precio, 3) : ''}</td><td>${mov(f)}</td></tr>${f.especie && f.detalle.libro.length > 1 ? f.detalle.libro.map(([a, k], i) => `<tr><td><small>renglón ${i + 1}</small></td><td><small>${ar(k)}</small></td><td><small>${ar(a, 3)}</small></td><td></td></tr>`).join('') : ''}`).join('')}</tbody></table>`;
   planPapel = { grupo: crypto.randomUUID(), filas: pl.filas, t: Date.now() }; $('papOk').hidden = false; $('papOk').disabled = false;
   avisoP([...pl.notas, 'Tenés 20 segundos para confirmar a estos precios.'].join(' '));
 }
 async function confirmarPlan() {
   const pl = planPapel; if (!pl) return;
-  if (Date.now() - pl.t > 20000 && !pl.enviado) { planPapel = null; $('papOk').hidden = true; avisoP('Pasaron más de 20 segundos y el libro puede haber cambiado. Tocá "Ver la operación" otra vez.'); return; }
+  if (!pl.orden && Date.now() - pl.t > 20000 && !pl.enviado) { planPapel = null; $('papOk').hidden = true; avisoP('Pasaron más de 20 segundos y el libro puede haber cambiado. Tocá "Ver la operación" otra vez.'); return; }
   pl.enviado = true; $('papOk').disabled = true; avisoP('Anotando…');
-  const { error } = await cPapel.from('papel_ops').insert(pl.filas.map((f, n) => ({ ...f, grupo: pl.grupo, n })));
+  const { error } = pl.orden ? await cPapel.from('papel_ordenes').insert({ ...pl.orden, grupo: pl.grupo }) : await cPapel.from('papel_ops').insert(pl.filas.map((f, n) => ({ ...f, grupo: pl.grupo, n })));
   // si se cortó la conexión y ya había quedado anotada, el grupo repetido (23505) se verifica leyendo el libro
   await leerPapel();
-  if (error && !PAPEL.some(o => o.grupo === pl.grupo)) { $('papOk').disabled = false; avisoP('No se anotó: ' + error.message + '. Podés tocar Confirmar de nuevo.'); return; }
-  pantallaOperar(); avisoP('Anotada. Ya está en el cuadro de abajo.');
+  if (error && ![...PAPEL, ...ORDENES].some(o => o.grupo === pl.grupo)) { $('papOk').disabled = false; avisoP('No se anotó: ' + error.message + '. Podés tocar Confirmar de nuevo.'); return; }
+  pantallaOperar(); avisoP(pl.orden ? 'Orden puesta. La vas a ver abajo hasta que se ejecute, venza o la canceles.' : 'Anotada. Ya está en el cuadro de abajo.');
   $('carteras').hidden = false; $('btnCarteras').classList.add('on'); pintar();
 }
 $('btnOperar').onclick = async () => { const b = $('operar'); b.hidden = !b.hidden; $('btnOperar').classList.toggle('on', !b.hidden); if (!b.hidden && cPapel) { await verSesion(); pantallaOperar(); } };
 function iniciarPapel(url, key) {
   if (!window.supabase) return;
   cPapel = window.supabase.createClient(url, key, { auth: { storageKey: 'mesa.papel' } });   // sesión aparte: no toca la lectura de la cinta
-  leerPadron().catch(() => {}); leerPapel().catch(() => { papelListo = false; }); setInterval(() => leerPapel().catch(() => {}), 60000);
+  leerPadron().catch(() => {}); leerPapel().catch(() => { papelListo = false; }); let vueltaP = 0; setInterval(() => { if (++vueltaP % 6 === 0 || (soyYo && vivas().length)) leerPapel().catch(() => {}); }, 10000);
 }
 
 // ---------- PANEL DE TÍTULOS PÚBLICOS (19/11): soberanos en pesos, MEP y cable, con el dólar implícito de cada bono ----------
@@ -1114,12 +1232,16 @@ $('btnCierre').onclick = () => { const b = $('cierre'); b.hidden = !b.hidden; $(
 
 // ---------- armado y refresco ----------
 function alternar(tk) {
+  if (!elegidas.includes(tk)) cargarAncho(tk);
   elegidas = elegidas.includes(tk) ? elegidas.filter(x => x !== tk) : [...elegidas, tk];
   guardar('mesa.elegidas', elegidas); armar();
 }
 function chips() {
-  $('chips').replaceChildren(...[...PANEL, ...EXTRA].map(tk => { const b = document.createElement('button'); b.type = 'button'; b.textContent = tk;
-    b.className = elegidas.includes(tk) ? 'on' : ''; b.setAttribute('aria-pressed', elegidas.includes(tk)); b.onclick = () => alternar(tk); return b; }));
+  const boton = tk => { const b = document.createElement('button'); b.type = 'button'; b.textContent = tk; b.className = elegidas.includes(tk) ? 'on' : ''; b.setAttribute('aria-pressed', elegidas.includes(tk)); b.onclick = () => alternar(tk); return b; };
+  const G = gruposMesa(), hijos = [];
+  if (!Object.keys(PADRON).length) hijos.push(...[...PANEL, ...EXTRA].map(boton));
+  else for (const [n, L] of G) { if (n === 'ADR en Nueva York') continue; const h = document.createElement('div'); h.className = 'lbl'; h.style.cssText = 'flex-basis:100%;margin-top:6px'; h.textContent = n; hijos.push(h, ...L.map(boton)); }
+  $('chips').replaceChildren(...hijos);
 }
 function armar() {
   const gr = $('grilla');
@@ -1146,7 +1268,7 @@ function pintar() {
     if (!cierreAuto && ahora >= 18 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
     pintarCierre(pn);
     if (!preAuto && modo === 'vivo' && ahora && ahora < 10 * 3600 + 40 * 60) { preAuto = true; $('pre').hidden = false; $('btnPre').classList.add('on'); }
-    pintarPre(); pintarCarteras(); pintarTitulos(); pintarProy();
+    pintarPre(); pintarMercado(); pintarOrden(); pintarCarteras(); pintarTitulos(); pintarProy();
   });
 }
 window.addEventListener('resize', pintar);
@@ -1208,7 +1330,7 @@ async function vivo(url, key) {
   if (!window.supabase) { $('cfgEstado').textContent = 'No cargó la librería de Supabase; revisá la conexión.'; return; }
   if (demoTimer) clearInterval(demoTimer);
   $('velocidad').hidden = true;
-  modo = 'vivo'; S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {}; E1M = {}; E1C = {}; BLQ = {}; ZONA = {};
+  modo = 'vivo'; CARGADA.clear(); S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {}; E1M = {}; E1C = {}; BLQ = {}; ZONA = {};
   $('modo').innerHTML = '<b>CONECTANDO…</b>';
   armar();
   try {
@@ -1225,12 +1347,11 @@ async function vivo(url, key) {
       if (!listo) { cola.push(payload); return; }
       recibirLote(payload);
     }).on('broadcast', { event: 'x' }, ({ payload }) => {
-      for (const [tk, lb] of Object.entries(payload.libro || {})) { LX[tk] = lb; LIBRO_T[tk] = Date.now(); }
-      Object.assign(VX, payload.p || {});
+      recibirX(payload);
     }).subscribe(st => { if (st === 'SUBSCRIBED') $('cfgEstado').textContent = 'Escuchando la cinta en vivo.'; });
     let desdeN = 0;
     for (;;) {
-      const { data, error } = await cliente.from('ops').select('clave,ts,tk,precio,nom,monto,lado,var,acum,maxd,mind').eq('fecha', hoy)
+      const { data, error } = await cliente.from('ops').select('clave,ts,tk,precio,nom,monto,lado,var,acum,maxd,mind').eq('fecha', hoy).not('tk', 'like', 'W:%')
         .order('ts', { ascending: true }).order('clave', { ascending: true }).range(desdeN, desdeN + 999);
       if (error) throw error;
       for (const r of data) cargarFila(r);
@@ -1238,6 +1359,7 @@ async function vivo(url, key) {
       if (data.length < 1000) break; desdeN += 1000;
     }
     listo = true; for (const p of cola) recibirLote(p);
+    for (const tk of elegidas) cargarAncho(tk);
     cargarCierresAnteriores(hoy).then(pintar);
     const esHoy = fechaVista === new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
     $('modo').innerHTML = esHoy ? '<b>EN VIVO</b> cinta de PPI vía Supabase' : `<b>RUEDA DEL ${fechaVista.split('-').reverse().join('/')}</b> (cerrada)`;
@@ -1275,7 +1397,8 @@ function cargarFila(r) {
     if (!BLQ[tk] || BLQ[tk].n <= r.nom) BLQ[tk] = { n: r.nom, t, imp: r.acum, umbral: r.precio };
     return;
   }
-  if (pre === 'X:') { VX[r.tk.slice(2)] ??= r.precio; return; }   // resto de la cinta: último precio (relevo.py)
+  if (pre === 'X:' || pre === 'N:') { VX[pre === 'N:' ? r.tk : r.tk.slice(2)] ??= { p: r.precio, v: r.var, m: r.acum, t: segDe(r.ts) }; return; }   // resto de la cinta y ADR: último precio
+  if (pre === 'W:') { const tk = r.tk.slice(2); if (CARGADA.has(tk)) agregar(tk, segDe(r.ts), r.precio, r.nom, r.monto, r.lado, r.var); return; }   // operación de la mesa ampliada
   if (pre === 'ZONA:') { ZONA[r.tk.slice(5)] = { rel: r.precio, n: r.nom }; return; }
   if (r.tk && r.tk.startsWith('PRE:')) {      // libro de preapertura (ver relevo.py)
     const tk = r.tk.slice(4), t = segDe(r.ts);

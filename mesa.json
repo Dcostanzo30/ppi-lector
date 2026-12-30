@@ -1,0 +1,15 @@
+{
+ "nota": "CEDEAR con pantalla completa en la mesa: Vista más los 10 de mayor monto promedio (10 ruedas, 14/12/2026 al 29/12/2026, mercado_total). Las acciones, bonos y letras van todos; las ON y el resto de los CEDEAR, solo en la cuenta de rotación.",
+ "cedears": [
+  "MU",
+  "NVDA",
+  "MRNA",
+  "SNDK",
+  "SPY",
+  "GOOGL",
+  "META",
+  "QQQ",
+  "ANT",
+  "ORCL"
+ ]
+}

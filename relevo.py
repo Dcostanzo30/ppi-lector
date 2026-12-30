@@ -1,7 +1,7 @@
 """Relevo en tiempo real: cada operación que llega al lector se manda a Supabase (tabla ops + aviso al instante).
 Si faltan SUPABASE_URL o SUPABASE_SECRET no hace nada. Nunca frena al lector: si Supabase falla, sigue grabando igual."""
-import json, os, queue, threading, time
-from datetime import datetime
+import csv, json, os, queue, threading, time
+from datetime import datetime, timedelta
 import requests
 from pantalla import parsear, num, mejor
 try:
@@ -30,6 +30,151 @@ _medios = {}   # (ticker, tipo) -> (medio del libro, hora)
 # y su libro de 5 puntas como el resto.
 RESUMEN = {"AL30", "AL30D", "AL30C", "GD30", "GD30D", "GD30C"}
 _ult, _ult_cambio = {}, set()
+# Resto de lo que escucha el lector (30/12/2026, cuenta de rotación): lo que no va completo a la mesa va resumido, para poder
+# comprarlo y venderlo en papel. Cada 20 s, por el aviso en vivo "x", los libros y últimos precios que cambiaron (cada 3 min,
+# todos, si la cinta está viva); cada 60 s, una sola fila por especie y día en la tabla ops ("X:TICKER") con el último precio.
+# Va en su propio hilo: si falla, no demora ni la grabación ni la mesa. Se apaga con RESTO=no. No incluye cable (C) ni el ADR.
+def _padron():
+    try:
+        with open(os.environ.get("UNIVERSO", "universo.csv"), encoding="utf-8") as fh:
+            return {(f["ticker"], f["tipo"]) for f in csv.DictReader(fh) if f["anillo"] in ("nucleo", "2")
+                    and f["plazo"] == "A-24HS" and f["moneda"] in ("ARS", "MEP") and f["tipo"] != "ACCIONES-USA"}
+    except Exception as e:
+        print("relevo: sin padrón para el resto:", str(e)[:80], flush=True)
+        return set()
+
+
+RESTO = _padron() if os.environ.get("RESTO", "si") == "si" else set()
+RESTO = {(t, c) for t, c in RESTO if t not in PANEL | MESA_EXTRA | RESUMEN}
+# Mesa ampliada (30/12/2026): de las acciones, los bonos, las letras y los CEDEAR de mesa.json van además todas las operaciones,
+# cada 5 s, con el ticker "W:TICKER" en la tabla ops (la mesa las lee solo si se abre esa especie). Se guarda solo la rueda en curso.
+def _cedears_mesa():
+    try:
+        with open("mesa.json", encoding="utf-8") as fh:
+            return set(json.load(fh)["cedears"])
+    except Exception:
+        return set()
+
+
+_CM = _cedears_mesa()
+ANCHO = {t for t, c in RESTO if c in ("ACCIONES", "BONOS", "LETRAS") or (c == "CEDEARS" and t in _CM)}
+_xl, _xp, _xlc, _xpc, _xf, _xviva = {}, {}, set(), set(), set(), [0.0]
+_xcola, _xvistas = queue.Queue(maxsize=200000), set()
+
+
+def _resto(m, tk):
+    _xviva[0] = time.time()
+    if m.get("Trade") in (True, "true", "True"):
+        p = num(m.get("Price"))
+        if p:
+            fecha, acum = str(m.get("Date", "")), num(m.get("VolumeTotalAmount"))
+            _xp[tk] = {"p": p, "var": num(m.get("VarDay")), "fecha": fecha, "acum": acum}
+            _xpc.add(tk); _xf.add(tk)
+            if tk in ANCHO:
+                nom = num(m.get("VolumeAmount")) or 0.0
+                clave = f"W|{tk}|{fecha}|{p}|{nom}|{acum}"
+                if clave in _xvistas:
+                    return
+                _xvistas.add(clave)
+                try:
+                    ts = datetime.fromisoformat(fecha).replace(tzinfo=None)
+                except ValueError:
+                    ts = datetime.now()
+                lb = _xl.get(tk) or {}
+                bc, bv = (lb.get("bids") or [[None]])[0][0], (lb.get("offers") or [[None]])[0][0]
+                _xcola.put_nowait({"clave": clave, "fecha": ts.strftime("%Y-%m-%d"), "ts": ts.isoformat(timespec="milliseconds"), "tk": "W:" + tk,
+                                   "precio": p, "nom": nom, "monto": num(m.get("VolumeCurrency")) or 0.0, "acum": acum,
+                                   "lado": "C" if bv and p >= bv else "V" if bc and p <= bc else "M",
+                                   "var": num(m.get("VarDay")), "maxd": num(m.get("MaxDay")), "mind": num(m.get("MinDay"))})
+    else:
+        _xl[tk] = {l: [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get(k) or [])[:5] if isinstance(n, dict)]
+                   for l, k in (("bids", "Bids"), ("offers", "Offers"))}
+        _xlc.add(tk); _lt[tk] = time.time()
+
+
+_lt = {}      # ticker -> hora en que llegó su último libro
+
+
+def _libro_con_hora(tk):
+    lb = _xl.get(tk) or _libro.get(tk)
+    return (lb, _lt[tk]) if lb and tk in _lt else None
+
+
+def _tomar(c):
+    """Vacía el conjunto de cambios sin perder los que entran mientras tanto."""
+    t = list(c)
+    for x in t:
+        c.discard(x)
+    return t
+
+
+def _aviso_x(s, payload):
+    r = s.post(f"{URL}/realtime/v1/api/broadcast", timeout=10, headers=_cab(),
+               data=json.dumps({"messages": [{"topic": "cinta", "event": "x", "payload": payload}]}))
+    if r.status_code >= 300:
+        raise RuntimeError(f"aviso {r.status_code} {r.text[:120]}")
+
+
+def _guardar_x(s, filas, modo):
+    r = s.post(f"{URL}/rest/v1/ops?on_conflict=clave", data=json.dumps(filas), timeout=10,
+               headers=_cab({"Prefer": f"resolution={modo}-duplicates,return=minimal"}))
+    if r.status_code >= 300:
+        raise RuntimeError(f"tabla {r.status_code} {r.text[:120]}")
+
+
+def _borrar_ancho_viejo(s):
+    """Saca de la tabla las operaciones "W:" de ruedas anteriores (la cinta original queda en GitHub y Hugging Face)."""
+    hoy = datetime.now().date()
+    for d in range(1, 8):
+        r = s.delete(f"{URL}/rest/v1/ops?fecha=eq.{hoy - timedelta(days=d)}&tk=like.W:*", timeout=60, headers=_cab({"Prefer": "return=minimal"}))
+        if r.status_code >= 300:
+            raise RuntimeError(f"borrado {r.status_code} {r.text[:120]}")
+
+
+def _enviar_resto():
+    s = requests.Session(); t_todo = t_fila = t_lib = 0.0; errores = 0; pend = []
+    try:
+        _borrar_ancho_viejo(s)
+    except Exception as e:
+        print("relevo resto: no se pudo borrar lo viejo:", str(e)[:120], flush=True)
+    while True:
+        time.sleep(5)
+        ahora = time.time()
+        try:
+            while pend or not _xcola.empty():             # operaciones de la mesa ampliada, cada 5 s
+                while not _xcola.empty() and len(pend) < 400:
+                    pend.append(_xcola.get())
+                _guardar_x(s, pend, "ignore"); _aviso_x(s, {"ops": pend}); pend = []
+            if ahora - t_lib < 20 or ahora - _xviva[0] > 120:   # sin mensajes nuevos no se reenvían libros: la mesa ve que quedaron viejos
+                continue
+            t_lib = ahora
+            todo = ahora - t_todo >= 180
+            lib, pre = _tomar(_xlc), _tomar(_xpc)
+            if todo:
+                lib, pre, t_todo = list(_xl), list(_xp), ahora
+            for i in range(0, max(len(lib), len(pre)), 80):
+                _aviso_x(s, {"libro": {t: _xl[t] for t in lib[i:i + 80]}, "p": {t: [_xp[t][k] for k in ("p", "var", "acum")] for t in pre[i:i + 80]}})
+            if ahora - t_fila >= 60 and _xf:
+                t_fila = ahora; tks = _tomar(_xf); filas = []
+                for t in tks:
+                    u = _xp[t]
+                    try:
+                        ts = datetime.fromisoformat(u["fecha"]).replace(tzinfo=None)
+                    except ValueError:
+                        ts = datetime.now()
+                    filas.append({"clave": f"X|{t}|{ts:%Y-%m-%d}", "fecha": f"{ts:%Y-%m-%d}", "ts": ts.isoformat(timespec="milliseconds"),
+                                  "tk": "X:" + t, "precio": u["p"], "nom": 0, "monto": 0, "acum": u["acum"], "lado": "M", "var": u["var"]})
+                try:
+                    _guardar_x(s, filas, "merge")
+                except Exception:
+                    _xf.update(tks); raise
+        except Exception as e:
+            errores += 1; t_todo = 0.0
+            if errores in (1, 10, 100) or errores % 1000 == 0:
+                print(f"{datetime.now():%H:%M:%S} relevo resto: error {errores}: {str(e)[:150]}", flush=True)
+            time.sleep(5)
+
+
 # Preapertura: hasta la primera operación de cada especie de la mesa, cada 20 s se guarda su libro (si cambió) como una
 # fila del ticker sintético "PRE:TICKER" en la tabla ops. Campos: precio = apertura teórica si el libro está cruzado
 # (si no, el medio); nom = cantidad que se ejecutaría a ese precio; acum / var = profundidad de 5 niveles compra / venta;
@@ -83,6 +228,10 @@ def recibir(crudo):
             else:
                 _libro[tk] = {"bids": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Bids") or [])[:5] if isinstance(n, dict)],
                               "offers": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Offers") or [])[:5] if isinstance(n, dict)]}
+                _lt[tk] = time.time()
+            return
+        if (tk, tipo) in RESTO:
+            _resto(m, tk)
             return
         if tipo == "ACCIONES":
             if PANEL and tk not in PANEL and tk not in MESA_EXTRA:
@@ -99,6 +248,7 @@ def recibir(crudo):
             _puntas[tk] = (bc, bv)
             _libro[tk] = {"bids": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Bids") or [])[:5] if isinstance(n, dict)],
                           "offers": [[num(n.get("Price")), num(n.get("Quantity"))] for n in (m.get("Offers") or [])[:5] if isinstance(n, dict)]}
+            _lt[tk] = time.time()
             if tk not in _abrio:
                 _pre[tk] = _libro[tk]; _pre_cambio.add(tk)
             return
@@ -243,6 +393,13 @@ if ACTIVO:
         except Exception as e:
             print(f"relevo: proyección E1 apagada ({str(e)[:80]})", flush=True)
     threading.Thread(target=_enviar, daemon=True).start()
+    if RESTO:
+        threading.Thread(target=_enviar_resto, daemon=True).start()
+    try:      # órdenes de práctica con precio (papel_ejecutor.py): solo lee los libros; no manda nada al mercado
+        import papel_ejecutor
+        threading.Thread(target=papel_ejecutor.correr, args=(URL, _cab, requests.Session(), _libro_con_hora), daemon=True).start()
+    except Exception as e:
+        print("órdenes de práctica: no se pudo cargar:", str(e)[:100], flush=True)
     print("relevo: activo (Supabase)", flush=True)
 else:
     print("relevo: apagado (faltan SUPABASE_URL o SUPABASE_SECRET)", flush=True)
