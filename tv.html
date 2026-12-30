@@ -655,6 +655,20 @@ function pintarCarteras() {
     h += `<div class="res"><span>Total <b>${usd(r.total)}</b></span><span>Resultado neto con costos <b class="${claseVar(r.neto)}">${r.total == null ? 's/d' : (r.neto < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(r.neto), 2) + ' (' + sg(r.netoP, 2) + ')'}</b></span><span>Día <b class="${claseVar(r.dia)}">${r.total == null ? 's/d' : sg(r.dia, 2)}</b></span><span>${c.costos_incluidos ? 'Costos de entrada ya pagados' : 'Costos de entrada'} ${usd(c.costos)}</span></div>`;
     h += `<div class="res"><span>Costo de salida ${usd(r.total == null ? null : r.salida)}</span><span>Resultado si vendés hoy (entrada y salida) <b class="${claseVar(r.vende)}">${r.total == null ? 's/d' : (r.vende < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(r.vende), 2) + ' (' + sg(r.vendeP, 2) + ')'}</b></span></div>`;
   }
+  // venta registrada (30/12/2026): resultado fijo de la venta contra seguir con la cartera al último precio; los dos ya restan entrada y salida
+  const ven = CARTERAS.carteras.filter(c => c.venta);
+  if (ven.length) {
+    const f2 = v => v == null ? 's/d' : (v < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(v), 2);
+    const cel = v => `<td class="${claseVar(v)}">${f2(v)}</td>`;
+    let sv = 0, ss = 0, tv = '';
+    for (const c of ven) {
+      const r = V[c.id], seg = r.total == null ? null : r.vende;
+      sv += c.venta.resultado; ss = ss == null || seg == null ? null : ss + seg;
+      tv += `<tr><td>${c.id} · ${c.nombre}</td><td>${c.venta.precios.map(p => `${p.tk} ${ar(p.precio, 3)} (${p.hora})`).join(' · ')}</td>${cel(c.venta.resultado)}${cel(seg)}${cel(seg == null ? null : seg - c.venta.resultado)}</tr>`;
+    }
+    tv += `<tr><td><b>Total</b></td><td></td>${cel(sv)}${cel(ss)}${cel(ss == null ? null : ss - sv)}</tr>`;
+    h = h.replace('</p>', `</p><h3>Venta del ${ven[0].venta.fecha} a las ${ven[0].venta.hora} contra seguir</h3><table><thead><tr><th>Cartera</th><th>Precio de venta (hora de la última operación)</th><th>Resultado de la venta</th><th>Seguir (si vendés ahora)</th><th>Seguir − venta</th></tr></thead><tbody>${tv}</tbody></table><p class="nota">Los dos resultados ya restan los costos de entrada y de salida. Positivo en la última columna: seguir sumó.</p>`);
+  }
   if (V.A && V.B) {
     const d = V.A.total != null && V.B.total != null ? V.A.total - V.B.total - (CARTERAS.carteras.find(c => c.id === 'A').costos - CARTERAS.carteras.find(c => c.id === 'B').costos) : null;
     const dv = d == null ? null : V.A.vende - V.B.vende;

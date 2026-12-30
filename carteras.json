@@ -120,7 +120,26 @@
      "cada": 100,
      "salida_pct": 0.6
     }
-   ]
+   ],
+   "venta": {
+    "fecha": "30/12/2026",
+    "hora": "15:00",
+    "total": 10898.14,
+    "costo_salida": 70.79,
+    "resultado": 762.3,
+    "precios": [
+     {
+      "tk": "BBARD",
+      "precio": 3.405,
+      "hora": "14:03"
+     },
+     {
+      "tk": "AL41D",
+      "precio": 64.44,
+      "hora": "15:00"
+     }
+    ]
+   }
   },
   {
    "id": "B2",
@@ -144,7 +163,26 @@
      "cada": 100,
      "salida_pct": 0.6
     }
-   ]
+   ],
+   "venta": {
+    "fecha": "30/12/2026",
+    "hora": "15:00",
+    "total": 10473.3,
+    "costo_salida": 31.41,
+    "resultado": 413.31,
+    "precios": [
+     {
+      "tk": "AE38D",
+      "precio": 71.75,
+      "hora": "14:50"
+     },
+     {
+      "tk": "AL41D",
+      "precio": 64.44,
+      "hora": "15:00"
+     }
+    ]
+   }
   },
   {
    "id": "C2",
@@ -168,7 +206,26 @@
      "cada": 100,
      "salida_pct": 0.6
     }
-   ]
+   ],
+   "venta": {
+    "fecha": "30/12/2026",
+    "hora": "15:00",
+    "total": 9886.76,
+    "costo_salida": 40.28,
+    "resultado": -194.72,
+    "precios": [
+     {
+      "tk": "VISTD",
+      "precio": 18.2,
+      "hora": "15:00"
+     },
+     {
+      "tk": "GD41D",
+      "precio": 67.81,
+      "hora": "14:57"
+     }
+    ]
+   }
   },
   {
    "id": "D2",
@@ -193,7 +250,26 @@
      "cada": 1,
      "salida_pct": 0.726
     }
-   ]
+   ],
+   "venta": {
+    "fecha": "30/12/2026",
+    "hora": "15:00",
+    "total": 10265.69,
+    "costo_salida": 74.51,
+    "resultado": 191.19,
+    "precios": [
+     {
+      "tk": "TXARD",
+      "precio": 0.422,
+      "hora": "14:57"
+     },
+     {
+      "tk": "BMA.D",
+      "precio": 6.08,
+      "hora": "14:04"
+     }
+    ]
+   }
   }
  ]
 }
