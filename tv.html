@@ -682,11 +682,23 @@ function pintarCarteras() {
 
 // ---------- OPERACIONES DE PRÁCTICA (30/12/2026): comprar y vender en papel contra el libro en vivo. Leer, todos; anotar, solo el dueño (lo controla Supabase, ver papel/supabase_papel.sql) ----------
 const TOPE_CUENTA = 40000;                                             // US$ de práctica, máximo que se puede poner en la cuenta
-const ESP_USD = [...BONOS_D.filter(t => t.endsWith('D')), 'AL30D', 'GD30D'].sort();
-const ESP_BONO_ARS = ['AE38', 'AL29', 'AL30', 'AL35', 'AL41', 'GD29', 'GD30', 'GD35', 'GD38', 'GD41', 'GD46'];
-const ESP_ARS = [...PANEL, 'VIST', ...ESP_BONO_ARS];
-const esBono = tk => /^(AL|AE|GD)\d\d/.test(tk), cadaDe = tk => esBono(tk) ? 100 : 1, tasaDe = tk => esBono(tk) ? 0.006 : 0.00726;
-const monDe = tk => ESP_USD.includes(tk) ? 'USD' : 'ARS';
+// padrón (universo.csv): lo que escucha el lector, con tipo y moneda. Hasta que carga, alcanza lo que viene completo en la mesa
+let PADRON = {};
+const VX = {}, LX = {};                                                 // resto de la cinta: último precio y libro (ver _resto en relevo.py)
+const tipoDe = tk => PADRON[tk]?.tipo ?? (/^(AL|AE|GD)\d\d/.test(tk) ? 'BONOS' : 'ACCIONES');
+const cadaDe = tk => ['BONOS', 'LETRAS', 'ON'].includes(tipoDe(tk)) ? 100 : 1;
+const tasaDe = tk => ({ BONOS: 0.006, ON: 0.006, LETRAS: 0.002 })[tipoDe(tk)] ?? 0.00726;
+const monDe = tk => (PADRON[tk]?.moneda ?? (BONOS_D.includes(tk) || tk === 'AL30D' || tk === 'GD30D' ? 'MEP' : 'ARS')) === 'MEP' ? 'USD' : 'ARS';
+const libroDe = tk => S[tk]?.libro ?? LX[tk];
+async function leerPadron() {
+  const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10), L = (await (await fetch('universo.csv')).text()).split(/\r?\n/), c = L[0].split(','), i = n => c.indexOf(n), P = {};
+  for (const l of L.slice(1)) {
+    const f = l.split(','); if (!['nucleo', '2'].includes(f[i('anillo')]) || f[i('plazo')] !== 'A-24HS' || f[i('tipo')] === 'ACCIONES-USA') continue;
+    const mon = l.includes(',MEP,') ? 'MEP' : l.includes(',CCL,') ? 'CCL' : 'ARS'; if (mon === 'CCL') continue;
+    const d = f[i('desde')], h = f[i('hasta')]; P[f[i('ticker')]] = { tipo: f[i('tipo')], moneda: mon, vigente: d <= hoy && (!h || hoy < h) };
+  }
+  PADRON = P; pintar();
+}
 const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
 const f2 = v => v == null ? 's/d' : (v < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(v), 2);
 const plata = (v, m) => (m === 'ARS' ? '$ ' : 'US$ ') + ar(v, 2);
@@ -694,12 +706,12 @@ const escP = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': 
 const cuando = iso => new Date(iso).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 let cPapel = null, PAPEL = [], papelListo = null, soyYo = false, planPapel = null;
 const LIBRO_T = {};                                                     // cuándo llegó el último libro de cada especie
-const ultimoP = tk => { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1].p : null; };
+const ultimoP = tk => { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1].p : VX[tk] ?? null; };
 const mepP = () => ultimoP('$MEP');
 
 // recorre el libro real, renglón por renglón. tope: { plata } (en la moneda de la especie, comisión incluida), { cant } o { neto } (venta que deja ese neto)
 function barrer(tk, lado, tope) {
-  const lb = S[tk]?.libro, ren = ((lado === 'COMPRA' ? lb?.offers : lb?.bids) || []).filter(x => x[0] > 0 && x[1] > 0);
+  const lb = libroDe(tk), ren = ((lado === 'COMPRA' ? lb?.offers : lb?.bids) || []).filter(x => x[0] > 0 && x[1] > 0);
   const cada = cadaDe(tk), tasa = tasaDe(tk), det = [];
   let cant = 0, monto = 0, corto = true;
   for (const [p, q] of ren) {
@@ -710,7 +722,7 @@ function barrer(tk, lado, tope) {
   }
   return { tk, lado, mon: monDe(tk), cant, monto: r2(monto), precio: cant ? monto * cada / cant : null, costo: r2(monto * tasa), det, corto };
 }
-const sinLibro = tk => { const lb = S[tk]?.libro; return !lb || !(lb.bids?.length || lb.offers?.length) || !LIBRO_T[tk] || Date.now() - LIBRO_T[tk] > 600000; };
+const sinLibro = tk => { const lb = libroDe(tk); return !lb || !(lb.bids?.length || lb.offers?.length) || !LIBRO_T[tk] || Date.now() - LIBRO_T[tk] > 600000; };
 // dólares <-> pesos con AL30 y AL30D, contra sus puntas y con las dos comisiones. aPesos: consigue ese neto en pesos; si no, vende esos pesos
 function cambiar(aPesos, x) {
   const v = aPesos ? barrer('AL30', 'VENTA', { neto: x }) : null, c = aPesos ? barrer('AL30D', 'COMPRA', { cant: v.cant }) : barrer('AL30', 'COMPRA', { plata: x }), d = aPesos ? null : barrer('AL30D', 'VENTA', { cant: c.cant });
@@ -810,7 +822,8 @@ function pantallaOperar() {
   formOperar();
 }
 const opcs = L => L.map(t => `<option>${t}</option>`).join('');
-const opEsp = () => `<option value="">(ninguno)</option><optgroup label="Acciones y CEDEAR en pesos">${opcs([...PANEL, 'VIST'])}</optgroup><optgroup label="En dólar MEP">${opcs(ESP_USD)}</optgroup><optgroup label="Bonos en pesos">${opcs(ESP_BONO_ARS)}</optgroup>`;
+const GRUPOS = [['Acciones en pesos', 'ACCIONES', 'ARS'], ['Acciones en dólar MEP', 'ACCIONES', 'MEP'], ['CEDEAR en pesos', 'CEDEARS', 'ARS'], ['CEDEAR en dólar MEP', 'CEDEARS', 'MEP'], ['Bonos en dólar MEP', 'BONOS', 'MEP'], ['Bonos en pesos', 'BONOS', 'ARS'], ['Letras en pesos', 'LETRAS', 'ARS'], ['Obligaciones negociables en dólar MEP', 'ON', 'MEP']];
+const opEsp = () => '<option value="">(ninguno)</option>' + GRUPOS.map(([n, tp, m]) => { const L = Object.keys(PADRON).filter(k => PADRON[k].vigente && PADRON[k].tipo === tp && PADRON[k].moneda === m).sort(); return L.length ? `<optgroup label="${n}">${opcs(L)}</optgroup>` : ''; }).join('');
 const tengo = () => { const { cta, base } = estadoPapel(), L = []; for (const c of Object.values(cta.car)) for (const [t, p] of Object.entries(c.pos)) L.push({ cuenta: 'ROTACION', car: c.id, tk: t, cant: p.cant }); for (const b of Object.values(base)) for (const [t, p] of Object.entries(b.pos)) L.push({ cuenta: b.id, car: b.id, tk: t, cant: p.cant }); return L; };
 function formOperar() {
   const q = $('papQue').value, f = $('papForm'), { cta } = estadoPapel(); avisoP('');
@@ -844,6 +857,7 @@ function armarPlan() {
     fila({ tipo: t, usd: t === 'APORTE' ? r2(x) : -r2(x) }); return { filas, notas };
   }
   if (modo !== 'vivo' || fechaVista !== new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10)) return { error: 'La mesa no está en vivo: solo se opera con la rueda abierta.' };
+  const hBA = new Date(Date.now() - 3 * 3600e3).toISOString().slice(11, 16); if (hBA < '10:30' || hBA >= '18:00') return { error: 'Se opera de 10:30 a 18:00, con la rueda abierta.' };
   const falta = L => { const s = [...new Set(L)].filter(sinLibro); return s.length ? { error: `Todavía no llegó un libro reciente de ${s.join(' y ')}. Esperá a que se mueva y probá de nuevo.` } : null; };
   const sinMep = { error: 'Todavía no hay valor del MEP.' }, corta = p => { if (p.corto) notas.push(`Los cinco renglones del libro no alcanzan para ${p.tk}: se opera solo lo que cubren.`); };
   if (q === 'CAMBIO') {
@@ -915,7 +929,7 @@ $('btnOperar').onclick = async () => { const b = $('operar'); b.hidden = !b.hidd
 function iniciarPapel(url, key) {
   if (!window.supabase) return;
   cPapel = window.supabase.createClient(url, key, { auth: { storageKey: 'mesa.papel' } });   // sesión aparte: no toca la lectura de la cinta
-  leerPapel().catch(() => { papelListo = false; }); setInterval(() => leerPapel().catch(() => {}), 60000);
+  leerPadron().catch(() => {}); leerPapel().catch(() => { papelListo = false; }); setInterval(() => leerPapel().catch(() => {}), 60000);
 }
 
 // ---------- PANEL DE TÍTULOS PÚBLICOS (19/11): soberanos en pesos, MEP y cable, con el dólar implícito de cada bono ----------
@@ -1210,6 +1224,9 @@ async function vivo(url, key) {
     canal = cliente.channel('cinta').on('broadcast', { event: 'ops' }, ({ payload }) => {
       if (!listo) { cola.push(payload); return; }
       recibirLote(payload);
+    }).on('broadcast', { event: 'x' }, ({ payload }) => {
+      for (const [tk, lb] of Object.entries(payload.libro || {})) { LX[tk] = lb; LIBRO_T[tk] = Date.now(); }
+      Object.assign(VX, payload.p || {});
     }).subscribe(st => { if (st === 'SUBSCRIBED') $('cfgEstado').textContent = 'Escuchando la cinta en vivo.'; });
     let desdeN = 0;
     for (;;) {
@@ -1258,6 +1275,7 @@ function cargarFila(r) {
     if (!BLQ[tk] || BLQ[tk].n <= r.nom) BLQ[tk] = { n: r.nom, t, imp: r.acum, umbral: r.precio };
     return;
   }
+  if (pre === 'X:') { VX[r.tk.slice(2)] ??= r.precio; return; }   // resto de la cinta: último precio (relevo.py)
   if (pre === 'ZONA:') { ZONA[r.tk.slice(5)] = { rel: r.precio, n: r.nom }; return; }
   if (r.tk && r.tk.startsWith('PRE:')) {      // libro de preapertura (ver relevo.py)
     const tk = r.tk.slice(4), t = segDe(r.ts);
