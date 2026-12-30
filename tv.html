@@ -142,6 +142,7 @@ canvas{display:block;width:100%}
     <button id="btnProy" type="button">Proyección</button>
     <button id="btnTodas" type="button">Ver las 22</button>
     <button id="btnCarteras" type="button">Carteras</button>
+    <button id="btnOperar" type="button">Operar</button>
     <button id="btnRadar" type="button">Radar noche</button>
     <a class="boton" href="piso_techo.html" target="_blank" rel="noopener">Piso y techo</a>
     <button id="btnElegir" type="button">Elegir especies</button>
@@ -166,6 +167,7 @@ canvas{display:block;width:100%}
   <div id="cfgEstado" class="nota"></div>
 </section>
 
+<section id="operar" class="config" hidden></section>
 <section id="carteras" class="todas cierre" hidden></section>
 <section id="radar" class="todas cierre" hidden></section>
 <section id="pre" class="todas cierre" hidden></section>
@@ -675,7 +677,191 @@ function pintarCarteras() {
     const fmt = v => v == null ? 's/d' : (v < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(v), 2);
     h += `<h3>Diferencia A − B (BBARD contra AE38D; las dos tienen AL41D)</h3><div class="res"><span>Resultado neto A − B <b class="${claseVar(d)}">${fmt(d)}</b></span><span>Si vendés hoy, A − B <b class="${claseVar(dv)}">${fmt(dv)}</b></span></div>`;
   }
-  box.innerHTML = h;
+  box.innerHTML = htmlPapel() + h;
+}
+
+// ---------- OPERACIONES DE PRÁCTICA (30/12/2026): comprar y vender en papel contra el libro en vivo. Leer, todos; anotar, solo el dueño (lo controla Supabase, ver papel/supabase_papel.sql) ----------
+const ESP_PAPEL = BONOS_D.filter(t => t.endsWith('D'));                 // solo dólar MEP
+const esBono = tk => /^(AL|AE|GD)\d\d/.test(tk), cadaDe = tk => esBono(tk) ? 100 : 1, tasaDe = tk => esBono(tk) ? 0.006 : 0.00726;
+const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+const f2 = v => v == null ? 's/d' : (v < 0 ? '−' : '+') + 'US$ ' + ar(Math.abs(v), 2);
+const escP = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cuando = iso => new Date(iso).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+let cPapel = null, PAPEL = [], papelListo = null, soyYo = false, planPapel = null;
+const LIBRO_T = {};                                                     // cuándo llegó el último libro de cada especie
+const ultimoP = tk => { const e = S[tk]; return e && e.ops.length ? e.ops[e.ops.length - 1].p : null; };
+
+// recorre el libro real, renglón por renglón. tope: { monto } (US$, comisión incluida) o { cant }
+function barrer(tk, lado, tope) {
+  const lb = S[tk]?.libro, ren = ((lado === 'COMPRA' ? lb?.offers : lb?.bids) || []).filter(x => x[0] > 0 && x[1] > 0);
+  const cada = cadaDe(tk), tasa = tasaDe(tk), det = [];
+  let cant = 0, monto = 0, corto = true;
+  for (const [p, q] of ren) {
+    const libre = tope.cant != null ? tope.cant - cant : Math.floor(((tope.monto / (1 + tasa)) - monto) * cada / p + 1e-9);
+    const k = Math.min(q, Math.max(0, libre));
+    if (k > 0) { det.push([p, k]); cant += k; monto += k * p / cada; }
+    if (k >= libre) { corto = false; break; }
+  }
+  return { tk, lado, cant, monto: r2(monto), precio: cant ? monto * cada / cant : null, costo: r2(monto * tasa), det, corto, hayLibro: ren.length > 0, edad: LIBRO_T[tk] ? (Date.now() - LIBRO_T[tk]) / 1000 : null };
+}
+// estado de cada cartera: base de carteras.json (menos las ya vendidas) más las operaciones anotadas
+function estadoPapel() {
+  const E = {};
+  for (const c of CARTERAS?.carteras || []) {
+    if (c.venta) continue;
+    const e = E[c.id] = { id: c.id, inicial: c.inicial, desde: c.fecha, efectivo: c.efectivo - (c.costos_incluidos ? 0 : c.costos), pos: {}, ventas: [], base: true };
+    for (const x of c.posiciones) { const m = x.cant * x.precio / x.cada; e.pos[x.tk] = { cant: x.cant, costo: m * (1 + x.salida_pct / 100) }; }
+  }
+  for (const o of PAPEL) {
+    const m = +o.monto, k = +o.costo, q = +o.cantidad;
+    if (o.tipo === 'APERTURA') { E[o.cartera] ??= { id: o.cartera, inicial: m, desde: cuando(o.creado).slice(0, 10), efectivo: m, pos: {}, ventas: [], de: o.detalle?.viene_de }; continue; }
+    const e = E[o.cartera]; if (!e) continue;
+    const p = e.pos[o.especie] ??= { cant: 0, costo: 0 };
+    if (o.tipo === 'COMPRA') { e.efectivo -= m + k; p.cant += q; p.costo += m + k; }
+    else {
+      const parte = p.cant ? p.costo * q / p.cant : 0;
+      e.efectivo += m - k; p.cant -= q; p.costo -= parte;
+      e.ventas.push({ tk: o.especie, cant: q, precio: +o.precio, neto: m - k, res: m - k - parte, pct: parte ? ((m - k) / parte - 1) * 100 : null, cuando: o.creado });
+    }
+    if (p.cant <= 1e-9) delete e.pos[o.especie];
+  }
+  return E;
+}
+function valorHoy(e) {                                                  // lo que queda si se vende todo al último precio
+  let v = e.efectivo;
+  for (const [tk, p] of Object.entries(e.pos)) { const u = ultimoP(tk); if (u == null) return null; v += p.cant * u / cadaDe(tk) * (1 - tasaDe(tk)); }
+  return v;
+}
+function htmlPapel() {                                                  // cuadros de lo operado desde la mesa
+  if (!PAPEL.length) return '';
+  const E = estadoPapel(), tocadas = new Set(PAPEL.map(o => o.cartera));
+  let h = '<h2>Operado desde la mesa</h2><p class="nota">Compras y ventas de práctica contra las puntas del libro. "Si vendés ahora" ya resta entrada y salida, al último precio.</p>';
+  for (const id of tocadas) {
+    const e = E[id]; if (!e) continue;
+    const v = valorHoy(e), res = v == null ? null : v - e.inicial;
+    h += `<h3>${escP(id)} <small>(desde el ${escP(e.desde)}${e.de ? ', reapertura de ' + escP(e.de) : ''}; capital US$ ${ar(e.inicial, 2)})</small></h3><table><thead><tr><th>Especie</th><th>Cantidad</th><th>Costo con comisión</th><th>Último</th><th>Si vendés ahora</th></tr></thead><tbody>`;
+    for (const [tk, p] of Object.entries(e.pos)) { const u = ultimoP(tk), n = u == null ? null : p.cant * u / cadaDe(tk) * (1 - tasaDe(tk)) - p.costo; h += `<tr><td>${escP(tk)}</td><td>${ar(p.cant)}</td><td>US$ ${ar(p.costo, 2)}</td><td>${u == null ? 's/d' : ar(u, dc(u))}</td><td class="${claseVar(n)}">${f2(n)}</td></tr>`; }
+    h += `<tr><td>Efectivo</td><td></td><td></td><td></td><td>US$ ${ar(e.efectivo, 2)}</td></tr></tbody></table><div class="res"><span>${Object.keys(e.pos).length ? 'Resultado si vendés ahora' : 'Resultado final'} <b class="${claseVar(res)}">${f2(res)}${res == null ? '' : ' (' + sg(res / e.inicial * 100, 2) + ')'}</b></span></div>`;
+    if (e.ventas.length) {
+      h += '<table><thead><tr><th>Venta</th><th>Fecha</th><th>Cantidad</th><th>Precio</th><th>Resultado neto</th><th>%</th><th>Seguir − venta</th></tr></thead><tbody>';
+      for (const x of e.ventas) { const u = ultimoP(x.tk), d = u == null ? null : x.cant * u / cadaDe(x.tk) * (1 - tasaDe(x.tk)) - x.neto; h += `<tr><td>${escP(x.tk)}</td><td>${cuando(x.cuando)}</td><td>${ar(x.cant)}</td><td>${ar(x.precio, 3)}</td><td class="${claseVar(x.res)}">${f2(x.res)}</td><td>${sg(x.pct, 2)}</td><td class="${claseVar(d)}">${f2(d)}</td></tr>`; }
+      h += '</tbody></table>';
+    }
+  }
+  return h;
+}
+async function leerPapel() {
+  const { data, error } = await cPapel.from('papel_ops').select('*').order('id', { ascending: true }).limit(1000);
+  papelListo = !error; if (!error) PAPEL = data;
+  pintar();
+}
+async function verSesion() {
+  const { data } = await cPapel.auth.getSession(); soyYo = false;
+  if (data?.session) { const r = await cPapel.rpc('es_dueno'); soyYo = r.data === true; }
+}
+const avisoP = t => { const a = $('papAviso'); if (a) a.textContent = t; };
+function pantallaOperar() {
+  const box = $('operar'); planPapel = null;
+  if (papelListo === false) { box.innerHTML = '<div class="nota">Falta activar las operaciones en Supabase.</div>'; return; }
+  if (!soyYo) {
+    box.innerHTML = `<form id="papIng" class="config" style="border:0;padding:0;margin:0"><div class="lbl">Operar es solo para el dueño de la mesa</div>
+      <label>Correo<input id="papMail" type="email" autocomplete="username" required></label><label>Contraseña<input id="papPass" type="password" autocomplete="current-password" required></label>
+      <div><button type="submit">Ingresar</button></div><div id="papAviso" class="nota" role="status"></div></form>`;
+    $('papIng').onsubmit = async ev => {
+      ev.preventDefault(); avisoP('Ingresando…');
+      const { error } = await cPapel.auth.signInWithPassword({ email: $('papMail').value.trim(), password: $('papPass').value });
+      if (error) { avisoP('No se pudo ingresar: revisá el correo y la contraseña.'); return; }
+      await verSesion(); if (soyYo) pantallaOperar(); else { await cPapel.auth.signOut(); avisoP('Ese usuario no puede operar.'); }
+    };
+    return;
+  }
+  const E = estadoPapel(), vend = (CARTERAS?.carteras || []).filter(c => c.venta && !PAPEL.some(o => o.detalle?.viene_de === c.id));
+  box.innerHTML = `<div class="lbl">Operaciones de práctica, sin dinero real. No mandan órdenes al mercado.</div>
+    <label>Cartera<select id="papCar">${vend.map(c => `<option value="R:${c.id}">Reabrir ${c.id} · ${escP(c.nombre)}</option>`).join('')}${Object.keys(E).map(k => `<option value="E:${escP(k)}">${escP(k)} · ${escP(Object.keys(E[k].pos).join(' + ') || 'en efectivo')}</option>`).join('')}<option value="N">Nueva cartera</option></select></label>
+    <div id="papForm" style="display:grid;gap:10px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="papVer" type="button">Ver la operación</button><button id="papOk" type="button" hidden>Confirmar</button><button id="papSalir" type="button">Salir</button></div>
+    <div id="papPlan" class="todas" style="margin:0" hidden></div><div id="papAviso" class="nota" role="status"></div>`;
+  $('papCar').onchange = formOperar; $('papVer').onclick = verPlan; $('papOk').onclick = confirmarPlan;
+  $('papSalir').onclick = async () => { await cPapel.auth.signOut(); soyYo = false; pantallaOperar(); };
+  box.oninput = () => { planPapel = null; $('papOk').hidden = true; $('papPlan').hidden = true; };
+  formOperar();
+}
+const opEsp = (sel, vacio) => (vacio ? '<option value="">(ninguna)</option>' : '') + ESP_PAPEL.map(t => `<option${t === sel ? ' selected' : ''}>${t}</option>`).join('');
+function formOperar() {
+  const [k, id] = $('papCar').value.split(':'), f = $('papForm'); avisoP('');
+  if (k === 'E') {
+    const pos = Object.keys(estadoPapel()[id].pos);
+    f.innerHTML = `<label>Operación<select id="papLado"><option value="COMPRA">Comprar</option>${pos.length ? '<option value="VENTA">Vender</option><option value="TODO">Vender todo</option>' : ''}</select></label>
+      <div id="papUna" style="display:grid;gap:10px"><label>Especie<select id="papEsp"></select></label><label><span id="papQue"></span><input id="papNum" inputmode="decimal" autocomplete="off"></label></div>`;
+    const arma = () => { const l = $('papLado').value; $('papUna').hidden = l === 'TODO'; $('papUna').style.display = l === 'TODO' ? 'none' : 'grid'; $('papEsp').innerHTML = l === 'VENTA' ? pos.map(t => `<option>${escP(t)}</option>`).join('') : opEsp(pos[0]); $('papQue').textContent = l === 'VENTA' ? 'Cantidad (vacío = toda la posición)' : 'Monto en US$, comisión incluida (vacío = todo el efectivo)'; $('papNum').value = ''; };
+    $('papLado').onchange = arma; arma(); return;
+  }
+  const c = k === 'R' ? CARTERAS.carteras.find(x => x.id === id) : null, letra = c ? id[0] : 'E';
+  const usados = new Set([...CARTERAS.carteras.map(x => x.id), ...PAPEL.map(o => o.cartera)]);
+  let n = c ? 3 : 1; while (usados.has(letra + n)) n++;
+  const pc = c && 'AB'.includes(letra) ? [40, 60] : [50, 50], legs = c ? c.posiciones.map((x, i) => [x.tk, pc[i]]) : [['', ''], ['', '']];
+  while (legs.length < 4) legs.push(['', '']);
+  f.innerHTML = `<label>Nombre<input id="papId" value="${letra + n}" maxlength="6" autocomplete="off"></label><label>Capital en US$${c ? ` (la venta dejó ${ar(c.inicial + c.venta.resultado, 2)})` : ''}<input id="papCap" inputmode="decimal" autocomplete="off" value="${c ? ar(c.inicial + c.venta.resultado, 2) : '10.000,00'}"></label>
+    ${legs.map(([t, p], i) => `<div style="display:grid;grid-template-columns:2fr 1fr;gap:8px"><label>Especie ${i + 1}<select class="papT">${opEsp(t, true)}</select></label><label>% del capital<input class="papP" inputmode="decimal" autocomplete="off" value="${p}"></label></div>`).join('')}`;
+}
+const numAr = t => { t = String(t).trim(); return /^\d{1,3}(\.\d{3})*(,\d+)?$|^\d+(,\d+)?$/.test(t) ? parseFloat(t.replace(/\./g, '').replace(',', '.')) : NaN; };
+// arma la operación con el libro de este instante; devuelve { error } o { cartera, filas, patas }
+function armarPlan() {
+  const [k, id] = $('papCar').value.split(':'), patas = [], filas = []; let cartera = id;
+  const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  if (modo !== 'vivo' || fechaVista !== hoy) return { error: 'La mesa no está en vivo: solo se opera con la rueda abierta.' };
+  if (k === 'E') {
+    const e = estadoPapel()[id], l = $('papLado').value;
+    if (l === 'TODO') for (const [tk, p] of Object.entries(e.pos)) patas.push(barrer(tk, 'VENTA', { cant: p.cant }));
+    else {
+      const tk = $('papEsp').value, vacio = !$('papNum').value.trim(), x = numAr($('papNum').value);
+      if (!vacio && !(x > 0)) return { error: 'Revisá el número: usá coma para los decimales, por ejemplo 1.500,50.' };
+      if (l === 'VENTA') { const q = vacio ? e.pos[tk].cant : Math.floor(x); if (!(q > 0) || q > e.pos[tk].cant) return { error: `Tenés ${ar(e.pos[tk].cant)} de ${tk}.` }; patas.push(barrer(tk, 'VENTA', { cant: q })); }
+      else { const m = vacio ? e.efectivo : x; if (m > e.efectivo + 0.005) return { error: `El efectivo disponible es US$ ${ar(e.efectivo, 2)}.` }; patas.push(barrer(tk, 'COMPRA', { monto: m })); }
+    }
+  } else {
+    cartera = $('papId').value.trim().toUpperCase(); const cap = numAr($('papCap').value);
+    if (!/^[A-Z][A-Z0-9]{0,5}$/.test(cartera)) return { error: 'El nombre va con una letra y hasta cinco letras o números más, sin espacios.' };
+    if (CARTERAS.carteras.some(c => c.id === cartera) || PAPEL.some(o => o.cartera === cartera)) return { error: `Ya existe la cartera ${cartera}.` };
+    if (!(cap > 0)) return { error: 'Revisá el capital.' };
+    const T = [...document.querySelectorAll('.papT')].map(x => x.value), P = [...document.querySelectorAll('.papP')].map(x => x.value.trim()); let suma = 0; const vistos = new Set();
+    for (let i = 0; i < T.length; i++) { if (!T[i] && !P[i]) continue; const p = numAr(P[i]); if (!T[i] || !(p > 0)) return { error: `Completá la especie y el porcentaje ${i + 1}.` }; if (vistos.has(T[i])) return { error: `${T[i]} está repetida.` }; vistos.add(T[i]); suma += p; patas.push(barrer(T[i], 'COMPRA', { monto: cap * p / 100 })); }
+    if (!patas.length || suma > 100.0001) return { error: 'Los porcentajes tienen que sumar 100 o menos.' };
+    filas.push({ cartera, tipo: 'APERTURA', especie: null, cantidad: null, precio: null, monto: cap, costo: 0, detalle: k === 'R' ? { viene_de: id } : null });
+  }
+  const sin = patas.filter(p => !p.hayLibro || p.edad == null || p.edad > 600).map(p => p.tk);
+  if (sin.length) return { error: `Todavía no llegó un libro reciente de ${sin.join(' y ')}. Esperá a que se mueva y probá de nuevo.` };
+  if (patas.some(p => !p.cant)) return { error: 'El monto no alcanza para comprar una unidad.' };
+  for (const p of patas) filas.push({ cartera, tipo: p.lado, especie: p.tk, cantidad: p.cant, precio: +p.precio.toFixed(6), monto: p.monto, costo: p.costo, detalle: { libro: p.det, incompleta: p.corto } });
+  return { cartera, filas, patas };
+}
+function mostrarPlan(pl) {
+  $('papPlan').hidden = false;
+  $('papPlan').innerHTML = `<table><thead><tr><th>${escP(pl.cartera)}</th><th></th><th>Cantidad</th><th>Precio</th><th>Monto</th><th>Comisión</th></tr></thead><tbody>${pl.patas.map(p => `<tr><td>${p.tk}</td><td>${p.lado === 'COMPRA' ? 'Compra' : 'Venta'}</td><td>${ar(p.cant)}</td><td>${ar(p.precio, 3)}</td><td>US$ ${ar(p.monto, 2)}</td><td>US$ ${ar(p.costo, 2)}</td></tr>`).join('')}</tbody></table>`;
+}
+function verPlan() {
+  const pl = armarPlan(); if (pl.error) { $('papOk').hidden = true; $('papPlan').hidden = true; avisoP(pl.error); return; }
+  planPapel = { grupo: crypto.randomUUID(), filas: pl.filas }; mostrarPlan(pl); $('papOk').hidden = false;
+  const c = pl.patas.filter(p => p.corto).map(p => p.tk);
+  avisoP((c.length ? `Los cinco renglones del libro no alcanzan para ${c.join(' y ')}: se opera solo lo que cubren. ` : '') + 'Si pasan más de 20 segundos, hay que volver a verla.');
+  planPapel.t = Date.now();
+}
+async function confirmarPlan() {
+  const pl = planPapel; if (!pl) return;
+  if (Date.now() - pl.t > 20000 && !pl.enviado) { planPapel = null; $('papOk').hidden = true; avisoP('Pasaron más de 20 segundos y el libro puede haber cambiado. Tocá "Ver la operación" otra vez.'); return; }
+  pl.enviado = true; $('papOk').disabled = true; avisoP('Anotando…');
+  const { error } = await cPapel.from('papel_ops').insert(pl.filas.map((f, n) => ({ ...f, grupo: pl.grupo, n })));
+  // si se cortó la conexión y ya había quedado anotada, el grupo repetido (23505) se verifica leyendo el libro
+  await leerPapel();
+  if (error && !PAPEL.some(o => o.grupo === pl.grupo)) { $('papOk').disabled = false; avisoP('No se anotó: ' + error.message + '. Podés tocar Confirmar de nuevo.'); return; }
+  pantallaOperar(); avisoP('Anotada. Ya está en el cuadro de abajo.');
+  $('carteras').hidden = false; $('btnCarteras').classList.add('on'); pintar();
+}
+$('btnOperar').onclick = async () => { const b = $('operar'); b.hidden = !b.hidden; $('btnOperar').classList.toggle('on', !b.hidden); if (!b.hidden && cPapel) { await verSesion(); pantallaOperar(); } };
+function iniciarPapel(url, key) {
+  if (!window.supabase) return;
+  cPapel = window.supabase.createClient(url, key, { auth: { storageKey: 'mesa.papel' } });   // sesión aparte: no toca la lectura de la cinta
+  leerPapel().catch(() => { papelListo = false; }); setInterval(() => leerPapel().catch(() => {}), 60000);
 }
 
 // ---------- PANEL DE TÍTULOS PÚBLICOS (19/11): soberanos en pesos, MEP y cable, con el dólar implícito de cada bono ----------
@@ -1029,7 +1215,7 @@ function cargarFila(r) {
 }
 function recibirLote(p) {
   for (const r of p.ops || []) cargarFila(r);
-  for (const [tk, lb] of Object.entries(p.libro || {})) { nuevo(tk).libro = lb; regLibro(tk, lb); }
+  for (const [tk, lb] of Object.entries(p.libro || {})) { nuevo(tk).libro = lb; LIBRO_T[tk] = Date.now(); regLibro(tk, lb); }
   pintar();
 }
 $('cfgGuardar').onclick = () => {
@@ -1049,7 +1235,7 @@ $('cfgUrl').value = cfg?.url || borrador.url || URL_PROYECTO;
 $('cfgKey').value = cfg?.key || borrador.key || CLAVE_PUBLICA;
 for (const id of ['cfgUrl', 'cfgKey']) $(id).addEventListener('input', () => guardar('mesa.borrador', { url: $('cfgUrl').value, key: $('cfgKey').value }));
 if (window.DEMO || location.hostname.endsWith('claude.ai') || location.hostname.includes('claudeusercontent')) demo();
-else vivo(cfg?.url || URL_PROYECTO, cfg?.key || CLAVE_PUBLICA);
+else { vivo(cfg?.url || URL_PROYECTO, cfg?.key || CLAVE_PUBLICA); iniciarPapel(URL_PROYECTO, CLAVE_PUBLICA); }
 })();
 </script>
 
