@@ -1,6 +1,6 @@
 # Seguimiento de soberanos largos en dólares
 
-Última rueda: **2026-12-30**. Riesgo país: **801**. Brent: **US$ 84,61**.
+Última rueda: **2026-12-30**. Riesgo país: **801**. Brent: **US$ 85,87**.
 
 ## Soberanos en dólar MEP: precio / valor residual
 
@@ -39,7 +39,7 @@ Precio en D en dólares (incluye interés corrido). TIR sobre ese precio. Parida
 
 | Fecha | Riesgo país | Brent | TIR AE38 | TIR AL41 | TIR GD38 | Precio AE38D | Precio AL41D | Precio GD38D | Ley local AE38−GD38 | Ley local AL41−GD41 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 | 801 | 84,61 | 13,42% | 12,80% | 12,17% | 73,00 | 64,85 | 76,40 | 1,25 | 0,97 |
+| 2026-12-30 | 801 | 85,87 | 13,42% | 12,80% | 12,17% | 73,00 | 64,85 | 76,40 | 1,25 | 0,97 |
 | 2026-12-29 | 803 | 89,37 | 13,98% | 12,83% | 11,68% | 71,52 | 64,75 | 77,77 | 2,30 | 1,02 |
 | 2026-12-28 | 794 | 88,98 | 13,81% | 12,48% | 11,68% | 71,94 | 65,80 | 77,77 | 2,13 | 0,84 |
 | 2026-12-24 | 791 | 90,80 | 13,81% | 12,55% | 11,74% | 71,83 | 65,49 | 77,50 | 2,07 | 0,95 |
