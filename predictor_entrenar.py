@@ -253,7 +253,69 @@ def evaluar_apertura(AP, A, G, TEO, E, d):
     return F
 
 
-def exportar(M, AP, A, G, E, cal, dias):
+RA = (0, .1, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3)              # cuánto hay que subir, medido en "techos de 80% al cierre"
+VIDA = 10                                                        # ruedas en que el peso baja a la mitad
+RE = (5, 15, 30, 60, 120, 210, 330, 451)                         # tramos de minutos que faltan para el cierre
+
+
+def _logit(p, d=0.0):
+    p = np.clip(p, .0005, .9995); return 1 / (1 + np.exp(-(np.log(p / (1 - p)) + d)))
+
+
+def alcance(casos, ajuste=0.0):
+    """Chance de que la punta compradora llegue a un precio antes del cierre, y en cuánto tiempo. Contada en las ruedas, no supuesta.
+    casos: (fecha, grupo, minutos que faltan, medio, techo 80% al cierre, puntas compradoras que siguieron). Cada rueda pesa igual.
+    Devuelve {"r": RA, "t": puntos medios de los tramos, grupo: {"p": [tramo][r], "m": [tramo][r] minutos típicos}}."""
+    S_, Mi = defaultdict(lambda: np.zeros((2, len(RA)))), defaultdict(list); R = np.array(RA)
+    for d, g, rest, ref, u, b in casos:
+        k = int(np.searchsorted(RE, rest, side="right")) - 1
+        if k < 0 or k >= len(RE) - 1 or u <= ref or not len(b): continue
+        mx = np.maximum.accumulate(np.where(np.isnan(b), -1e18, b)); j = np.searchsorted(mx, ref + R * (u - ref) - 1e-6); si = j < len(mx)
+        for q in (g, "todos"): S_[q, k, d][0] += si; S_[q, k, d][1] += 1
+        for i in np.flatnonzero(si): Mi[k, i].append(j[i] + 1)
+    F = sorted({k[2] for k in S_}); pe = {d: .5 ** ((len(F) - 1 - i) / VIDA) for i, d in enumerate(F)}       # lo reciente pesa más
+    nb = len(RE) - 1; out = {"r": list(RA), "t": [round((RE[k] + RE[k + 1]) / 2) for k in range(nb)]}
+    def tasa(g, k):
+        L = [(v[0] / v[1], pe[d]) for (q, kk, d), v in S_.items() if q == g and kk == k and v[1][0] >= (20 if g == "todos" else 5)]
+        return (np.average([x[0] for x in L], axis=0, weights=[x[1] for x in L]), sum(x[1] for x in L)) if L else (None, 0)
+    base = [tasa("todos", k)[0] for k in range(nb)]
+    for g in ("lider", "general", "bonos", "letras", "cedears"):
+        P_, M_ = [], []
+        for k in range(nb):
+            if base[k] is None: P_.append(None); M_.append(None); continue
+            x, n = tasa(g, k); p = base[k] if x is None else (x * n + base[k] * 5) / (n + 5)
+            P_.append([round(float(v), 3) for v in _logit(np.minimum.accumulate(p), ajuste)])
+            M_.append([int(np.median(Mi[k, i])) if len(Mi[k, i]) >= 20 else None for i in range(len(RA))])
+        out[g] = {"p": P_, "m": M_}
+    return out
+
+
+def aprender_alcance(K, casos, ajuste):
+    """Corrige las chances con lo que pasó en una rueda que la tabla no vio: si se dijo de más, bajan (de a poco: una rueda sola no manda)."""
+    dicho, hubo = [], []; R = np.array(RA[2:8])
+    for _, g, rest, ref, u, b in casos:
+        k = int(np.searchsorted(RE, rest, side="right")) - 1
+        if k < 0 or k >= len(RE) - 1 or u <= ref or not len(b) or K[g]["p"][k] is None: continue
+        dicho.append(K[g]["p"][k][2:8]); hubo.append(np.nanmax(np.where(np.isnan(b), -1e18, b)) >= ref + R * (u - ref))
+    if len(dicho) < 300: return ajuste
+    p, s = float(np.mean(dicho)), float(np.clip(np.mean(hubo), .02, .98)); L = lambda x: math.log(x / (1 - x))
+    return float(np.clip(ajuste + .1 * (L(s) - L(p)), -1.2, .6))
+
+
+def casos_alcance(M, TB, A, G, cal, dias):
+    """Arma los casos con el techo que el predictor pone en cada momento de las últimas ruedas."""
+    ok = set(dias[-40:])
+    for tk, T in TB.items():
+        for fase in (0, 1):
+            L = [c for c in T.get((fase, 999), []) if c[0] in ok]; m = M.get((G[tk], fase, 999))
+            if not L or m is None: continue
+            a = m["act"].get(tk); de = elige(cal, G[tk], tk, fase, 999) if a else "grupo"; p, q = (a["p"], a["q"]) if de == "propio" else (m["pg"], a["qg"] if a else m["qg"])
+            Z = ((np.array([c[2] for c in L]) - m["mx"]) / m["sx"]).clip(-5, 5); W = ((np.array([c[3] for c in L]) - m["mc"]) / m["sc"]).clip(-4, 4); s, c = aplicar(p, Z, W); u = s * (c + q[3])
+            for (d, t, *_), x in zip(L, u):
+                f = A[tk][d]; fin = min(largo(f), cierre(d, G[tk])); yield d, G[tk], fin - t, f[0][t], f[0][t] + N.operado(x, f[3][t], 3), (f[0] - f[3] / 2)[t + 1:fin + 1]
+
+
+def exportar(M, AP, A, G, E, cal, dias, TB=None):
     """Un archivo con un modelo por activo, listo para el vivo."""
     hoy = {}; gr = {}
     r5 = lambda v: [float(f"{x:.5g}") for x in v]
@@ -268,7 +330,7 @@ def exportar(M, AP, A, G, E, cal, dias):
             p, q = (a["p"], a["q"]) if k == "propio" else (m["pg"], a["qg"] if a else m["qg"])
             mo[f"{fase}|{h}"] = dict(p=r5(p), q=r5(q), k=round(factor(cal, k, g, tk, fase, h), 4), de=k, nd=a["nd"] if a else 0, fam=max(a["w"], key=a["w"].get) if a else None)
         hoy[tk] = dict(g=g, vd=round(vd, 2), cierre=None if ca != ca else round(ca, 3), fecha_cierre=dc, fin=390 if g in ("bonos", "letras") else N.MIN, perfil=r5(per[::10]), ruedas=len(A[tk]), m=mo, ap=AP.get(tk, {}))
-    return dict(version=1, hasta=dias[-1], ruedas=len(dias), grupos=gr, activos=hoy)
+    return dict(version=1, hasta=dias[-1], ruedas=len(dias), grupos=gr, activos=hoy, alcance=alcance(casos_alcance(M, TB, A, G, cal, dias), cal.get("alcance|ajuste", -.35)) if TB else None)
 
 
 def _t(a): return a[0], tabla(*a)
@@ -286,10 +348,12 @@ def noche(base, salida, rehacer_desde=None):
             M = entrenar(TB, G, d, dias, pool); F = evaluar(M, TB, G, d, cal, "propio") + evaluar(M, TB, G, d, cal, "grupo")
             for f in F: f["usado"] = int(f["modo"] == elige(cal, f["grupo"], f["activo"], f["fase"], f["plazo"]))
             U = evaluar_apertura(apertura(A, G, TEO, E, dias, d), A, G, TEO, E, d); [f.update(usado=1) for f in U]
+            K = alcance(casos_alcance(M, TB, A, G, cal, [x for x in dias if x < d]), cal.get("alcance|ajuste", -.35))
+            cal["alcance|ajuste"] = aprender_alcance(K, casos_alcance(M, TB, A, G, cal, [d]), cal.get("alcance|ajuste", -.35))
             calibrar(cal, F); filas += F + U; est["hecho"] = d; x = [f for f in F if f["usado"] and f["plazo"] == 60 and f["fase"] == 1]
             print(d, f"{len({f['activo'] for f in F})} activos · 99% a una hora: {100 * sum(f['dentro99'] for f in x) / max(sum(f['casos'] for f in x), 1):.1f}%", flush=True)
         M = entrenar(TB, G, None, dias, pool)
-    mod = exportar(M, apertura(A, G, TEO, E, dias, None), A, G, E, cal, dias)
+    mod = exportar(M, apertura(A, G, TEO, E, dias, None), A, G, E, cal, dias, TB)
     (sal / "modelos.json.gz").write_bytes(gzip.compress(json.dumps(mod, separators=(",", ":")).encode(), mtime=0))
     est["cal"] = {k: round(v, 5) for k, v in cal.items()}; (sal / "calibracion.json").write_text(json.dumps(est, separators=(",", ":")))
     if filas:

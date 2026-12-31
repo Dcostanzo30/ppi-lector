@@ -89,6 +89,14 @@ CENTRO0 = ("des", "gap", "r0")
 PLAZOS = (5, 15, 30, 60, 90, 120, 180, 240, 999)                # minutos; 999 = todo lo que falta hasta el cierre
 
 
+def operado(z, sp, i=0):
+    """Pasa un borde (distancia al precio medio) del medio del libro al precio operado: se opera en las puntas, no en el medio.
+    Suma media distancia entre puntas en raíz de cuadrados: pesa a 5 minutos y casi nada al cierre. i = 2 es el centro: no cambia."""
+    if i == 2: return z
+    d = math.sqrt(z * z + sp * sp / 4) - abs(z)
+    return z - d if i < 2 else z + d
+
+
 def ult(m, t, atras=20):
     """Último medio conocido en el minuto t (hasta 20 minutos atrás)."""
     for k in range(t, max(-1, t - atras - 1), -1):

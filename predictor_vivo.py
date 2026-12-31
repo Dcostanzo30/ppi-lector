@@ -75,14 +75,15 @@ def proyectar(tk, seg):
         x, c = N.vectores(fase, r, hh, t, a["perfil"]); p = m["p"]; n = len(x)
         s = math.exp(min(max(p[0] + float((((np.array(x) - G["mx"]) / G["sx"]).clip(-5, 5)) @ p[2:2 + n]), -3), 9))
         ce = float((((np.array(c) - G["mc"]) / G["sc"]).clip(-4, 4)) @ p[2 + n:]); q = m["q"]; k = m["k"]
-        out[h] = [f[0] + s * (ce + z) for z in (q[0] * k, q[1], q[2], q[3], q[4] * k)]
-    return (f[0], fase, out) if out else None
+        out[h] = [f[0] + N.operado(s * (ce + z), f[3], i) for i, z in enumerate((q[0] * k, q[1], q[2], q[3], q[4] * k))]
+    return (f[0], fase, out, f[3]) if out else None
 
 
 def _red(x): return float(f"{x:.6g}")
 
 
-def _empacar(r): return [_red(math.exp(r[0] / 1e4)), r[1], {str(h): [_red(math.exp(x / 1e4)) for x in v] for h, v in r[2].items()}]
+def _empacar(r):      # precio medio, fase, bandas y, con la rueda abierta, la distancia entre puntas en %
+    return [_red(math.exp(r[0] / 1e4)), r[1], {str(h): [_red(math.exp(x / 1e4)) for x in v] for h, v in r[2].items()}] + ([round(r[3] / 100, 3)] if len(r) > 3 else [])
 
 
 def ciclo(seg, todos):
@@ -158,7 +159,7 @@ def correr(url, cab):
     if _seg() > N.INI: _es.k = int((_seg() - N.INI) // 60) + 1      # arranca con la rueda empezada: lo anterior sale de lo guardado
     try: retomar(url, cab())
     except Exception as e: print(f"predictor: no pude retomar ({str(e)[:100]})", flush=True)
-    s = requests.Session(); u = g = 0.0; n = err = 0
+    s = requests.Session(); u = g = ka = 0.0; n = err = 0
     while True:
         time.sleep(max(.2, MIRA - time.time() % MIRA)); d = datetime.now(); seg = _seg(d)
         if seg < max(PRE, _desde[0]):
@@ -173,7 +174,9 @@ def correr(url, cab):
             out = {k: x for k, x in out.items() if _env.get(k, (None, 0))[0] != x[0] or time.time() - _env[k][1] >= 115}
             for k, x in out.items(): _env[k] = (x[0], time.time())
             if out:
-                r = s.post(f"{url}/realtime/v1/api/broadcast", timeout=8, headers=cab(), data=json.dumps({"messages": [{"topic": "cinta", "event": "p", "payload": {"t": f"{d:%H:%M:%S}", "a": {k: _empacar(v) for k, v in out.items()}}}]}))
+                aviso = {"t": f"{d:%H:%M:%S}", "a": {k: _empacar(v) for k, v in out.items()}}
+                if _M.get("alcance") and time.time() - ka >= 115: ka = time.time(); aviso["k"] = _M["alcance"]      # tabla de chances de llegar a un precio
+                r = s.post(f"{url}/realtime/v1/api/broadcast", timeout=8, headers=cab(), data=json.dumps({"messages": [{"topic": "cinta", "event": "p", "payload": aviso}]}))
                 n += 1; err += r.status_code >= 300
             if guardar and completo:
                 g = time.time(); r = s.post(f"{url}/rest/v1/ops?on_conflict=clave", timeout=10, headers=dict(cab(), Prefer="resolution=ignore-duplicates,return=minimal"),

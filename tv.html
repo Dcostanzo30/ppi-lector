@@ -110,6 +110,8 @@ canvas{display:block;width:100%}
 .glosario dd{margin:0}
 .glosario h4{margin:12px 0 2px;font-size:15px}
 
+#entradas td,#entradas th{padding:6px 5px;line-height:1.35}
+#entradas td small.r{color:var(--bad)}#entradas td small.y{color:var(--warn)}#entradas td small.g{color:var(--ok)}
 #papLibro{padding:8px 4px}
 #papLibro th,#papLibro td{padding:5px 4px;letter-spacing:0;white-space:nowrap}
 /* panel de configuración */
@@ -145,6 +147,7 @@ canvas{display:block;width:100%}
     <button id="btnTodas" type="button">Ver las 22</button>
     <button id="btnMercado" type="button">Todo el mercado</button>
     <button id="btnCarteras" type="button">Carteras</button>
+    <button id="btnEntradas" type="button">Entradas y salidas</button>
     <button id="btnOperar" type="button">Operar</button>
     <button id="btnRadar" type="button">Radar noche</button>
     <a class="boton" href="piso_techo.html" target="_blank" rel="noopener">Piso y techo</a>
@@ -171,6 +174,16 @@ canvas{display:block;width:100%}
 </section>
 
 <section id="mercado" class="todas cierre" hidden></section>
+<section id="entradas" class="todas cierre" hidden>
+  <h2>Entradas y salidas en el día</h2>
+  <p class="nota">Para la cuenta de práctica. En la prueba con 27 ruedas (17/11 al 30/12/2026) ninguna regla para elegir entradas dejó ganancia neta: el panel muestra el rango y las chances, no recomienda comprar.</p>
+  <h3>Lo que estás siguiendo</h3><div id="entSigo"></div>
+  <details><summary class="nota" style="cursor:pointer">Seguir una compra que ya hice</summary>
+    <div class="config" style="margin-top:6px"><label for="entAct">Activo<select id="entAct"></select></label><label for="entPre">Precio de compra<input id="entPre" inputmode="decimal" autocomplete="off"></label><button id="entAlta" type="button">Seguir</button><span id="entAviso" class="nota" aria-live="polite"></span></div></details>
+  <h3>Si comprás ahora</h3>
+  <div class="config" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:6px 0"><label for="entMonto">Monto en US$<input id="entMonto" inputmode="decimal" autocomplete="off"></label><label for="entObj">Ganancia neta buscada, en %<input id="entObj" inputmode="decimal" autocomplete="off"></label><label for="entGru">Activos<select id="entGru"><option value="">Todos</option><option value="lider">Panel líder</option><option value="general">Panel general</option><option value="cedears">CEDEAR</option><option value="bonos">Bonos</option><option value="letras">Letras</option></select></label></div>
+  <div id="entTabla"></div>
+</section>
 <section id="operar" class="config" hidden></section>
 <section id="carteras" class="todas cierre" hidden></section>
 <section id="radar" class="todas cierre" hidden></section>
@@ -515,7 +528,8 @@ function guardarBanda(q, t, tk, b) { const u = q.H.at(-1); if (b && (!u || t - u
 function recibirP(p) {
   if (fechaVista !== new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10)) return;
   const t = seg3(p.t);
-  for (const [tk, [ref, fase, b]] of Object.entries(p.a || {})) { const q = PR[tk] ??= { H: [] }; Object.assign(q, { ref, fase, b, t }); if (fase >= 0) guardarBanda(q, t, tk, b[60] || b[999]); }
+  if (p.k) { KA = p.k; guardar('mesa.alcance', KA); }
+  for (const [tk, [ref, fase, b, sp]] of Object.entries(p.a || {})) { const q = PR[tk] ??= { H: [] }; Object.assign(q, { ref, fase, b, t, sp }); if (fase >= 0) guardarBanda(q, t, tk, b[60] || b[999]); }
   for (const q of Object.values(PR)) if (q.b) q.ult = t;               // el aviso trae solo los que cambiaron: los demás siguen vigentes
   pintar();
 }
@@ -576,6 +590,62 @@ function preciosProy(tk, venta) {
   const s = pasoDe(tk), f = v => ar(v, Math.min(4, Math.max(dc(v), s && s < 1 ? String(+s.toFixed(4)).split('.')[1]?.length || 0 : 0))), rd = v => s ? +(Math.round(v / s) * s).toFixed(4) : v;
   return `<p class="nota" style="margin:8px 0 4px">Precios de la proyección para ${venta ? 'vender' : 'comprar'}. Tocá uno para usarlo como precio de la orden:</p><div style="display:flex;flex-wrap:wrap;gap:6px">${['15', '60', '999'].filter(h => q.b[h]).map(h => { const v = rd(q.b[h][venta ? 3 : 1]); return `<button type="button" data-px="${v}">${venta ? 'Techo' : 'Piso'} ${PLZ[h].toLowerCase()}: <b>${f(v)}</b></button>`; }).join('')}</div><p class="nota">Son los bordes de la banda de 80%. No indican para qué lado va el precio.</p>`;
 }
+
+// ---------- ENTRADAS Y SALIDAS (31/12/2026): qué hace falta para ganar neto de costos en el día, con qué chance, y seguimiento de lo comprado ----------
+let KA = recuperar('mesa.alcance', null), SIGO = recuperar('mesa.sigo', []), entTodos = false;      // tabla de chances (la arma predictor_entrenar.py con las ruedas pasadas); compras seguidas en este dispositivo
+const grupoDe = tk => ({ BONOS: 'bonos', LETRAS: 'letras', CEDEARS: 'cedears' })[tipoDe(tk)] ?? (PANEL.includes(tk) ? 'lider' : 'general');
+const NOMG = { lider: 'Panel líder', general: 'Panel general', cedears: 'CEDEAR', bonos: 'Bono', letras: 'Letra' };
+const faltaMin = tk => (finDe(tk) - Math.max(relojBA(), 37800)) / 60;
+const puntas = tk => { const q = PR[tk], d = Math.exp((q.sp ?? 0) / 200); return { vende: q.ref * d, compra: q.ref / d }; };
+const netoDe = (pc, pv, tk) => (pv * (1 - tasaDe(tk)) / (pc * (1 + tasaDe(tk))) - 1) * 100;          // % neto de las dos comisiones
+const precioPara = (pc, ob, tk) => pc * (1 + tasaDe(tk)) * (1 + ob / 100) / (1 - tasaDe(tk));
+// chance de que la punta compradora llegue a ese precio antes del cierre, y en cuántos minutos
+function chance(tk, precio) {
+  const q = PR[tk], K = KA?.[grupoDe(tk)], u = q?.b?.[999]?.[3], rest = faltaMin(tk); if (!K || !u || u <= q.ref || rest < 5) return null;
+  if (precio <= puntas(tk).compra) return { p: 1, m: 0 };
+  const x = Math.max(0, Math.log(precio / q.ref) / Math.log(u / q.ref)), R = KA.r, T = KA.t, N = R.length - 1, L = p => { p = Math.min(.9995, Math.max(.0005, p)); return Math.log(p / (1 - p)); };
+  const enR = P => { if (x >= R[N]) return L(P[N]) - 1.5 * (x - R[N]); const i = R.findIndex(v => v > x) - 1, z = (x - R[i]) / (R[i + 1] - R[i]); return L(P[i]) + (L(P[i + 1]) - L(P[i])) * z; };
+  const F = T.map((t, k) => K.p[k] ? [t, enR(K.p[k]), k] : null).filter(Boolean); if (!F.length) return null;
+  let j = F.findIndex(f => f[0] >= rest), l; if (j <= 0) l = (j ? F.at(-1) : F[0])[1]; else { const [a, b] = [F[j - 1], F[j]]; l = a[1] + (b[1] - a[1]) * (rest - a[0]) / (b[0] - a[0]); }
+  const kc = F.reduce((a, f) => Math.abs(f[0] - rest) < Math.abs(a[0] - rest) ? f : a)[2], i = R.reduce((a, v, n) => Math.abs(v - x) < Math.abs(R[a] - x) ? n : a, 0), m = K.m[kc]?.[i];
+  return { p: 1 / (1 + Math.exp(-l)), m: m == null ? null : Math.min(m, rest) };
+}
+const verCh = c => c == null ? 's/d' : c.p < .01 ? 'menos de 1%' : c.p >= 1 ? 'ya está' : Math.round(c.p * 100) + '%';
+const horaEn = m => m == null ? '—' : hhmm(Math.max(relojBA(), 37800) + m * 60);
+const numE = (id, d) => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) && v >= 0 ? v : d; };
+const preD = (v, tk) => (monDe(tk) === 'ARS' ? '$ ' : 'US$ ') + ar(v, dc(v));
+function filaSigo(x, monto) {                                            // x: { tk, pc, usd, ob, c0, de }
+  const q = PR[x.tk], viva = proyViva(x.tk) && q.fase >= 0, lb = libroDe(x.tk), pv = LIBRO_T[x.tk] && Date.now() - LIBRO_T[x.tk] < 120000 && lb?.bids?.[0]?.[0] || (viva ? puntas(x.tk).compra : null);
+  const obj = precioPara(x.pc, x.ob, x.tk), n = pv ? netoDe(x.pc, pv, x.tk) : null, c = viva ? chance(x.tk, obj) : null, b = viva ? q.b[999] : null, r = Math.round(faltaMin(x.tk));
+  const av = n != null && n >= x.ob - 1e-6 ? ['Llegó al objetivo', 'g'] : !viva ? ['Sin proyección ahora', ''] : r <= 30 ? [`Faltan ${r} min para el cierre`, 'y'] : c && c.p < .1 ? ['Chance baja', 'r'] : c && x.c0 && c.p < x.c0 / 2 ? ['La chance bajó a menos de la mitad', 'y'] : ['Sin novedad', ''];
+  const d = v => f2(v / 100 * x.usd);
+  return { av, h: `<tr><td><b>${escP(x.tk)}</b><br><small>${x.de}</small><br><small class="${av[1]}">${av[0]}</small></td><td class="${claseVar(n)}">${n == null ? 's/d' : sg(n, 2) + '<br><small>' + d(n) + '</small>'}</td><td><b>${verCh(c)}</b>${c && c.p < 1 && c.p >= .01 && c.m != null ? `<br><small>~${horaEn(c.m)}</small>` : ''}</td><td>${preD(x.pc, x.tk)}<br>${preD(obj, x.tk)} <small>neto ${sg(x.ob, 1)}</small></td><td>${b ? `${sg(netoDe(x.pc, b[1], x.tk), 1)} a ${sg(netoDe(x.pc, b[3], x.tk), 1)}<br><small>${d(netoDe(x.pc, b[1], x.tk))} a ${d(netoDe(x.pc, b[3], x.tk))}</small>` : 's/d'}</td><td>${x.id ? `<button type="button" data-dejar="${x.id}">Quitar</button>` : ''}</td></tr>` };
+}
+function seguidas() {
+  const ob = numE('entObj', .5), L = SIGO.map(x => ({ ...x, de: 'desde ' + cuando(x.t).slice(0, 5) + ' ' + cuando(x.t).slice(-5) })), m = mepP();
+  if (PAPEL.length) for (const c of Object.values(estadoPapel().cta.car)) for (const [tk, p] of Object.entries(c.pos)) { const mm = monDe(tk) === 'ARS' ? m : 1; if (mm) L.push({ tk, pc: p.costo * mm / p.cant * cadaDe(tk) / (1 + tasaDe(tk)), usd: p.costo, ob, de: 'cartera ' + escP(c.id) }); }
+  return L;
+}
+function pintarEntradas() {
+  const F = seguidas().map(x => filaSigo(x)), nov = F.filter(f => f.av[1]).length, bt = $('btnEntradas'), tx = 'Entradas y salidas' + (nov ? ` (${nov})` : ''); if (bt.textContent !== tx) bt.textContent = tx;
+  if ($('entradas').hidden) return;
+  $('entSigo').innerHTML = F.length ? `<table><thead><tr><th>Activo</th><th>Neto ahora</th><th>Chance hoy</th><th>Comprado a<br>vender a</th><th>Si queda al cierre (80%)</th><th></th></tr></thead><tbody>${F.map(f => f.h).join('')}</tbody></table>` : '<p class="nota">Todavía no seguís ninguna compra. Tocá «Seguir» en un activo de la lista de abajo.</p>';
+  const sel = $('entAct'), ops = Object.keys(PR).filter(k => PR[k].b).sort(); if (sel.options.length !== ops.length && document.activeElement !== sel) { const v = sel.value; sel.innerHTML = ops.map(k => `<option>${escP(k)}</option>`).join(''); if (ops.includes(v)) sel.value = v; }
+  const M = numE('entMonto', 1000), ob = numE('entObj', .5), g = $('entGru').value;
+  const L = Object.keys(PR).filter(tk => proyViva(tk) && PR[tk].fase >= 0 && PR[tk].b[999] && PR[tk].sp != null && (!g || grupoDe(tk) === g)).map(tk => { const p = puntas(tk), v = precioPara(p.vende, ob, tk), b = PR[tk].b[999]; return { tk, pc: p.vende, v, sube: (v / p.vende - 1) * 100, c: chance(tk, v), n1: netoDe(p.vende, b[1], tk), n2: netoDe(p.vende, b[3], tk) }; }).filter(x => x.c).sort((a, b) => b.c.p - a.c.p);
+  if (!L.length) { $('entTabla').innerHTML = `<p class="nota">${KA ? 'Aparece con la rueda abierta, desde las 10:31.' : 'Esperando la tabla de chances: llega con el primer aviso de la rueda (hasta 2 minutos).'}</p>`; return; }
+  const baj = L.filter(x => x.c.p < .1).length, V = entTodos ? L : L.slice(0, 15), d = v => f2(v / 100 * M);
+  $('entTabla').innerHTML = `<p class="nota">En ${baj} de ${L.length} activos la chance es menor a 10%. Ordenados por chance; la chance y la hora aproximada salen de lo que pasó en ruedas anteriores. «Vender a» ya incluye las dos comisiones y la ganancia buscada.</p><table><thead><tr><th>Activo</th><th>Chance hoy</th><th>Comprar a<br>vender a</th><th>Si queda al cierre (80%)</th><th></th></tr></thead><tbody>${V.map(x => `<tr><td><b>${escP(x.tk)}</b><br><small>${NOMG[grupoDe(x.tk)]}</small></td><td><b>${verCh(x.c)}</b>${x.c.p >= .01 && x.c.m != null ? `<br><small>~${horaEn(x.c.m)}</small>` : ''}</td><td>${preD(x.pc, x.tk)}<br>${preD(x.v, x.tk)} <small>${sg(x.sube, 1)}</small></td><td>${sg(x.n1, 1)} a ${sg(x.n2, 1)}<br><small>${d(x.n1)} a ${d(x.n2)}</small></td><td><button type="button" data-seguir="${escP(x.tk)}">Seguir</button></td></tr>`).join('')}</tbody></table>${L.length > 15 ? `<p><button type="button" data-todos="1">${entTodos ? 'Ver solo los primeros 15' : 'Ver los ' + L.length}</button></p>` : ''}`;
+}
+function seguirCompra(tk, pc) {
+  const ob = numE('entObj', .5), c = chance(tk, precioPara(pc, ob, tk)); SIGO.push({ id: Date.now().toString(36), tk, pc, usd: numE('entMonto', 1000), ob, c0: c?.p ?? null, t: new Date().toISOString() }); guardar('mesa.sigo', SIGO); pintar();
+}
+$('entMonto').value = recuperar('mesa.entMonto', '1000'); $('entObj').value = recuperar('mesa.entObj', '0,5');
+for (const k of ['entMonto', 'entObj']) $(k).oninput = () => { guardar('mesa.' + k, $(k).value); pintar(); };
+$('entGru').onchange = pintar;
+$('btnEntradas').onclick = () => { const b = $('entradas'); b.hidden = !b.hidden; $('btnEntradas').classList.toggle('on', !b.hidden); pintar(); };
+$('entradas').addEventListener('click', ev => { const x = ev.target.closest('button')?.dataset; if (!x) return; if (x.seguir) seguirCompra(x.seguir, puntas(x.seguir).vende); else if (x.dejar) { SIGO = SIGO.filter(y => y.id !== x.dejar); guardar('mesa.sigo', SIGO); pintar(); } else if (x.todos) { entTodos = !entTodos; pintar(); } });
+$('entAlta').onclick = () => { const p = numAr($('entPre').value); const ok = p > 0 && $('entAct').value; $('entAviso').textContent = ok ? '' : 'Escribí el precio con coma para los decimales, por ejemplo 5.440 o 71,25.'; if (ok) { seguirCompra($('entAct').value, p); $('entPre').value = ''; } };
 
 // ---------- tarjetas ----------
 function claseVar(v) { return v == null ? 'fl' : v > 0 ? 'up' : v < 0 ? 'dn' : 'fl'; }
@@ -1360,7 +1430,7 @@ function pintar() {
     if (!cierreAuto && ahora >= 18 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
     pintarCierre(pn);
     if (!preAuto && modo === 'vivo' && ahora && ahora < 10 * 3600 + 40 * 60) { preAuto = true; $('pre').hidden = false; $('btnPre').classList.add('on'); }
-    pintarPre(); pintarMercado(); pintarOrden(); pintarCarteras(); pintarTitulos(); pintarProy();
+    pintarPre(); pintarMercado(); pintarOrden(); pintarCarteras(); pintarTitulos(); pintarProy(); pintarEntradas();
   });
 }
 window.addEventListener('resize', pintar);
