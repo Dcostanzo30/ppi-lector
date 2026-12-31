@@ -1,4 +1,4 @@
-# Diagnóstico MEP — 2026-12-30 19:34
+# Diagnóstico MEP — 2026-12-30 21:33
 
 - GD30 INMEDIATA: compradora None vendedora None  (libro vacío ({"date": "2026-12-30T18:45:03.987-03:00", "offers": [{"position": 1, "price": 0, "quantity": 0}], "bids": [{"position": ))
 - GD30D INMEDIATA: compradora None vendedora 62.0
