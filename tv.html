@@ -506,12 +506,76 @@ function dibujarRitmo(cv, tk) {
   g.fillText(hhmm(ini * 60), 4, h - 1); const t = hhmm(fin * 60); g.fillText(t, 4 + 60 * bw - g.measureText(t).width, h - 1);
 }
 
+// ---------- proyección de precio por activo (31/12/2026): predictor_vivo.py manda las bandas por el aviso "p" ----------
+let PR = {};                                                        // tk -> { ref, fase, b: { plazo: [piso 99, piso 80, centro, techo 80, techo 99] }, t, H: bandas puestas una hora antes }
+let curvaHasta = recuperar('mesa.curva', 'hora'); const PRPED = new Set();
+const seg3 = x => { const h = x.split(':'); return +h[0] * 3600 + +h[1] * 60 + +(h[2] || 0); };
+const finDe = tk => /^(BONOS|LETRAS)$/.test(PADRON[tk]?.tipo ?? '') || BONOS_D.includes(tk) && /^(AL|AE|GD)/.test(tk) ? 17 * 3600 : 18 * 3600;
+function guardarBanda(q, t, tk, b) { const u = q.H.at(-1); if (b && (!u || t - u.h >= 285)) q.H.push({ h: t, t: Math.min(t + 3600, finDe(tk)), b }); }
+function recibirP(p) {
+  if (fechaVista !== new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10)) return;
+  const t = seg3(p.t);
+  for (const [tk, [ref, fase, b]] of Object.entries(p.a || {})) { const q = PR[tk] ??= { H: [] }; Object.assign(q, { ref, fase, b, t }); if (fase >= 0) guardarBanda(q, t, tk, b[60] || b[999]); }
+  for (const q of Object.values(PR)) if (q.b) q.ult = t;               // el aviso trae solo los que cambiaron: los demás siguen vigentes
+  pintar();
+}
+async function cargarProy(tk) {                                         // lo ya proyectado hoy para esa especie (una fila cada 5 minutos)
+  if (!cliente || PRPED.has(tk) || tk.startsWith('N:')) return; PRPED.add(tk); const cli = cliente;
+  const { data } = await cli.from('ops').select('ts,precio,acum,var,maxd,mind').eq('fecha', fechaVista).eq('tk', 'W:P:' + tk).order('ts', { ascending: true }).limit(200);
+  if (cli !== cliente) return; if (!data?.length) { if (!data) PRPED.delete(tk); return; }
+  const q = PR[tk] ??= { H: [] }, L = data.map(r => { const h = segDe(r.ts); return { h, t: Math.min(h + 3600, finDe(tk)), b: [r.mind, r.var, null, r.acum, r.maxd] }; });
+  q.H = [...L, ...q.H.filter(x => x.h > L.at(-1).h + 200)]; pintar();
+}
+const relojBA = () => { const d = new Date(Date.now() - 3 * 3600e3); return d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds(); };
+const proyViva = tk => { const q = PR[tk], x = relojBA(); return !!q?.b && modo === 'vivo' && x - (q.ult ?? q.t) < 240 && x < finDe(tk); };
+const PLZ = { 0: 'Apertura', 5: '5 min', 15: '15 min', 60: '1 hora', 120: '2 horas', 999: 'Cierre' };
+function pintarCurva(d, tk) {
+  const box = d.querySelector('.pry'), cv = d.querySelector('.curva'), q = PR[tk], f = v => ar(v, dc(v)); if (tk.startsWith('N:')) return;
+  const vigente = proyViva(tk), hist = q?.H.length > 1 && S[tk]?.ops.length > 1;
+  cv.hidden = !(hist || vigente && q.fase >= 0);
+  if (!vigente && !hist) { box.innerHTML = modo === 'vivo' ? '<span class="lbl">Proyección de precio</span> <small class="nota">Todavía no hay para esta especie en esta rueda.</small>' : ''; return; }
+  const antes = vigente && q.fase < 0, bt = (k, t) => `<button type="button" data-hasta="${k}" class="${curvaHasta === k ? 'on' : ''}" style="padding:2px 9px;font-size:12px">${t}</button>`;
+  const filas = vigente ? Object.keys(PLZ).filter(h => q.b[h]) : [];
+  box.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><span class="lbl">Proyección de precio${antes ? ' antes de abrir' : ''}</span>${antes ? '' : bt('hora', '1 hora') + bt('cierre', 'Cierre')}<small class="nota">${vigente ? 'recalculada ' + hhmmss(q.t) : 'rueda terminada o sin datos nuevos'} · en prueba</small></div>`
+    + (filas.length ? `<div class="tabla"><table class="tab" style="font-family:var(--f-dat);font-size:13px;border-collapse:collapse;margin-top:4px;width:100%"><thead><tr class="lbl"><th style="text-align:left;font-weight:500">Dentro de</th><th style="text-align:right;font-weight:500">80%: entre</th><th style="text-align:right;font-weight:500">99%: entre</th></tr></thead><tbody>${filas.map(h => { const b = q.b[h]; return `<tr><td>${PLZ[h]}</td><td style="text-align:right;white-space:nowrap;color:var(--accent)">${f(b[1])} – ${f(b[3])}</td><td style="text-align:right;white-space:nowrap">${f(b[0])} – ${f(b[4])}</td></tr>`; }).join('')}</tbody></table></div>` : '') + (cv.hidden ? '' : '<small class="nota">Línea punteada: la banda que se había proyectado una hora antes para cada momento.</small>');
+  if (!cv.hidden) dibujarCurva(cv, tk, vigente);
+}
+function dibujarCurva(cv, tk, vigente) {
+  const q = PR[tk], { g, w, h } = lienzo(cv, Math.max(170, Math.min(260, Math.round(window.innerHeight * 0.22)))), fin = finDe(tk), hoy = vigente ? Math.max(q.ult ?? q.t, ahora) : Math.min(ahora, fin);
+  const t1 = vigente ? (curvaHasta === 'hora' ? Math.min(hoy + 3600, fin) : fin) : fin, t0 = Math.max(37800, vigente ? hoy - (curvaHasta === 'hora' ? 3600 : 7200) : 37800);
+  const izq = 4, der = 64, xw = w - izq - der, hp = h - 18, X = t => izq + (t - t0) / Math.max(t1 - t0, 1) * xw;
+  const L = (S[tk]?.ops || []).filter(o => o.t >= t0 && o.t <= t1), H = q.H.filter(x => x.t >= t0 && x.t <= hoy && x.b[0] && x.t - x.h > 600);
+  const C = vigente && q.fase >= 0 ? [[q.t, [q.ref, q.ref, q.ref, q.ref, q.ref]], ...Object.entries(q.b).map(([k, b]) => [k === '999' ? fin : q.t + k * 60, b]).filter(x => x[0] <= fin).sort((a, b) => a[0] - b[0])] : [];
+  const CV = []; for (const [t, b] of C) { if (t <= t1 + 1) CV.push([t, b]); else { const a = CV.at(-1), z = (t1 - a[0]) / (t - a[0]); CV.push([t1, b.map((v, i) => a[1][i] + (v - a[1][i]) * z)]); break; } }
+  const V = [...L.map(o => o.p), ...H.flatMap(x => [x.b[0], x.b[4]]), ...CV.flatMap(x => [x[1][0], x[1][4]])]; if (V.length < 2) return;
+  let mn = V.reduce((a, b) => Math.min(a, b)), mx = V.reduce((a, b) => Math.max(a, b)); const pad = (mx - mn || mx * .01) * .06; mn -= pad; mx += pad; const Y = p => 9 + (1 - (p - mn) / (mx - mn)) * (hp - 16);
+  g.font = '12px "IBM Plex Mono", monospace'; g.textBaseline = 'middle'; g.strokeStyle = css('--line'); g.fillStyle = css('--muted'); g.lineWidth = 1;
+  for (let k = 0; k <= 3; k++) { const p = mn + (mx - mn) * k / 3; g.beginPath(); g.moveTo(izq, Y(p)); g.lineTo(izq + xw, Y(p)); g.stroke(); g.fillText(ar(p, dc(p)), izq + xw + 6, Y(p)); }
+  const zona = (P, i, j, a) => { if (P.length < 2) return; g.globalAlpha = a; g.fillStyle = css('--accent'); g.beginPath(); P.forEach(([t, b], k) => g[k ? 'lineTo' : 'moveTo'](X(t), Y(b[i]))); [...P].reverse().forEach(([t, b]) => g.lineTo(X(t), Y(b[j]))); g.closePath(); g.fill(); g.globalAlpha = 1; };
+  // lo que se había proyectado una hora antes para cada momento: solo los bordes
+  g.setLineDash([3, 4]); g.strokeStyle = css('--accent');
+  for (const [i, a] of [[0, .45], [4, .45], [1, .8], [3, .8]]) { g.globalAlpha = a; g.beginPath(); H.forEach((x, k) => g[k && x.t - H[k - 1].t < 1200 ? 'lineTo' : 'moveTo'](X(x.t), Y(x.b[i]))); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1;
+  zona(CV, 0, 4, .14); zona(CV, 1, 3, .26);
+  g.strokeStyle = css('--fg'); g.lineWidth = 1.6; g.beginPath(); L.forEach((o, k) => g[k ? 'lineTo' : 'moveTo'](X(o.t), Y(o.p))); g.stroke();
+  if (CV.length) { g.strokeStyle = css('--muted'); g.lineWidth = 1; g.beginPath(); g.moveTo(X(q.t), 4); g.lineTo(X(q.t), hp); g.stroke(); g.fillStyle = css('--accent'); g.beginPath(); g.arc(X(q.t), Y(q.ref), 3.5, 0, 7); g.fill(); }
+  g.fillStyle = css('--muted'); g.textBaseline = 'alphabetic'; g.fillText(hhmm(t0), izq, h - 2); const tx = hhmm(t1); g.fillText(tx, izq + xw - g.measureText(tx).width, h - 2);
+  if (CV.length) { const m = 'ahora', a = X(q.t) - g.measureText(m).width / 2; if (a > izq + 44 && a < izq + xw - 80) g.fillText(m, a, h - 2); }
+}
+// precios de la proyección para la boleta: comprando, los pisos; vendiendo, los techos. Redondeados al paso de precio que muestra el libro
+function pasoDe(tk) { const lb = libroDe(tk), P = [...(lb?.bids || []), ...(lb?.offers || [])].map(x => x[0]).filter(Boolean).sort((a, b) => a - b); let m = Infinity; for (let i = 1; i < P.length; i++) if (P[i] - P[i - 1] > 1e-9) m = Math.min(m, P[i] - P[i - 1]); return isFinite(m) ? m : 0; }
+function preciosProy(tk, venta) {
+  const q = PR[tk]; if (!proyViva(tk) || q.fase < 0) return '';
+  const s = pasoDe(tk), f = v => ar(v, Math.min(4, Math.max(dc(v), s && s < 1 ? String(+s.toFixed(4)).split('.')[1]?.length || 0 : 0))), rd = v => s ? +(Math.round(v / s) * s).toFixed(4) : v;
+  return `<p class="nota" style="margin:8px 0 4px">Precios de la proyección para ${venta ? 'vender' : 'comprar'}. Tocá uno para usarlo como precio de la orden:</p><div style="display:flex;flex-wrap:wrap;gap:6px">${['15', '60', '999'].filter(h => q.b[h]).map(h => { const v = rd(q.b[h][venta ? 3 : 1]); return `<button type="button" data-px="${v}">${venta ? 'Techo' : 'Piso'} ${PLZ[h].toLowerCase()}: <b>${f(v)}</b></button>`; }).join('')}</div><p class="nota">Son los bordes de la banda de 80%. No indican para qué lado va el precio.</p>`;
+}
+
 // ---------- tarjetas ----------
 function claseVar(v) { return v == null ? 'fl' : v > 0 ? 'up' : v < 0 ? 'dn' : 'fl'; }
 function tarjeta(tk) {
   const d = document.createElement('article'); d.className = 'card'; d.dataset.tk = tk;
   d.innerHTML = `<div class="cab"><span class="tk"></span><span class="px tab"></span><span class="var tab"></span><span class="rango tab"></span><span class="pill"><i></i><span></span></span></div>
     <canvas class="graf" aria-label="Precio y monto de cada operación"></canvas>
+    <div class="pry"></div><canvas class="curva" aria-label="Precio proyectado, con bandas de 80% y 99%" hidden></canvas>
     <canvas class="ritmo" aria-label="Operaciones por minuto, última hora"></canvas>
     <div class="datos">
       <div class="dato"><div class="lbl">Presión 5'</div><div class="v tab p5"></div></div>
@@ -525,6 +589,7 @@ function tarjeta(tk) {
     <div class="bat" hidden></div>
     <div class="libro" hidden></div>`;
   d.querySelector('.tk').textContent = tk;
+  d.querySelector('.pry').onclick = ev => { const k = ev.target.dataset.hasta; if (k) { curvaHasta = k; guardar('mesa.curva', k); pintar(); } };
   const cv = d.querySelector('.graf');
   cv.addEventListener('mousemove', ev => tip(ev, cv));
   cv.addEventListener('mouseleave', () => { $('tip').hidden = true; });
@@ -540,6 +605,7 @@ function tip(ev, cv) {
 }
 function llenar(d, tk, pn) {
   const e = S[tk], md = medidas(tk);
+  pintarCurva(d, tk);
   if (!md) { d.querySelector('.px').textContent = 'sin operaciones'; return; }
   const lz = luz(tk, md, pn);
   d.className = 'card luz-' + lz.c;
@@ -929,7 +995,7 @@ function pintarOrden(ya) {
   $('papInfo').innerHTML = `${venta ? `Tenés <b>${ar(y.cant)}</b> de ${escP(tk)}${enOrden(y.cuenta, y.car, tk) ? ` (${ar(enOrden(y.cuenta, y.car, tk))} ya en órdenes de venta)` : ''}. ` : ''}Última operación: <b>${u == null ? 's/d' : us + pf(u)}</b>${uo?.n ? ` por ${ar(uo.n)} a las ${hhmmss(uo.t)}` : ''}${cadaDe(tk) === 100 ? ' cada 100 nominales' : ''}. ${sinLibro(tk) ? 'Sin libro reciente.' : `Libro recibido hace ${Math.round((Date.now() - LIBRO_T[tk]) / 1000)} s.`}`;
   const p = q >= 1 ? barrer(tk, lado, { cant: Math.floor(q), lim: L > 0 ? L : null }) : null, ren = (venta ? lb?.bids : lb?.offers) || [], toma = new Map(p?.det || []);
   const B = lb?.bids || [], O = lb?.offers || [], cel = (x, mio) => { const k = mio && x ? toma.get(x[0]) : 0; return { p: x ? `<span${mio ? ` data-px="${x[0]}" style="cursor:pointer"` : ''}>${pf(x[0])}</span>` : '', q: x ? ar(x[1]) + (k ? ` <b>(${ar(k)})</b>` : '') : '' }; };
-  $('papLibro').innerHTML = `<table><thead><tr><th style="text-align:right">Cantidad</th><th>Compran</th><th>Venden</th><th>Cantidad</th></tr></thead><tbody>${[0, 1, 2, 3, 4].filter(k => B[k] || O[k]).map(k => { const b = cel(B[k], venta), o = cel(O[k], !venta); return `<tr><td style="text-align:right;font:inherit;font-family:var(--f-dat);font-size:14px;color:inherit;cursor:default">${b.q}</td><td>${b.p}</td><td>${o.p}</td><td>${o.q}</td></tr>`; }).join('')}</tbody></table>${ren.length ? '' : `<p class="nota">No hay ${venta ? 'compradores' : 'vendedores'} en el libro.</p>`}${p ? `<p class="nota">${p.cant ? `Precio promedio ${us}${ar(p.precio, 3)}. ${venta ? 'Cobrás' : 'Pagás'} ${us}${ar(venta ? p.monto - p.costo : p.monto + p.costo, 2)} con comisión.` : 'La orden queda esperando ese precio. Cuando el mercado llegue, se ejecuta lo que absorba ahí; el resto sigue pendiente.'}${p.cant && p.corto ? conPrecio() ? ` Se ejecutan ya ${ar(p.cant)} de ${ar(Math.floor(q))}; el resto queda esperando.` : ` Se ejecutan ${ar(p.cant)} de ${ar(Math.floor(q))}: el libro no muestra más.` : ''}</p>` : ''}`;
+  $('papLibro').innerHTML = preciosProy(tk, venta) + `<table><thead><tr><th style="text-align:right">Cantidad</th><th>Compran</th><th>Venden</th><th>Cantidad</th></tr></thead><tbody>${[0, 1, 2, 3, 4].filter(k => B[k] || O[k]).map(k => { const b = cel(B[k], venta), o = cel(O[k], !venta); return `<tr><td style="text-align:right;font:inherit;font-family:var(--f-dat);font-size:14px;color:inherit;cursor:default">${b.q}</td><td>${b.p}</td><td>${o.p}</td><td>${o.q}</td></tr>`; }).join('')}</tbody></table>${ren.length ? '' : `<p class="nota">No hay ${venta ? 'compradores' : 'vendedores'} en el libro.</p>`}${p ? `<p class="nota">${p.cant ? `Precio promedio ${us}${ar(p.precio, 3)}. ${venta ? 'Cobrás' : 'Pagás'} ${us}${ar(venta ? p.monto - p.costo : p.monto + p.costo, 2)} con comisión.` : 'La orden queda esperando ese precio. Cuando el mercado llegue, se ejecuta lo que absorba ahí; el resto sigue pendiente.'}${p.cant && p.corto ? conPrecio() ? ` Se ejecutan ya ${ar(p.cant)} de ${ar(Math.floor(q))}; el resto queda esperando.` : ` Se ejecutan ${ar(p.cant)} de ${ar(Math.floor(q))}: el libro no muestra más.` : ''}</p>` : ''}`;
 }
 function formOperar() {
   const q = $('papQue').value, f = $('papForm'), { cta } = estadoPapel(); avisoP('');
@@ -1250,7 +1316,7 @@ $('btnCierre').onclick = () => { const b = $('cierre'); b.hidden = !b.hidden; $(
 
 // ---------- armado y refresco ----------
 function alternar(tk) {
-  if (!elegidas.includes(tk)) cargarAncho(tk);
+  if (!elegidas.includes(tk)) { cargarAncho(tk); cargarProy(tk); }
   elegidas = elegidas.includes(tk) ? elegidas.filter(x => x !== tk) : [...elegidas, tk];
   guardar('mesa.elegidas', elegidas); armar();
 }
@@ -1348,7 +1414,7 @@ async function vivo(url, key) {
   if (!window.supabase) { $('cfgEstado').textContent = 'No cargó la librería de Supabase; revisá la conexión.'; return; }
   if (demoTimer) clearInterval(demoTimer);
   $('velocidad').hidden = true;
-  modo = 'vivo'; CARGADA.clear(); S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {}; E1M = {}; E1C = {}; BLQ = {}; ZONA = {};
+  modo = 'vivo'; CARGADA.clear(); PR = {}; PRPED.clear(); S = {}; ahora = 0; vistas = new Set(); PRE = {}; CIERRE_ANT = {}; E1 = {}; E1O = {}; E1M = {}; E1C = {}; BLQ = {}; ZONA = {};
   $('modo').innerHTML = '<b>CONECTANDO…</b>';
   armar();
   try {
@@ -1366,6 +1432,8 @@ async function vivo(url, key) {
       recibirLote(payload);
     }).on('broadcast', { event: 'x' }, ({ payload }) => {
       recibirX(payload);
+    }).on('broadcast', { event: 'p' }, ({ payload }) => {
+      recibirP(payload);
     }).subscribe(st => { if (st === 'SUBSCRIBED') $('cfgEstado').textContent = 'Escuchando la cinta en vivo.'; });
     let desdeN = 0;
     for (;;) {
@@ -1377,7 +1445,7 @@ async function vivo(url, key) {
       if (data.length < 1000) break; desdeN += 1000;
     }
     listo = true; for (const p of cola) recibirLote(p);
-    for (const tk of elegidas) cargarAncho(tk);
+    for (const tk of elegidas) { cargarAncho(tk); cargarProy(tk); }
     cargarCierresAnteriores(hoy).then(pintar);
     const esHoy = fechaVista === new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
     $('modo').innerHTML = esHoy ? '<b>EN VIVO</b> cinta de PPI vía Supabase' : `<b>RUEDA DEL ${fechaVista.split('-').reverse().join('/')}</b> (cerrada)`;
