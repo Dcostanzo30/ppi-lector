@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2026-12-30 22:23
+# Diagnóstico cauciones — 2026-12-31 18:32
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
@@ -18,8 +18,8 @@ Muestra de registros crudos (para ajustar la lectura):
 - Con precio actual: 18; sin precio: 0 []
 - Filas de historia diaria: 1636
 Muestra de precios actuales crudos:
-- DOLAR1: {"date": "2026-12-29T17:00:00.477-03:00", "price": 0.3, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.52, "marketChange": -0.22, "marketChangePercent": "0%"}
-- DOLAR2: {"date": "2026-12-28T17:00:00.457-03:00", "price": 0.52, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1, "marketChange": -0.48, "marketChangePercent": "0%"}
-- DOLAR3: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.44, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 1.4, "marketChange": -0.96, "marketChangePercent": "0%"}
-- DOLAR4: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.18, "volume": 0, "openingPrice": 0, "max": 0, "min": 0, "previousClose": 0.4, "marketChange": -0.22, "marketChangePercent": "0%"}
-- DOLAR5: {"date": "2026-12-30T17:00:00.473-03:00", "price": 0.1, "volume": 1142643551.83, "openingPrice": 0.95, "max": 2.5, "min": 0.1, "previousClose": 1.06, "marketChange": -0.96, "marketChangePercent": "-90.56%"}
+- DOLAR1: {"date": "2026-12-29T17:00:00.477-03:00", "price": 0.3, "volume": 1085690988.68, "openingPrice": 0.95, "max": 2.55, "min": 0.3, "previousClose": 0.52, "marketChange": -0.22, "marketChangePercent": "-42.85%"}
+- DOLAR2: {"date": "2026-12-28T17:00:00.457-03:00", "price": 0.52, "volume": 1655313.09, "openingPrice": 1, "max": 2, "min": 0.3, "previousClose": 1, "marketChange": -0.48, "marketChangePercent": "-47.5%"}
+- DOLAR3: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.44, "volume": 1187139855.87, "openingPrice": 0.9, "max": 1.15, "min": 0.12, "previousClose": 1.4, "marketChange": -0.96, "marketChangePercent": "-68.57%"}
+- DOLAR4: {"date": "2026-12-18T17:00:00.46-03:00", "price": 0.18, "volume": 339732.02, "openingPrice": 1, "max": 1.25, "min": 0.1, "previousClose": 0.4, "marketChange": -0.22, "marketChangePercent": "-56.25%"}
+- DOLAR5: {"date": "2026-12-30T17:00:00.473-03:00", "price": 0.1, "volume": 1142643551.83, "openingPrice": 0.95, "max": 2.5, "min": 0.2, "previousClose": 1.06, "marketChange": -0.96, "marketChangePercent": "-90.56%"}
