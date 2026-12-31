@@ -21,7 +21,8 @@ LIDER = set("ALUA BBAR BMA BYMA CEPU COME CRES ECOG EDN GGAL IRSA LOMA METR PAMP
 FAM = {"Normal": S.norm, "t de Student": S.t, "Laplace": S.laplace, "Logística": S.logistic, "Cauchy": S.cauchy,
        "Error generalizada": S.gennorm, "Johnson SU": S.johnsonsu, "Normal inversa gaussiana": S.norminvgauss}
 PROB = (.005, .1, .5, .9, .995)
-T0, T1 = (1, 2, 3, 5, 7, 10, 13), tuple(range(15, N.MIN - 4, 10))
+T0 = (1, 2, 3, 5, 7, 10, 13)
+T1 = tuple(sorted({*range(15, N.MIN - 4, 10), *(c - k for c in (390, N.MIN) for k in (5, 6, 7, 8, 10, 12, 14, 17, 20))}))   # más casos cerca del cierre (17:00 y 18:00)
 MAXR = 60                      # ruedas que mira hacia atrás
 GR = np.linspace(-25, 25, 2001)
 
