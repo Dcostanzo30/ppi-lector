@@ -1,6 +1,6 @@
 # Semáforo de riesgo político
 
-Al 29/12/2026: **sin alerta** — 1 de 4 condiciones encendidas (riesgo país 803, brecha CCL–MEP 5,58%).
+Al 30/12/2026: **sin alerta** — 1 de 4 condiciones encendidas (riesgo país 801, brecha CCL–MEP 5,63%).
 
 | Condición | Hoy |
 |---|---|
@@ -67,7 +67,7 @@ Primer día de cada racha. Riesgo país y panel líder (mediana, en pesos) 20 y 
 | | Días | RP +20d (media) | Prob. RP +10% en 20d | Panel +20d (media) | Panel +60d (media) |
 |---|---|---|---|---|---|
 | En alerta | 68 | 0,2% | 21% | 3,0% | 11,5% |
-| Sin alerta | 1861 | 2,3% | 22% | 2,7% | 8,2% |
+| Sin alerta | 1862 | 2,2% | 22% | 2,7% | 8,2% |
 
 Para cada elección: ¿estaba encendido el semáforo en los 20 días hábiles previos?
 
