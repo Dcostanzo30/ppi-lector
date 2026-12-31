@@ -633,7 +633,7 @@ function pintarEntradas() {
   const sel = $('entAct'), ops = Object.keys(PR).filter(k => PR[k].b).sort(); if (sel.options.length !== ops.length && document.activeElement !== sel) { const v = sel.value; sel.innerHTML = ops.map(k => `<option>${escP(k)}</option>`).join(''); if (ops.includes(v)) sel.value = v; }
   const M = numE('entMonto', 1000), ob = numE('entObj', .5), g = $('entGru').value;
   const L = Object.keys(PR).filter(tk => proyViva(tk) && PR[tk].fase >= 0 && PR[tk].b[999] && PR[tk].sp != null && (!g || grupoDe(tk) === g)).map(tk => { const p = puntas(tk), v = precioPara(p.vende, ob, tk), b = PR[tk].b[999]; return { tk, pc: p.vende, v, sube: (v / p.vende - 1) * 100, c: chance(tk, v), n1: netoDe(p.vende, b[1], tk), n2: netoDe(p.vende, b[3], tk) }; }).filter(x => x.c).sort((a, b) => b.c.p - a.c.p);
-  if (!L.length) { $('entTabla').innerHTML = `<p class="nota">${KA ? 'Aparece con la rueda abierta, desde las 10:31.' : 'Esperando la tabla de chances: llega con el primer aviso de la rueda (hasta 2 minutos).'}</p>`; return; }
+  if (!L.length) { $('entTabla').innerHTML = `<p class="nota">${relojBA() < 37860 || relojBA() >= 64800 || !Object.keys(PR).length ? 'Ahora no hay rueda. La lista aparece con el mercado abierto, desde las 10:31 hasta las 18:00.' : KA ? 'No hay activos con proyección en este momento.' : 'Esperando la tabla de chances: llega con el primer aviso de la rueda (hasta 2 minutos).'}</p>`; return; }
   const baj = L.filter(x => x.c.p < .1).length, V = entTodos ? L : L.slice(0, 15), d = v => f2(v / 100 * M);
   $('entTabla').innerHTML = `<p class="nota">En ${baj} de ${L.length} activos la chance es menor a 10%. Ordenados por chance; la chance y la hora aproximada salen de lo que pasó en ruedas anteriores. «Vender a» ya incluye las dos comisiones y la ganancia buscada.</p><table><thead><tr><th>Activo</th><th>Chance hoy</th><th>Comprar a<br>vender a</th><th>Si queda al cierre (80%)</th><th></th></tr></thead><tbody>${V.map(x => `<tr><td><b>${escP(x.tk)}</b><br><small>${NOMG[grupoDe(x.tk)]}</small></td><td><b>${verCh(x.c)}</b>${x.c.p >= .01 && x.c.m != null ? `<br><small>~${horaEn(x.c.m)}</small>` : ''}</td><td>${preD(x.pc, x.tk)}<br>${preD(x.v, x.tk)} <small>${sg(x.sube, 1)}</small></td><td>${sg(x.n1, 1)} a ${sg(x.n2, 1)}<br><small>${d(x.n1)} a ${d(x.n2)}</small></td><td><button type="button" data-seguir="${escP(x.tk)}">Seguir</button></td></tr>`).join('')}</tbody></table>${L.length > 15 ? `<p><button type="button" data-todos="1">${entTodos ? 'Ver solo los primeros 15' : 'Ver los ' + L.length}</button></p>` : ''}`;
 }
@@ -1019,7 +1019,7 @@ async function verSesion() {
 const avisoP = t => { const a = $('papAviso'); if (a) a.textContent = t; };
 function pantallaOperar() {
   const box = $('operar'); planPapel = null;
-  if (papelListo === false) { box.innerHTML = '<div class="nota">Falta activar las operaciones en Supabase.</div>'; return; }
+  if (papelListo === false) { box.innerHTML = '<div class="lbl">Operar todavía no está activado</div><div class="nota">Acá van a aparecer las órdenes de compra y de venta de práctica. Falta un paso, una sola vez: crear tu usuario y las tablas en Supabase.</div><div class="nota">Mientras tanto podés anotar compras y seguirlas en «Entradas y salidas», que no necesita ese paso.</div><div><button type="button" id="papIrEnt">Ir a Entradas y salidas</button></div>'; $('papIrEnt').onclick = () => { box.hidden = true; $('btnOperar').classList.remove('on'); if ($('entradas').hidden) $('btnEntradas').onclick(); $('entradas').scrollIntoView(); }; return; }
   if (!soyYo) {
     box.innerHTML = `<form id="papIng" class="config" style="border:0;padding:0;margin:0"><div class="lbl">Operar es solo para el dueño de la mesa</div>
       <label>Correo<input id="papMail" type="email" autocomplete="username" required></label><label>Contraseña<input id="papPass" type="password" autocomplete="current-password" required></label>
@@ -1205,7 +1205,7 @@ async function confirmarPlan() {
   avisoP(pl.orden ? 'Orden puesta. Para otro precio, poné otra orden. La vas a ver abajo hasta que se ejecute, venza o la canceles.' : 'Anotada. Ya está en el cuadro de abajo.');
   $('carteras').hidden = false; $('btnCarteras').classList.add('on'); pintar();
 }
-$('btnOperar').onclick = async () => { const b = $('operar'); b.hidden = !b.hidden; $('btnOperar').classList.toggle('on', !b.hidden); if (!b.hidden && cPapel) { await verSesion(); pantallaOperar(); } };
+$('btnOperar').onclick = async () => { const b = $('operar'); b.hidden = !b.hidden; $('btnOperar').classList.toggle('on', !b.hidden); if (b.hidden) return; if (!cPapel) { b.innerHTML = '<div class="nota">La mesa no está conectada. Tocá «Conexión» y revisá los datos.</div>'; return; } b.innerHTML = '<div class="nota">Cargando…</div>'; try { await verSesion(); pantallaOperar(); } catch (e) { b.innerHTML = '<div class="nota">No se pudo conectar con Supabase. Probá de nuevo en un minuto.</div>'; } };
 function iniciarPapel(url, key) {
   if (!window.supabase) return;
   cPapel = window.supabase.createClient(url, key, { auth: { storageKey: 'mesa.papel' } });   // sesión aparte: no toca la lectura de la cinta
