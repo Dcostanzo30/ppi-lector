@@ -1,0 +1,76 @@
+# Predictor por activo: aprendizaje nocturno (31/12/2026, pedido de Domingo).
+# Corre en ppi-lector (público: no gasta minutos) cuando termina el turno tarde del lector, y deja en main de ppi--datos,
+# estudios/proyeccion/: base/ (foto por minuto de cada activo, una por rueda) y modelos/ (un modelo por activo, el registro de
+# aciertos y la calibración). A la mañana siguiente el lector baja modelos.json.gz y proyecta desde la preapertura.
+# Solo arma ruedas con la cinta completa; las ruedas sin cinta (control/ruedas_sin_cinta.csv) se saltean.
+name: Predictor por activo (entrenamiento nocturno)
+
+on:
+  schedule:
+    - cron: "17 1 * * 2-6"     # 22:17 de Buenos Aires, lunes a viernes: red de seguridad (si ya está hecho, no hace nada)
+    - cron: "11 9 * * 1-5"     # 06:11: segundo respaldo, antes de la preapertura
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "si = entrenar aunque no haya ruedas nuevas"
+        default: "no"
+
+concurrency:
+  group: datos-predictor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  entrenar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: America/Argentina/Buenos_Aires
+      DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
+      P: estudios/proyeccion
+      FORZAR: ${{ github.event.inputs.forzar || 'no' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Ver qué ruedas faltan
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout "https://x-access-token:${DATOS_TOKEN}@github.com/Dcostanzo30/ppi--datos.git" datos
+          cd datos
+          hoy=$(date +%F); hora=$(date +%H%M)
+          cinta=$(git ls-tree --name-only HEAD tiempo_real/ | sed 's#tiempo_real/##' | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | sort)
+          hechas=$(git ls-tree --name-only HEAD "$P/base/" | sed 's#.*/##; s#\.npz$##' | grep -E '^[0-9]{4}' | sort)
+          sincinta=$(git show HEAD:control/ruedas_sin_cinta.csv 2>/dev/null | tail -n +2 | cut -d, -f1 | grep -E '^[0-9]{4}' | sort)
+          ultima=$(echo "$hechas" | tail -1); fechas=""
+          for f in $(comm -23 <(comm -23 <(echo "$cinta") <(echo "$hechas")) <(echo "$sincinta")); do
+            [[ "$f" > "$ultima" ]] || continue
+            if [[ "$f" < "$hoy" ]]; then fechas="$fechas $f"
+            elif [[ "$f" == "$hoy" && "$hora" -ge 1830 ]] && git ls-tree --name-only HEAD "tiempo_real/$f/" | grep -q parte_1330; then fechas="$fechas $f"; fi
+          done
+          echo "ruedas a sumar:${fechas:- ninguna}"
+          [ -z "$fechas" ] && [ "$FORZAR" != si ] && exit 0
+          echo "FECHAS=$fechas" >> "$GITHUB_ENV"; echo "SEGUIR=si" >> "$GITHUB_ENV"
+          git sparse-checkout init --no-cone
+          { echo "/$P/modelos/"; git ls-tree --name-only HEAD "$P/base/" | sort | tail -75 | sed 's#^#/#'; for f in $fechas; do echo "/tiempo_real/$f/"; done; } > .git/info/sparse-checkout
+          git checkout -q
+      - name: Sumar las ruedas nuevas a la memoria de cada activo
+        if: env.SEGUIR == 'si'
+        run: |
+          pip install -q "numpy<3" scipy
+          mkdir -p "datos/$P/base" "datos/$P/modelos"
+          [ -z "$FECHAS" ] || python predictor_base.py datos/tiempo_real "datos/$P/base" $FECHAS
+      - name: Evaluar lo proyectado, aprender y entrenar
+        if: env.SEGUIR == 'si'
+        run: python predictor_entrenar.py "datos/$P/base" "datos/$P/modelos" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar en ppi--datos
+        if: env.SEGUIR == 'si'
+        working-directory: datos
+        run: |
+          git config user.name "bot-predictor"; git config user.email "bot@users.noreply.github.com"
+          git add --sparse "$P/base" "$P/modelos"
+          git diff --cached --quiet && { echo "Nada nuevo"; exit 0; }
+          git commit -q -m "Predictor por activo:${FECHAS:- reentrenado} [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:main && exit 0; git pull -q --rebase origin main; sleep 5; done; exit 1
+# FIN datos_predictor.yml

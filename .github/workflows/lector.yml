@@ -330,7 +330,7 @@ jobs:
           # ya corrió (o está corriendo) hoy después de las 18:30 y no falló
           ya() { gh run list -R "$R" -w "$1" -L 10 --json createdAt,conclusion -q "[.[]|select(.createdAt >= \"$CORTE\" and .conclusion != \"failure\" and .conclusion != \"cancelled\")]|length" 2>/dev/null || echo 0; }
           PROCESAR=no
-          for W in futuros.yml letras.yml cauciones.yml mae_diario.yml mae_dl.yml carry.yml canal_salida.yml datos_procesar.yml; do
+          for W in futuros.yml letras.yml cauciones.yml mae_diario.yml mae_dl.yml carry.yml canal_salida.yml datos_predictor.yml datos_procesar.yml; do
             if [ "$(ya $W)" -gt 0 ]; then echo "$W: ya corrió hoy después de las 18:30"; continue; fi
             if [ "$W" = datos_procesar.yml ]; then
               DESDE=$(date -u +%Y-%m-%dT%H:%M:%SZ)

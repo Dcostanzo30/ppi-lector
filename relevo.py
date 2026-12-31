@@ -8,6 +8,11 @@ try:
     import proyeccion_vivo   # proyección E1 en vivo para la mesa (07/12/2026); si falla, el relevo sigue igual
 except Exception:
     proyeccion_vivo = None
+try:
+    import predictor_vivo    # predictor por activo (31/12/2026); si falla, el relevo sigue igual
+except Exception as e:
+    predictor_vivo = None
+    print("relevo: sin predictor por activo:", str(e)[:100], flush=True)
 
 URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
 CLAVE = os.environ.get("SUPABASE_SECRET", "").strip()
@@ -230,6 +235,11 @@ def recibir(crudo):
             return
         tk = str(m.get("Ticker", "?"))
         tipo = str(m.get("Type", "ACCIONES")).upper()
+        if predictor_vivo:
+            try:
+                predictor_vivo.mensaje(m, tk, tipo)
+            except Exception:
+                pass
         if (tk, tipo) in DOLAR and m.get("Trade") not in (True, "true", "True"):
             bc, bv = mejor(m.get("Bids")), mejor(m.get("Offers"))
             if bc and bv and bc < bv:
@@ -414,6 +424,8 @@ if ACTIVO:
     threading.Thread(target=_enviar, daemon=True).start()
     if RESTO:
         threading.Thread(target=_enviar_resto, daemon=True).start()
+    if predictor_vivo:      # un modelo por activo, todos a la vez, en su propio hilo
+        threading.Thread(target=predictor_vivo.correr, args=(URL, _cab), daemon=True).start()
     try:      # órdenes de práctica con precio (papel_ejecutor.py): solo lee los libros; no manda nada al mercado
         import papel_ejecutor
         _papel = papel_ejecutor.Ejecutor(URL, _cab, requests.Session(), _libro_con_hora)
