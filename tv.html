@@ -1011,6 +1011,7 @@ async function leerPapel() {
   data = data.map(o => ({ ...o, detalle: { orden: o.orden ?? o.detalle?.orden } }));
   const r2o = await cPapel.from('papel_ordenes').select('*').order('id', { ascending: true }).limit(1000);
   if (!cPapel.local && window.CuentaLocal && [error, r2o.error].some(e => e && (e.code === 'PGRST205' || e.code === '42P01' || /could not find the table|does not exist/i.test(e.message || '')))) { usarLocal(); return leerPapel(); }      // sin tablas en Supabase: la cuenta vive en este dispositivo
+  if (!cPapel.local && papelListo !== true && (error || r2o.error) && window.CuentaLocal?.hayDatos()) { usarLocal(); return leerPapel(); }      // sin conexión con Supabase, pero con cuenta propia en el dispositivo
   papelListo = !error && !r2o.error; if (!error) PAPEL = data; if (!r2o.error) ORDENES = r2o.data;
   pintar();
 }
@@ -1046,14 +1047,18 @@ function pantallaOperar() {
   box.innerHTML = `<div class="lbl">Práctica, sin dinero real. No manda órdenes al mercado.</div>${cPapel.local ? '<div class="nota">Tu cuenta se guarda solo en este dispositivo y en este navegador: nadie más la ve ni la toca. Las órdenes con precio se ejecutan con la mesa abierta; si la cerrás, al volver el mismo día repasa lo que se operó.</div>' : ''}<div id="papCta" class="nota"></div>
     <label>Qué querés hacer<select id="papQue"><option value="COMPRAR">Orden de compra</option><option value="VENDER">Orden de venta</option><option value="REPETIR">Comprar con la proporción de otra cartera</option><option value="EFECTIVO">Poner o sacar efectivo</option><option value="CAMBIO">Pasar pesos a dólares</option></select></label>
     <div id="papForm" style="display:grid;gap:10px"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="papVer" type="button">Ver la operación</button><button id="papOk" type="button" hidden>Confirmar</button>${cPapel.local ? '<button id="papCopia" type="button">Guardar una copia</button><button id="papTraer" type="button">Recuperar una copia</button><input id="papArch" type="file" accept=".json,application/json" hidden>' : '<button id="papSalir" type="button">Salir</button>'}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="papVer" type="button">Ver la operación</button><button id="papOk" type="button" hidden>Confirmar</button>${cPapel.local ? '<button id="papCopia" type="button">Guardar una copia</button><button id="papTraer" type="button">Recuperar una copia</button><input id="papArch" type="file" accept=".json,application/json" hidden>' : '<button id="papSalir" type="button">Salir</button>' + (!PAPEL.some(o => o.cuenta) && CuentaLocal.hayDatos() ? '<button id="papSubir" type="button">Traer la cuenta de este dispositivo</button>' : '')}</div>
     <div id="papPlan" class="todas" style="margin:0" hidden></div><div id="papAviso" class="nota" role="status"></div>`;
   $('papVer').onclick = verPlan; $('papOk').onclick = confirmarPlan;
   if (cPapel.local) {
     $('papCopia').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([CuentaLocal.copia()], { type: 'application/json' })); a.download = 'cuenta_de_practica_' + hoyBA() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); avisoP('Copia guardada en las descargas.'); };
     $('papTraer').onclick = () => $('papArch').click();
     $('papArch').onchange = async () => { const f = $('papArch').files[0]; if (!f) return; if (CuentaLocal.hayDatos() && !confirm('La copia reemplaza la cuenta que tenés ahora en este dispositivo. ¿Seguir?')) return; const e = CuentaLocal.recuperar(await f.text()); if (!e) { await leerPapel(); pantallaOperar(); } avisoP(e || 'Cuenta recuperada.'); };
-  } else $('papSalir').onclick = async () => { await cPapel.auth.signOut(); soyYo = false; pantallaOperar(); };
+  } else if ($('papSubir')) $('papSubir').onclick = async () => {         // la cuenta compartida está vacía: pasa las operaciones guardadas acá (las órdenes pendientes se vuelven a poner)
+    $('papSubir').disabled = true; avisoP('Subiendo…'); const L = JSON.parse(CuentaLocal.copia()).ops.map(({ grupo, n, cuenta, cartera, tipo, especie, cantidad, precio, moneda, costo, usd, ars, mep, detalle }) => ({ grupo, n, cuenta, cartera: cartera ?? null, tipo, especie: especie ?? null, cantidad: cantidad ?? null, precio: precio ?? null, moneda: moneda ?? null, costo: costo ?? 0, usd: usd ?? 0, ars: ars ?? 0, mep: mep ?? null, detalle: detalle ?? null }));
+    const { error } = L.length ? await cPapel.from('papel_ops').insert(L) : { error: null }; await leerPapel(); pantallaOperar(); avisoP(error && !PAPEL.length ? 'No se pudo subir: ' + error.message : 'Listo: ahora la ves en todos tus dispositivos. Si tenías órdenes pendientes, volvé a ponerlas.');
+  };
+  if (!cPapel.local) $('papSalir').onclick = async () => { await cPapel.auth.signOut(); soyYo = false; pantallaOperar(); };
   box.oninput = () => { planPapel = null; $('papOk').hidden = true; $('papPlan').hidden = true; avisoP(''); };
   $('papQue').onchange = formOperar;
   box.addEventListener('input', () => pintarOrden(true));
@@ -1224,7 +1229,6 @@ $('btnOperar').onclick = async () => { const b = $('operar'); b.hidden = !b.hidd
 function iniciarPapel(url, key) {
   if (!window.supabase) return;
   cPapel = window.supabase.createClient(url, key, { auth: { storageKey: 'mesa.papel' } });   // sesión aparte: no toca la lectura de la cinta
-  if (window.CuentaLocal?.hayDatos()) usarLocal();
   leerPadron().catch(() => {}); leerPapel().catch(() => { papelListo = false; }); let vueltaP = 0; setInterval(() => { if (++vueltaP % 6 === 0 || (soyYo && vivas().length)) leerPapel().catch(() => {}); }, 10000);
 }
 
