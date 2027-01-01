@@ -1,4 +1,4 @@
-# Diagnóstico A3 market data — 2026-12-31 22:53
+# Diagnóstico A3 market data — 2027-01-01 18:33
 
   - titulo/historicocauciones: HTTP 503
   - titulo/historicocauciones: HTTP 503
@@ -27,7 +27,7 @@
   - titulo/historicocauciones: HTTP 503
   - titulo/historicocauciones: HTTP 503
   - titulo/historicocauciones: HTTP 503
-- Cauciones 2026-12-04 a 2026-12-31: 0 filas
+- Cauciones 2026-12-04 a 2027-01-01: 0 filas
   - resumen/DDF: HTTP 503
   - resumen/DDF: HTTP 503
   - resumen/DDF: HTTP 503
