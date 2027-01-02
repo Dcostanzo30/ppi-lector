@@ -1,6 +1,6 @@
 # Base monetaria: expansión y contracción
 
-Rehecho el 01/01/2027. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
+Rehecho el 02/01/2027. Montos en billones de pesos. Fuente: factores de explicación de la base monetaria del BCRA (API de estadísticas), que se publican con algunos días de atraso.
 
 **Base monetaria al 28/12/2026: $ 52,99 billones.**
 
