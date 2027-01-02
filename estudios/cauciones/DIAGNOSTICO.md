@@ -1,4 +1,4 @@
-# Diagnóstico cauciones — 2027-01-01 18:33
+# Diagnóstico cauciones — 2027-01-01 22:43
 
 - CAUCIONES mercado='': 18 nuevos
 - CAUCIONES mercado='BYMA': 0 nuevos
