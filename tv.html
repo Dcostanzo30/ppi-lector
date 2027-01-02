@@ -636,7 +636,7 @@ function pintarEntradas() {
   const L = Object.keys(PR).filter(tk => proyViva(tk) && PR[tk].fase >= 0 && PR[tk].b[999] && PR[tk].sp != null && (!g || grupoDe(tk) === g)).map(tk => { const p = puntas(tk), v = precioPara(p.vende, ob, tk), b = PR[tk].b[999]; return { tk, pc: p.vende, v, sube: (v / p.vende - 1) * 100, c: chance(tk, v), n1: netoDe(p.vende, b[1], tk), n2: netoDe(p.vende, b[3], tk) }; }).filter(x => x.c).sort((a, b) => b.c.p - a.c.p);
   if (!L.length) { $('entTabla').innerHTML = `<p class="nota">${relojBA() < 37860 || relojBA() >= 64800 || !Object.keys(PR).length ? 'Ahora no hay rueda. La lista aparece con el mercado abierto, desde las 10:31 hasta las 18:00.' : KA ? 'No hay activos con proyección en este momento.' : 'Esperando la tabla de chances: llega con el primer aviso de la rueda (hasta 2 minutos).'}</p>`; return; }
   const baj = L.filter(x => x.c.p < .1).length, V = entTodos ? L : L.slice(0, 15), d = v => f2(v / 100 * M);
-  $('entTabla').innerHTML = `<p class="nota">En ${baj} de ${L.length} activos la chance es menor a 10%. Ordenados por chance; la chance y la hora aproximada salen de lo que pasó en ruedas anteriores. «Vender a» ya incluye las dos comisiones y la ganancia buscada.</p><table><thead><tr><th>Activo</th><th>Chance hoy</th><th>Comprar a<br>vender a</th><th>Si queda al cierre (80%)</th><th></th></tr></thead><tbody>${V.map(x => `<tr><td><b>${escP(x.tk)}</b><br><small>${NOMG[grupoDe(x.tk)]}</small></td><td><b>${verCh(x.c)}</b>${x.c.p >= .01 && x.c.m != null ? `<br><small>~${horaEn(x.c.m)}</small>` : ''}</td><td>${preD(x.pc, x.tk)}<br>${preD(x.v, x.tk)} <small>${sg(x.sube, 1)}</small></td><td>${sg(x.n1, 1)} a ${sg(x.n2, 1)}<br><small>${d(x.n1)} a ${d(x.n2)}</small></td><td><button type="button" data-seguir="${escP(x.tk)}">Seguir</button></td></tr>`).join('')}</tbody></table>${L.length > 15 ? `<p><button type="button" data-todos="1">${entTodos ? 'Ver solo los primeros 15' : 'Ver los ' + L.length}</button></p>` : ''}`;
+  $('entTabla').innerHTML = `<p class="nota">En ${baj} de ${L.length} activos la chance es menor a 10%. Ordenados por chance; la chance y la hora aproximada salen de lo que pasó en ruedas anteriores. «Vender a» ya incluye las dos comisiones y la ganancia buscada.</p><table><thead><tr><th>Activo</th><th>Chance hoy</th><th>Comprar a<br>vender a</th><th>Si queda al cierre (80%)</th><th></th></tr></thead><tbody>${V.map(x => `<tr><td><b>${escP(x.tk)}</b><br><small>${NOMG[grupoDe(x.tk)]}</small></td><td><b>${verCh(x.c)}</b>${x.c.p >= .01 && x.c.m != null ? `<br><small>~${horaEn(x.c.m)}</small>` : ''}</td><td>${preD(x.pc, x.tk)}<br>${preD(x.v, x.tk)} <small>${sg(x.sube, 1)}</small></td><td>${sg(x.n1, 1)} a ${sg(x.n2, 1)}<br><small>${d(x.n1)} a ${d(x.n2)}</small></td><td><button type="button" data-seguir="${escP(x.tk)}">Seguir</button>${PADRON[x.tk]?.vigente ? `<br><button type="button" data-elegir="${escP(x.tk)}" class="${POS.some(y => y.tk === x.tk) ? 'on' : ''}" style="margin-top:4px">${POS.some(y => y.tk === x.tk) ? 'Elegido' : 'Elegir'}</button>` : ''}</td></tr>`).join('')}</tbody></table>${L.length > 15 ? `<p><button type="button" data-todos="1">${entTodos ? 'Ver solo los primeros 15' : 'Ver los ' + L.length}</button></p>` : ''}`;
 }
 function seguirCompra(tk, pc) {
   const ob = numE('entObj', .5), c = chance(tk, precioPara(pc, ob, tk)); SIGO.push({ id: Date.now().toString(36), tk, pc, usd: numE('entMonto', 1000), ob, c0: c?.p ?? null, t: new Date().toISOString() }); guardar('mesa.sigo', SIGO); pintar();
@@ -645,7 +645,7 @@ $('entMonto').value = recuperar('mesa.entMonto', '1000'); $('entObj').value = re
 for (const k of ['entMonto', 'entObj']) $(k).oninput = () => { guardar('mesa.' + k, $(k).value); pintar(); };
 $('entGru').onchange = pintar;
 $('btnEntradas').onclick = () => { const b = $('entradas'); b.hidden = !b.hidden; $('btnEntradas').classList.toggle('on', !b.hidden); pintar(); };
-$('entradas').addEventListener('click', ev => { const x = ev.target.closest('button')?.dataset; if (!x) return; if (x.seguir) seguirCompra(x.seguir, puntas(x.seguir).vende); else if (x.dejar) { SIGO = SIGO.filter(y => y.id !== x.dejar); guardar('mesa.sigo', SIGO); pintar(); } else if (x.todos) { entTodos = !entTodos; pintar(); } });
+$('entradas').addEventListener('click', ev => { const x = ev.target.closest('button')?.dataset; if (!x) return; if (x.elegir) elegirPos(x.elegir); else if (x.seguir) seguirCompra(x.seguir, puntas(x.seguir).vende); else if (x.dejar) { SIGO = SIGO.filter(y => y.id !== x.dejar); guardar('mesa.sigo', SIGO); pintar(); } else if (x.todos) { entTodos = !entTodos; pintar(); } });
 $('entAlta').onclick = () => { const p = numAr($('entPre').value); const ok = p > 0 && $('entAct').value; $('entAviso').textContent = ok ? '' : 'Escribí el precio con coma para los decimales, por ejemplo 5.440 o 71,25.'; if (ok) { seguirCompra($('entAct').value, p); $('entPre').value = ''; } };
 
 // ---------- tarjetas ----------
@@ -826,17 +826,17 @@ function pintarMercado() {
   const box = $('mercado'); if (box.hidden) { box.dataset.t = 0; return; }
   const sello = elegidas.join(); if (Date.now() - box.dataset.t < 3000 && box.dataset.s === sello) return;   // cada 3 s, así no se pierde el toque
   box.dataset.t = Date.now(); box.dataset.s = sello;
-  const lado = box.scrollLeft; let h = '<h2>Todo el mercado de la mesa</h2><p class="nota">Tocá una especie para sumarla o sacarla de la mesa. Los ADR van solo con precio: Finnhub no da el libro.</p>';
+  const lado = box.scrollLeft; let h = '<h2>Todo el mercado de la mesa</h2><p class="nota">Tocá una especie para sumarla o sacarla de la mesa. Con «Elegir» la pasás a «Operar», donde le ponés el capital. Los ADR van solo con precio: Finnhub no da el libro.</p>';
   for (const [n, L] of gruposMesa()) {
     const F = L.map(tk => { const e = S[tk], u = e?.ops.length ? e.ops[e.ops.length - 1] : null, x = VX[tk], lb = libroDe(tk); return { tk, p: u?.p ?? x?.p, v: u ? e.varp : x?.v == null ? null : x.v * 100, m: u && !CARGADA.has(tk) && !/^(AL|GD)30/.test(tk) ? e.ops.reduce((a, o) => a + o.m, 0) : x?.m, c: lb?.bids?.[0]?.[0], q: lb?.offers?.[0]?.[0] }; });
     const con = F.filter(f => f.p != null).sort((a, b) => (b.v ?? -99) - (a.v ?? -99)), sin = F.filter(f => f.p == null).map(f => f.tk.replace('N:', '')), adr = n.startsWith('ADR');
     h += `<h3>${n} <small>· ${con.length} con operaciones hoy</small></h3>`;
-    if (con.length) h += `<table><thead><tr><th>Especie</th><th>Último</th><th>Var. día</th>${adr ? '' : '<th>Compra</th><th>Venta</th><th>Monto</th>'}</tr></thead><tbody>${con.map(f => { const us = adr || monDe(f.tk) === 'USD'; return `<tr class="${elegidas.includes(f.tk) ? 'sel' : ''}"><td${adr ? ' style="cursor:default"' : ` data-tk="${escP(f.tk)}"`}>${escP(f.tk.replace('N:', ''))}</td><td>${us ? 'US$ ' : '$ '}${ar(f.p, dc(f.p))}</td><td class="${claseVar(f.v)}">${sg(f.v, 2)}</td>${adr ? '' : `<td>${f.c > 0 ? ar(f.c, dc(f.c)) : '—'}</td><td>${f.q > 0 ? ar(f.q, dc(f.q)) : '—'}</td><td>${f.m ? us ? ar(f.m / 1e3, 0) + ' <small>mil US$</small>' : ar(f.m / 1e6, 0) + ' <small>M$</small>' : '—'}</td>`}</tr>`; }).join('')}</tbody></table>`;
+    if (con.length) h += `<table><thead><tr><th>Especie</th>${adr ? '' : '<th></th>'}<th>Último</th><th>Var. día</th>${adr ? '' : '<th>Compra</th><th>Venta</th><th>Monto</th>'}</tr></thead><tbody>${con.map(f => { const us = adr || monDe(f.tk) === 'USD'; return `<tr class="${elegidas.includes(f.tk) ? 'sel' : ''}"><td${adr ? ' style="cursor:default"' : ` data-tk="${escP(f.tk)}"`}>${escP(f.tk.replace('N:', ''))}</td>${adr ? '' : `<td>${PADRON[f.tk]?.vigente ? `<button type="button" data-elegir="${escP(f.tk)}" class="${POS.some(x => x.tk === f.tk) ? 'on' : ''}" style="padding:3px 9px;font-size:13px">${POS.some(x => x.tk === f.tk) ? 'Elegido' : 'Elegir'}</button>` : ''}</td>`}<td>${us ? 'US$ ' : '$ '}${ar(f.p, dc(f.p))}</td><td class="${claseVar(f.v)}">${sg(f.v, 2)}</td>${adr ? '' : `<td>${f.c > 0 ? ar(f.c, dc(f.c)) : '—'}</td><td>${f.q > 0 ? ar(f.q, dc(f.q)) : '—'}</td><td>${f.m ? us ? ar(f.m / 1e3, 0) + ' <small>mil US$</small>' : ar(f.m / 1e6, 0) + ' <small>M$</small>' : '—'}</td>`}</tr>`; }).join('')}</tbody></table>`;
     if (sin.length) h += `<p class="nota">Sin operaciones: ${escP(sin.join(', '))}</p>`;
   }
   box.innerHTML = h; box.scrollLeft = lado;
 }
-$('mercado').onclick = ev => { const tk = ev.target.closest('[data-tk]')?.dataset.tk; if (tk) alternar(tk); };
+$('mercado').onclick = ev => { const el = ev.target.closest('[data-elegir]')?.dataset.elegir; if (el) { elegirPos(el); return; } const tk = ev.target.closest('[data-tk]')?.dataset.tk; if (tk) alternar(tk); };
 $('btnMercado').onclick = () => { const b = $('mercado'); b.hidden = !b.hidden; $('btnMercado').classList.toggle('on', !b.hidden); pintar(); };
 
 function pintarCarteras() {
@@ -1045,7 +1045,7 @@ function pantallaOperar() {
     return;
   }
   box.innerHTML = `<div class="lbl">Práctica, sin dinero real. No manda órdenes al mercado.</div>${cPapel.local ? '<div class="nota">Tu cuenta se guarda solo en este dispositivo y en este navegador: nadie más la ve ni la toca. Las órdenes con precio se ejecutan con la mesa abierta; si la cerrás, al volver el mismo día repasa lo que se operó.</div>' : ''}<div id="papCta" class="nota"></div>
-    <label>Qué querés hacer<select id="papQue"><option value="COMPRAR">Orden de compra</option><option value="VENDER">Orden de venta</option><option value="REPETIR">Comprar con la proporción de otra cartera</option><option value="EFECTIVO">Poner o sacar efectivo</option><option value="CAMBIO">Pasar pesos a dólares</option></select></label>
+    <label>Qué querés hacer<select id="papQue"><option value="POSICIONES">Armar posiciones: elijo activos y capital</option><option value="COMPRAR">Orden de compra de un activo</option><option value="VENDER">Orden de venta</option><option value="REPETIR">Comprar con la proporción de otra cartera</option><option value="EFECTIVO">Poner o sacar efectivo</option><option value="CAMBIO">Pasar pesos a dólares</option></select></label>
     <div id="papForm" style="display:grid;gap:10px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="papVer" type="button">Ver la operación</button><button id="papOk" type="button" hidden>Confirmar</button>${cPapel.local ? '<button id="papCopia" type="button">Guardar una copia</button><button id="papTraer" type="button">Recuperar una copia</button><input id="papArch" type="file" accept=".json,application/json" hidden>' : '<button id="papSalir" type="button">Salir</button>' + (!PAPEL.some(o => o.cuenta) && CuentaLocal.hayDatos() ? '<button id="papSubir" type="button">Traer la cuenta de este dispositivo</button>' : '')}</div>
     <div id="papPlan" class="todas" style="margin:0" hidden></div><div id="papAviso" class="nota" role="status"></div>`;
@@ -1078,7 +1078,7 @@ const opCartera = cta => {
 };
 const CAMPOS = (v, todo) => `<div id="papInfo" class="nota" style="font-size:14px"></div><label>Tipo de orden<select id="papTipo"><option value="MERCADO">A precio de mercado: se ejecuta ya</option><option value="PRECIO">Con precio: uno solo, y espera hasta que se alcance</option></select></label>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Cantidad a ${v}<input id="papNum" inputmode="decimal" autocomplete="off"></label><label id="papLimL" hidden>${todo ? 'Precio mínimo' : 'Precio máximo'}<input id="papLim" inputmode="decimal" autocomplete="off"></label></div>
-  <label id="papVigL" hidden>Vigencia<select id="papVig"><option value="DIA">Por el día</option><option value="CANC">Hasta que la cancele</option></select></label>${todo ? '<div><button id="papTodo" type="button">Todo lo que tengo</button></div>' : ''}<div id="papLibro" class="todas" style="margin:0"></div>`;
+  <label id="papVigL" hidden>Vigencia<select id="papVig"><option value="DIA">Por el día</option><option value="CANC">Hasta que la cancele</option></select></label>${todo ? '<div><button id="papTodo" type="button">Todo lo que tengo</button></div>' : '<label>O poné el capital en US$ y calculo la cantidad<input id="papCap" inputmode="decimal" autocomplete="off"></label>'}<div id="papLibro" class="todas" style="margin:0"></div>`;
 const conPrecio = () => $('papTipo')?.value === 'PRECIO';
 const enVenta = () => { const [car, tk] = ($('papTen')?.value ?? '').split('|'); return tengo().find(y => y.car === car && y.tk === tk); };
 // boleta en vivo: tenencia, último precio, libro con lo que toma la orden de cada renglón y total. Se rehace cada segundo sin tocar los campos
@@ -1108,7 +1108,16 @@ function formOperar() {
     pintarOrden(true);
   } else if (q === 'COMPRAR') {
     f.innerHTML = `<label>Cartera<select id="papCar">${opCartera(cta)}</select></label><label>Activo<select id="papAct">${opEsp()}</select></label>${CAMPOS('comprar', false)}`;
-    $('papAct').onchange = () => { $('papNum').value = ''; $('papLim').value = ''; pintarOrden(true); }; pintarOrden(true);
+    const porCap = () => { const u = numAr($('papCap').value), tk = $('papAct').value, L = conPrecio() ? numAr($('papLim').value) : null; if (!(u > 0) || !tk || (conPrecio() && !(L > 0))) return; $('papNum').value = ar(cantidadPor(tk, u, L)); pintarOrden(true); };
+    $('papAct').onchange = () => { $('papNum').value = ''; $('papLim').value = ''; porCap(); pintarOrden(true); }; $('papCap').oninput = porCap; $('papLim').addEventListener('input', porCap); $('papTipo').addEventListener('change', porCap); $('papNum').addEventListener('input', () => { $('papCap').value = ''; }); pintarOrden(true);
+  } else if (q === 'POSICIONES') {
+    f.innerHTML = `<label>Cartera<select id="papCar">${opCartera(cta)}</select></label><div id="posRes" class="nota" style="font-size:14px"></div><div id="posL" style="display:grid;gap:8px"></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end"><label>Sumar un activo<select id="posAct">${opEsp()}</select></label><button id="posMas" type="button">Sumar</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>Capital total en US$<input id="posTot" inputmode="decimal" autocomplete="off" style="width:130px"></label><button id="posPar" type="button">Repartir en partes iguales</button></div>
+      <div class="nota">También podés elegir desde «Todo el mercado» con el botón Elegir. Compra a precio de mercado, contra lo que ofrece el libro.</div>`;
+    $('posMas').onclick = () => { if ($('posAct').value) elegirPos($('posAct').value, true); };
+    $('posPar').onclick = () => { const l = libreUS(), t = $('posTot').value.trim() ? numAr($('posTot').value) : l; if (!POS.length || !(t > 0)) { avisoP(POS.length ? 'Poné el capital total, con coma para los decimales.' : 'Primero elegí los activos.'); return; } const c = Math.floor(t / POS.length * 100) / 100; POS.forEach(x => { x.usd = ar(c, 2); }); guardar('mesa.pos', POS); filasPos(); };
+    filasPos();
   } else {
     f.innerHTML = `<label>Cartera<select id="papCar">${opCartera(cta)}</select></label>
       <label>Copiar activos y proporción de<select id="papCop"><option value="">(elijo yo)</option>${(CARTERAS?.carteras || []).map(c => `<option value="${c.id}">${c.id} · ${escP(c.nombre)}</option>`).join('')}</select></label>
@@ -1116,6 +1125,37 @@ function formOperar() {
       ${[1, 2, 3, 4].map(i => `<div style="display:grid;grid-template-columns:2fr 1fr;gap:8px"><label>Activo ${i}<select class="papT">${opEsp()}</select></label><label>% del monto<input class="papP" inputmode="decimal" autocomplete="off" value="${i === 1 ? 100 : ''}"></label></div>`).join('')}`;
     $('papCop').onchange = () => { const c = CARTERAS.carteras.find(x => x.id === $('papCop').value), pc = c && 'AB'.includes(c.id[0]) ? [40, 60] : [50, 50]; [...document.querySelectorAll('.papT')].forEach((x, i) => { x.value = c?.posiciones[i]?.tk || ''; }); [...document.querySelectorAll('.papP')].forEach((x, i) => { x.value = c ? (c.posiciones[i] ? pc[i] : '') : i ? '' : 100; }); };
   }
+}
+// ---------- armar posiciones: los activos elegidos mirando el mercado y el capital de cada uno ----------
+let POS = recuperar('mesa.pos', []).filter(x => x?.tk), posT = 0;       // [{ tk, usd: texto }]
+const libreUS = () => { const { cta } = estadoPapel(), m = mepP(); return Math.max(0, cta.usd + (cta.ars && m ? cta.ars / m : 0) - reservado()); };
+function cantidadPor(tk, usd, lim) {                                     // cuántos nominales entran en ese capital, con comisiones y, si es en pesos, el cambio por AL30
+  const plata = monDe(tk) === 'ARS' ? usd * (mepP() || 0) * 0.987 : usd; if (!(plata > 0)) return 0;
+  return lim ? Math.floor(plata / (1 + tasaDe(tk)) * cadaDe(tk) / lim) : barrer(tk, 'COMPRA', { plata }).cant;
+}
+function elegirPos(tk, sumar) {
+  const i = POS.findIndex(x => x.tk === tk); if (i >= 0) { if (sumar) return; POS.splice(i, 1); } else { if (POS.length >= 10) { avisoP('Hasta 10 activos por vez.'); return; } POS.push({ tk, usd: '' }); cargarAncho(tk); }
+  guardar('mesa.pos', POS); planPapel = null; if ($('papOk')) $('papOk').hidden = $('papPlan').hidden = true; $('mercado').dataset.t = 0; filasPos(); pintar();
+}
+function filasPos() {
+  const b = $('posL'); if (!b) return;
+  b.innerHTML = POS.map((x, i) => `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:1fr 130px;gap:4px 10px;align-items:center"><div><b>${escP(x.tk)}</b> <small class="nota">${NOMG[grupoDe(x.tk)]}</small><div data-pv="${i}" style="font-family:var(--f-dat);font-size:14px"></div></div><label>Capital US$<input data-pc="${i}" inputmode="decimal" autocomplete="off" value="${escP(x.usd)}"></label><div data-pq="${i}" class="nota" style="grid-column:1"></div><button type="button" data-px0="${i}" style="justify-self:end">Quitar</button></div>`).join('') || '<div class="nota">Todavía no elegiste activos.</div>';
+  for (const e of b.querySelectorAll('[data-pc]')) e.oninput = () => { POS[e.dataset.pc].usd = e.value; guardar('mesa.pos', POS); pintarPos(true); };
+  for (const e of b.querySelectorAll('[data-px0]')) e.onclick = () => elegirPos(POS[e.dataset.px0].tk);
+  pintarPos(true);
+}
+function pintarPos(ya) {                                                 // en vivo, sin tocar lo que se está escribiendo
+  const t = POS.length ? `Operar (${POS.length})` : 'Operar'; if ($('btnOperar').textContent !== t) $('btnOperar').textContent = t;
+  if ($('operar').hidden || !$('posL') || (!ya && Date.now() - posT < 1000)) return; posT = Date.now();
+  const l = libreUS(); let suma = 0; for (const x of POS) { const u = numAr(x.usd); if (u > 0) suma += u; }
+  $('posRes').innerHTML = `Efectivo libre <b>US$ ${ar(l, 2)}</b> · asignado <b>US$ ${ar(suma, 2)}</b> · <span class="${suma > l + .005 ? 'baja' : ''}">${suma > l + .005 ? 'te pasás por' : 'queda'} <b>US$ ${ar(Math.abs(l - suma), 2)}</b></span>`;
+  POS.forEach((x, i) => {
+    const tk = x.tk, us = monDe(tk) === 'USD' ? 'US$ ' : '$ ', u = ultimoP(tk), v = S[tk]?.ops.length ? S[tk].varp : VX[tk]?.v == null ? null : VX[tk].v * 100, lb = libroDe(tk), q = PR[tk], pf = y => y == null ? 's/d' : us + ar(y, dc(y)), c = numAr(x.usd);
+    const a = $('posL').querySelector(`[data-pv="${i}"]`), b = $('posL').querySelector(`[data-pq="${i}"]`); if (!a) return;
+    a.innerHTML = `${pf(u)} <span class="${claseVar(v)}">${v == null ? '' : sg(v, 2)}</span><br><small>compran ${pf(lb?.bids?.[0]?.[0])} · venden ${pf(lb?.offers?.[0]?.[0])}</small>`;
+    const k = c > 0 ? cantidadPor(tk, c) : 0, rg = proyViva(tk) && q.fase >= 0 && q.b[999] && lb?.offers?.[0]?.[0] ? [1, 3].map(j => netoDe(lb.offers[0][0], q.b[999][j], tk)) : null;
+    b.innerHTML = [c > 0 ? (sinLibro(tk) ? 'esperando el libro' : k ? `entran unos ${ar(k)} nominales${suma ? ` · ${ar(c / suma * 100, 0)}% de lo asignado` : ''}` : 'no alcanza para uno') : 'poné el capital', rg ? `al cierre, neto entre ${sg(rg[0], 1)} y ${sg(rg[1], 1)}${c > 0 ? ` (${f2(rg[0] * c / 100)} a ${f2(rg[1] * c / 100)})` : ''}` : ''].filter(Boolean).join('<br>');
+  });
 }
 const numAr = t => { t = String(t).trim(); return /^\d{1,3}(\.\d{3})*(,\d+)?$|^\d+(,\d+)?$/.test(t) ? parseFloat(t.replace(/\./g, '').replace(',', '.')) : NaN; };
 // arma la operación con el libro de este instante; devuelve { error } o { filas, notas }
@@ -1169,10 +1209,14 @@ function armarPlan() {
     fila({ tipo: venta ? 'VENTA' : 'COMPRA', cuenta: venta ? y.cuenta : 'ROTACION', cartera: car, especie: tk, cantidad: p.cant, precio: +p.precio.toFixed(6), moneda: p.mon, costo: p.costo, [p.mon === 'ARS' ? 'ars' : 'usd']: venta ? n : -n, detalle: { libro: p.det, pedida: x, limite: lim } });
     return { filas, notas };
   }
-  if (!(x > 0)) return mal;
-  const car = $('papCar').value, T = [...document.querySelectorAll('.papT')].map(y => y.value), P = [...document.querySelectorAll('.papP')].map(y => y.value.trim()), pat = []; let suma = 0;
-  for (let i = 0; i < 4; i++) { if (!T[i] && (!P[i] || i === 0 && T.some(Boolean))) continue; const p = numAr(P[i]); if (!T[i] || !(p > 0)) return { error: `Completá el activo ${i + 1} y su porcentaje.` }; if (pat.some(y => y.tk === T[i])) return { error: `${T[i]} está repetido.` }; suma += p; pat.push({ tk: T[i], usd: x * p / 100 }); }
-  if (!pat.length || suma > 100.0001) return { error: 'Los porcentajes tienen que sumar 100 o menos.' };
+  const porPos = q === 'POSICIONES'; if (!porPos && !(x > 0)) return mal;
+  const car = $('papCar').value, T = porPos ? [] : [...document.querySelectorAll('.papT')].map(y => y.value), P = [...document.querySelectorAll('.papP')].map(y => y.value.trim()), pat = []; let suma = 0;
+  for (let i = 0; i < 4 && !porPos; i++) { if (!T[i] && (!P[i] || i === 0 && T.some(Boolean))) continue; const p = numAr(P[i]); if (!T[i] || !(p > 0)) return { error: `Completá el activo ${i + 1} y su porcentaje.` }; if (pat.some(y => y.tk === T[i])) return { error: `${T[i]} está repetido.` }; suma += p; pat.push({ tk: T[i], usd: x * p / 100 }); }
+  if (porPos) {
+    if (!POS.length) return { error: 'Elegí al menos un activo.' };
+    for (const y of POS) { const c = numAr(y.usd); if (!(c > 0)) return { error: `Poné el capital de ${y.tk}: con coma para los decimales, por ejemplo 1.500.` }; pat.push({ tk: y.tk, usd: c }); }
+    const tot = pat.reduce((a, y) => a + y.usd, 0), l = libreUS(); if (tot > l + .005) return { error: `Asignaste US$ ${ar(tot, 2)} y tenés libres US$ ${ar(l, 2)}.` };
+  } else if (!pat.length || suma > 100.0001) return { error: 'Los porcentajes tienen que sumar 100 o menos.' };
   const enArs = pat.filter(y => monDe(y.tk) === 'ARS'), m = mepP();
   const s = falta([...pat.map(y => y.tk), ...(enArs.length ? ['AL30', 'AL30D'] : [])]); if (s) return s; if (enArs.length && !m) return sinMep;
   // pesos: primero los que ya hay en la cuenta; lo que falta se cambia por AL30, dentro del mismo monto en dólares
@@ -1205,7 +1249,7 @@ function verPlan() {
   }
   const mov = f => [f.usd ? (f.usd < 0 ? '−' : '+') + plata(Math.abs(f.usd), 'USD') : '', f.ars ? (f.ars < 0 ? '−' : '+') + plata(Math.abs(f.ars), 'ARS') : ''].filter(Boolean).join('<br>');
   $('papPlan').hidden = false; $('papPlan').innerHTML = `<table><thead><tr><th>Operación</th><th>Cantidad</th><th>Precio</th><th>Efectivo, con comisión</th></tr></thead><tbody>${pl.filas.map(f => `<tr><td>${NOMB[f.tipo]}${f.especie ? ' ' + f.especie : ''}</td><td>${f.cantidad ? ar(f.cantidad) : ''}</td><td>${f.precio ? (f.moneda === 'ARS' ? '$ ' : 'US$ ') + ar(f.precio, 3) : ''}</td><td>${mov(f)}</td></tr>${f.especie && f.detalle.libro.length > 1 ? f.detalle.libro.map(([a, k], i) => `<tr><td><small>renglón ${i + 1}</small></td><td><small>${ar(k)}</small></td><td><small>${ar(a, 3)}</small></td><td></td></tr>`).join('') : ''}`).join('')}</tbody></table>`;
-  planPapel = { grupo: crypto.randomUUID(), filas: pl.filas, t: Date.now() }; $('papOk').hidden = false; $('papOk').disabled = false;
+  planPapel = { grupo: crypto.randomUUID(), filas: pl.filas, t: Date.now(), pos: $('papQue').value === 'POSICIONES' }; $('papOk').hidden = false; $('papOk').disabled = false;
   avisoP([...pl.notas, 'Tenés 20 segundos para confirmar a estos precios.'].join(' '));
 }
 async function confirmarPlan() {
@@ -1216,6 +1260,7 @@ async function confirmarPlan() {
   // si se cortó la conexión y ya había quedado anotada, el grupo repetido (23505) se verifica leyendo el libro
   await leerPapel();
   if (error && ![...PAPEL, ...ORDENES].some(o => o.grupo === pl.grupo)) { $('papOk').disabled = false; avisoP('No se anotó: ' + error.message + '. Podés tocar Confirmar de nuevo.'); return; }
+  if (pl.pos) { POS = []; guardar('mesa.pos', POS); }
   pantallaOperar();
   if (pl.orden) {
     const o = pl.orden, v = o.lado === 'VENTA'; $('papQue').value = v ? 'VENDER' : 'COMPRAR'; formOperar();
@@ -1450,7 +1495,7 @@ function pintar() {
     if (!cierreAuto && ahora >= 18 * 3600 && modo === 'vivo') { cierreAuto = true; $('cierre').hidden = false; $('btnCierre').classList.add('on'); }
     pintarCierre(pn);
     if (!preAuto && modo === 'vivo' && ahora && ahora < 10 * 3600 + 40 * 60) { preAuto = true; $('pre').hidden = false; $('btnPre').classList.add('on'); }
-    pintarPre(); pintarMercado(); pintarOrden(); pintarCarteras(); pintarTitulos(); pintarProy(); pintarEntradas();
+    pintarPre(); pintarMercado(); pintarOrden(); pintarCarteras(); pintarTitulos(); pintarProy(); pintarEntradas(); pintarPos();
   });
 }
 window.addEventListener('resize', pintar);
